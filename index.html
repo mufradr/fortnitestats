@@ -872,6 +872,9 @@
       display: none;
     }
     .pvp-header.visible { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .player-sources { color: var(--muted); font-size: 0.82rem; margin: 0 0 16px; }
+    .player-sources summary { cursor: pointer; width: fit-content; }
+    .player-sources a { color: #93c5fd; }
   </style>
 </head>
 <body>
@@ -887,6 +890,16 @@
         <button type="button" class="mode-btn" data-mode="career">Career Mode (Road to Globals)</button>
       </div>
     </header>
+
+      <details class="player-sources">
+        <summary>Player card sources and ratings</summary>
+        <p>Card roles and ratings are estimates for the simulation. Historical results come from published tournament standings.</p>
+        <ul>
+          <li><a href="https://esports.gg/news/fortnite/all-fortnite-fncs-winners-in-history-fortnite-champion-series/">Regional FNCS winners by season</a> and <a href="https://www.esportsearnings.com/leagues/530-fortnite-champion-series/events">archived FNCS finals results</a></li>
+          <li><a href="https://liquipedia.net/fortnite/Fortnite_World_Cup/2019">2019 World Cup</a>, <a href="https://www.esportsearnings.com/tournaments/57178-fncs-invitational-2022">2022 Invitational</a>, <a href="https://esports.gg/news/fortnite/fncs-global-championship-2023-live-results-and-leaderboard/">2023 Copenhagen</a> and <a href="https://esports.gg/news/fortnite/fortnite-fncs-global-championship-2024-live-results-and-leaderboard/">2024 Fort Worth</a></li>
+          <li><a href="https://www.fortnite.com/competitive/fncs-global-championship-2025-recap?region=NAC">2025 Lyon</a>, <a href="https://www.fortnite.com/competitive/fncs-major-1-summit?region=NAC">2026 Düsseldorf Summit</a> and <a href="https://www.fortnite.com/competitive/fncs-2026-global-championship?region=EU">2026 Antwerp</a></li>
+        </ul>
+      </details>
 
     <div id="careerPanel" class="career-panel">
       <div class="career-topbar">
@@ -1370,750 +1383,1118 @@
       {
         id: "peterbot", name: "Peterbot",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 78, stats: { igling: 64, mechanics: 87, clutch: 76 }, note: "Raw mechanical rookie; 4th at 2021 NAE Grand Royale" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 87, stats: { igling: 71, mechanics: 94, clutch: 85 }, note: "First FNCS title in C3S2 with Bylah" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 90, stats: { igling: 74, mechanics: 96, clutch: 88 }, note: "C4 Major 3 Grand Finalist & 2023 Copenhagen LAN qualifier" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 99, stats: { igling: 86, mechanics: 99, clutch: 99 }, note: "Major 2, Major 3 & 2024 Global LAN Champion" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 95, stats: { igling: 85, mechanics: 98, clutch: 94 }, note: "Won C6 Major 1 NAC with Mero & Dukez" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 84, mechanics: 96, clutch: 90 }, note: "Summit qualifier; 23rd at Antwerp Global LAN" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 78, stats: { igling: 64, mechanics: 87, clutch: 76 }, note: "4th at the 2021 NA East FNCS Grand Royale with Bucke and MackWood" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 87, stats: { igling: 71, mechanics: 94, clutch: 85 }, note: "Won C3S2 FNCS (NAE) with Bylah" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 90, stats: { igling: 74, mechanics: 96, clutch: 88 }, note: "26th at the 2023 Global Championship in Copenhagen with Bylah" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 99, stats: { igling: 86, mechanics: 99, clutch: 99 }, note: "1st at the 2024 Global Championship in Fort Worth with Pollo; won NA Central FNCS Majors 2 and 3 together" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 95, stats: { igling: 85, mechanics: 98, clutch: 94 }, note: "15th at the 2025 Global Championship in Lyon with Cold and Ritual; won NA Central FNCS Majors 2 and 3 together" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 84, mechanics: 96, clutch: 90 }, note: "23rd at the 2026 Global Championship in Antwerp with Pollo; 2nd at the 2026 FNCS Major 1 Summit with Pollo" }
         }
       },
       {
         id: "queasy", name: "Queasy",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 89 }, note: "Breakout C2S6 EU Champion with TruleX & Jur3ky" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 88, clutch: 94 }, note: "C3S1 EU Champion & 2nd at 2022 Invitational LAN" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 96, stats: { igling: 98, mechanics: 89, clutch: 96 }, note: "C4 Major 2 Winner & 2nd at Copenhagen Global LAN" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 94, mechanics: 86, clutch: 90 }, note: "Consistent EU Grand Finals contender" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 97, stats: { igling: 99, mechanics: 90, clutch: 97 }, note: "2025 Lyon Global Champion with SwizzY & Merstach" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 86, stats: { igling: 91, mechanics: 83, clutch: 86 }, note: "Competed across NAC & EU Majors" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 89 }, note: "Won C2S6 FNCS (EU) with TruleX and Jur3ky; 3rd at the 2021 EU FNCS Grand Royale with Anas and Th0masHD" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 88, clutch: 94 }, note: "2nd at the 2022 FNCS Invitational with Veno; Won C3S1 FNCS (EU) with Hen" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 96, stats: { igling: 98, mechanics: 89, clutch: 96 }, note: "11th at the 2023 Global Championship in Copenhagen with Veno; Won 2023 FNCS Major 2 (EU) with Veno" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 94, mechanics: 86, clutch: 90 }, note: "2nd at the 2024 Global Championship in Fort Worth with Th0masHD; 2nd in 2024 FNCS Major 1 (EU) with Th0masHD" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 97, stats: { igling: 99, mechanics: 90, clutch: 97 }, note: "1st at the 2025 Global Championship in Lyon with Merstach and SwizzY; 5th in 2025 FNCS Major 2 (EU) with Merstach and SwizzY" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 86, stats: { igling: 91, mechanics: 83, clutch: 86 }, note: "11th in 2026 NA Central FNCS Major 2 with VicterV" }
         }
       },
       {
         id: "tayson", name: "TaySon",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 96, stats: { igling: 96, mechanics: 94, clutch: 96 }, note: "Won Solo, Trio (C2S4), All-Star & Grand Royale titles" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 93, mechanics: 89, clutch: 91 }, note: "Consistent EU Grand Finals top-5 finisher" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 96, mechanics: 90, clutch: 94 }, note: "5th FNCS title in C4 Major 1 with Merstach" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 89, mechanics: 82, clutch: 85 }, note: "Veteran IGL in EU Majors" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 83, stats: { igling: 88, mechanics: 80, clutch: 83 }, note: "C6 Major 2 EU Grand Finalist" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 96, stats: { igling: 96, mechanics: 94, clutch: 96 }, note: "Won C2S3 Solos, C2S4 Trios, the All-Star Showdown and the 2021 Grand Royale" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 93, mechanics: 89, clutch: 91 }, note: "3rd in C3S1 FNCS (EU) with Th0masHD" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 96, mechanics: 90, clutch: 94 }, note: "15th at the 2023 Global Championship in Copenhagen with Merstach; Won 2023 FNCS Major 1 (EU) with Merstach" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 89, mechanics: 82, clutch: 85 }, note: "15th in 2024 FNCS Major 3 (NAC) with Eomzo" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 83, stats: { igling: 88, mechanics: 80, clutch: 83 }, note: "22nd at the 2025 Global Championship in Lyon with Hris and Chico; 5th in 2025 FNCS Major 3 (EU) with Chico and Hris" }
         }
       },
       {
         id: "swizzy", name: "SwizzY",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "ASIA", role: "Fragger", overall: 77, stats: { igling: 67, mechanics: 83, clutch: 76 }, note: "Breakout C2S8 Asia FNCS Champion" },
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 82, stats: { igling: 71, mechanics: 88, clutch: 81 }, note: "Transitioned to EU Grand Finals lobbies" },
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 77, mechanics: 96, clutch: 90 }, note: "C4 Major 3 EU Champion with Putrick" },
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 80, mechanics: 97, clutch: 92 }, note: "Back-to-back C5 Major 1 & Major 2 EU Champion" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 83, mechanics: 97, clutch: 95 }, note: "2025 Lyon Global Champion with Queasy & Merstach" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 84, mechanics: 97, clutch: 95 }, note: "Back-to-Back 2026 Antwerp Global Champion with Pixie" }
+          "Chapter 2 (2019-2021)": { region: "ASIA", role: "Fragger", overall: 77, stats: { igling: 67, mechanics: 83, clutch: 76 }, note: "Won C2S8 FNCS (ASIA) with Zotax and Shamokiy" },
+          "Chapter 3 (2022)": { region: "ASIA", role: "Fragger", overall: 82, stats: { igling: 71, mechanics: 88, clutch: 81 }, note: "7th in C3S3 Asia FNCS with Shamokiy; 2nd in C3S1 FNCS (ASIA) with 2SNgNl" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 77, mechanics: 96, clutch: 90 }, note: "Won 2023 FNCS Major 3 (EU) with Putrick" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 80, mechanics: 97, clutch: 92 }, note: "10th at the 2024 Global Championship in Fort Worth with Japko; Won 2024 FNCS Major 2 (EU) with Vanyak3k" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 83, mechanics: 97, clutch: 95 }, note: "1st at the 2025 Global Championship in Lyon with Merstach and Queasy; 5th in 2025 FNCS Major 2 (EU) with Merstach and Queasy" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 84, mechanics: 97, clutch: 95 }, note: "1st at the 2026 Global Championship in Antwerp with Pixie; 9th at the 2026 FNCS Major 1 Summit with Pixie" }
         }
       },
       {
         id: "mero", name: "Mero",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 95, stats: { igling: 78, mechanics: 97, clutch: 95 }, note: "4x NAE Trio FNCS Champion" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 92, stats: { igling: 79, mechanics: 95, clutch: 92 }, note: "2x NAE Duo FNCS Champion (C3S1 & C3S3)" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 96, stats: { igling: 82, mechanics: 97, clutch: 96 }, note: "2023 Copenhagen FNCS Global Champion with Cooper" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 95, stats: { igling: 78, mechanics: 97, clutch: 95 }, note: "Won four NA East trio FNCS events, including the 2021 Grand Royale; Won C2S4 FNCS (NAE) with Deyy and Reverse2k" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 92, stats: { igling: 79, mechanics: 95, clutch: 92 }, note: "Won C3S1 FNCS (NAE) with Bugha; 2nd in C3S3 FNCS (NAE) with Bugha" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 96, stats: { igling: 82, mechanics: 97, clutch: 96 }, note: "1st at the 2023 Global Championship in Copenhagen with Cooper; 2nd in 2023 FNCS Major 2 (NAC) with Cooper" }
         }
       },
       {
         id: "pollo", name: "Pollo",
         seasons: {
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 77, stats: { igling: 73, mechanics: 81, clutch: 78 }, note: "Early cash cup & qualifier appearances" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 85, stats: { igling: 81, mechanics: 88, clutch: 86 }, note: "Breakout NAC Grand Finals year; 16th at LAN" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 96, stats: { igling: 90, mechanics: 96, clutch: 98 }, note: "Major 2, Major 3 & 2024 Global LAN Champion" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 92, stats: { igling: 88, mechanics: 93, clutch: 93 }, note: "C6 Major 1 NAC Champion with Acorn & Ajerss" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 87, mechanics: 90, clutch: 90 }, note: "Major 1 Summit qualifier; 23rd at Antwerp LAN" }
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 77, stats: { igling: 73, mechanics: 81, clutch: 78 }, note: "Simulation card with no verified result shown" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 85, stats: { igling: 81, mechanics: 88, clutch: 86 }, note: "16th at the 2023 Global Championship in Copenhagen with Sphinx; 5th in 2023 FNCS Major 3 (NAC) with Sphinx" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 96, stats: { igling: 90, mechanics: 96, clutch: 98 }, note: "1st at the 2024 Global Championship in Fort Worth with Peterbot; won NA Central FNCS Majors 2 and 3 together" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 92, stats: { igling: 88, mechanics: 93, clutch: 93 }, note: "16th at the 2025 Global Championship in Lyon with Ajerss and Acorn; Won 2025 FNCS Major 1 (NAC) with Ajerss and Acorn" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 87, mechanics: 90, clutch: 90 }, note: "23rd at the 2026 Global Championship in Antwerp with Peterbot; 2nd at the 2026 FNCS Major 1 Summit with Peterbot" }
         }
       },
       {
         id: "merstach", name: "Merstach",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 79, stats: { igling: 75, mechanics: 83, clutch: 80 }, note: "Up-and-coming EU mechanical prospect" },
-          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 87, stats: { igling: 82, mechanics: 90, clutch: 88 }, note: "Breakout EU Grand Finals year alongside Malibuca" },
-          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 92, stats: { igling: 86, mechanics: 94, clutch: 93 }, note: "C4 Major 1 EU Champion with TaySon" },
-          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 92, stats: { igling: 87, mechanics: 93, clutch: 93 }, note: "C5 Major 1 EU Champion with Malibuca" },
-          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 95, stats: { igling: 90, mechanics: 95, clutch: 97 }, note: "2025 Lyon Global Champion with Queasy & SwizzY" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 79, stats: { igling: 75, mechanics: 83, clutch: 80 }, note: "7th in C2S8 FNCS (EU) with Malibuca and shizogod" },
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 87, stats: { igling: 82, mechanics: 90, clutch: 88 }, note: "2nd in C3S3 EU FNCS with Malibuca" },
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 92, stats: { igling: 86, mechanics: 94, clutch: 93 }, note: "15th at the 2023 Global Championship in Copenhagen with TaySon; Won 2023 FNCS Major 1 (EU) with TaySon" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 92, stats: { igling: 87, mechanics: 93, clutch: 93 }, note: "32nd at the 2024 Global Championship in Fort Worth with Malibuca; Won 2024 FNCS Major 1 (EU) with Malibuca" },
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 95, stats: { igling: 90, mechanics: 95, clutch: 97 }, note: "1st at the 2025 Global Championship in Lyon with Queasy and SwizzY; 5th in 2025 FNCS Major 2 (EU) with Queasy and SwizzY" }
         }
       },
       {
         id: "bugha", name: "Bugha",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 96, stats: { igling: 97, mechanics: 92, clutch: 96 }, note: "Back-to-back C2S8 & 2021 Grand Royale Champion" },
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 93, stats: { igling: 95, mechanics: 89, clutch: 93 }, note: "3-peat FNCS streak capped off in C3S1 with Mero" },
-          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 87, stats: { igling: 92, mechanics: 83, clutch: 87 }, note: "Consistent NAC Grand Finals IGL" },
-          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 84, stats: { igling: 90, mechanics: 80, clutch: 84 }, note: "Qualified for 2024 Global Championship" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 96, stats: { igling: 97, mechanics: 92, clutch: 96 }, note: "Won C2S8 FNCS with Muz and Mero, then the 2021 Grand Royale with Mero and Dukez" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 93, stats: { igling: 95, mechanics: 89, clutch: 93 }, note: "Won C3S1 FNCS (NAE) with Mero; 2nd in C3S3 FNCS (NAE) with Mero" },
+          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 87, stats: { igling: 92, mechanics: 83, clutch: 87 }, note: "23rd at the 2023 Global Championship in Copenhagen with Threats; 2nd in 2023 FNCS Major 3 (NAC) with Threats" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 84, stats: { igling: 90, mechanics: 80, clutch: 84 }, note: "14th at the 2024 Global Championship in Fort Worth with Avivv; 3rd in 2024 FNCS Major 1 (NAC) with Avivv" }
         }
       },
       {
         id: "veno", name: "Veno",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 81, stats: { igling: 71, mechanics: 87, clutch: 80 }, note: "Breakout EU solo/trio cash cup grinder" },
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 79, mechanics: 95, clutch: 91 }, note: "C3S2 EU FNCS Champion with Aqua" },
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 83, mechanics: 97, clutch: 95 }, note: "C4 Major 2 Winner & 2nd at Copenhagen Global LAN" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 89, mechanics: 92, clutch: 90 }, note: "Transitioned to IGL; 11th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 92, mechanics: 95, clutch: 94 }, note: "C6 Major 1 EU Champion with vic0 & Flickzy" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 91, stats: { igling: 91, mechanics: 94, clutch: 92 }, note: "C7 Major 1 NA Champion with Curve" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 81, stats: { igling: 71, mechanics: 87, clutch: 80 }, note: "5th in C2S7 FNCS (EU) with Rezon ay and TaySon" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 79, mechanics: 95, clutch: 91 }, note: "2nd at the 2022 FNCS Invitational with Queasy; Won C3S2 FNCS (EU) with Aqua" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 83, mechanics: 97, clutch: 95 }, note: "11th at the 2023 Global Championship in Copenhagen with Queasy; Won 2023 FNCS Major 2 (EU) with Queasy" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 89, stats: { igling: 89, mechanics: 92, clutch: 90 }, note: "11th at the 2024 Global Championship in Fort Worth with Clix; 4th in 2024 FNCS Major 3 (NAC) with Clix" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 92, mechanics: 95, clutch: 94 }, note: "14th at the 2025 Global Championship in Lyon with vic0 and Flickzy; Won 2025 FNCS Major 1 (EU) with Flickzy and vic0" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 91, stats: { igling: 91, mechanics: 94, clutch: 92 }, note: "37th at the 2026 Global Championship in Antwerp with Ajerss; Won 2026 FNCS Major 1 (NAC) with Curve" }
         }
       },
       {
         id: "acorn", name: "Acorn",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 90, stats: { igling: 94, mechanics: 84, clutch: 91 }, note: "C2S5 NAE FNCS Champion with Slackes & Jahq" },
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 95, mechanics: 85, clutch: 92 }, note: "C3S2 NAE FNCS Champion with Edgey" },
-          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 86, clutch: 94 }, note: "C4 Major 1 & Major 2 Champion with Cold" },
-          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 93, stats: { igling: 97, mechanics: 86, clutch: 93 }, note: "C5 Major 2 NAC Champion with Cold" },
-          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 93, stats: { igling: 97, mechanics: 86, clutch: 93 }, note: "Won C6 Major 1 NAC & 2nd in Major 3 with Pollo & Ajerss" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 92, stats: { igling: 96, mechanics: 86, clutch: 92 }, note: "C7 Season 3 NAC Winner & 12th at Antwerp LAN" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 90, stats: { igling: 94, mechanics: 84, clutch: 91 }, note: "Won C2S5 FNCS (NAE) with Slackes and Jahq; 3rd in 2021 FNCS Grand Royale (NAE) with jahq and Slackes" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 95, mechanics: 85, clutch: 92 }, note: "4th in C3S2 NA East FNCS with Edgey" },
+          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 86, clutch: 94 }, note: "7th at the 2023 Global Championship in Copenhagen with Cold; Won 2023 FNCS Major 1 (NAE) with Cold" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 93, stats: { igling: 97, mechanics: 86, clutch: 93 }, note: "26th at the 2024 Global Championship in Fort Worth with Cold; Won 2024 FNCS Major 1 (NAC) with Cold" },
+          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 93, stats: { igling: 97, mechanics: 86, clutch: 93 }, note: "16th at the 2025 Global Championship in Lyon with Ajerss and Pollo; Won 2025 FNCS Major 1 (NAC) with Pollo and Ajerss" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 92, stats: { igling: 96, mechanics: 86, clutch: 92 }, note: "12th at the 2026 Global Championship in Antwerp with Boltz; Won 2026 FNCS Major 2 (NAC) with Boltz" }
         }
       },
       {
         id: "cold", name: "Cold",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 76, stats: { igling: 67, mechanics: 83, clutch: 75 }, note: "Early NAE console-to-PC transition era" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 85, stats: { igling: 74, mechanics: 91, clutch: 84 }, note: "Breakout NAE Grand Finals fragger" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 93, stats: { igling: 80, mechanics: 96, clutch: 93 }, note: "C4 Major 1 & Major 2 NAC Champion with Acorn" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 92, stats: { igling: 81, mechanics: 95, clutch: 92 }, note: "C5 Major 2 NAC Champion with Acorn" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 93, stats: { igling: 82, mechanics: 96, clutch: 93 }, note: "2nd in C6 Major 1 & Major 3 NAC with Peterbot & Ritual" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 90, stats: { igling: 82, mechanics: 94, clutch: 90 }, note: "11th at 2026 Antwerp Global Championship" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 76, stats: { igling: 67, mechanics: 83, clutch: 75 }, note: "5th in 2021 FNCS Grand Royale (NAE) with Ceice and Elitxe" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 85, stats: { igling: 74, mechanics: 91, clutch: 84 }, note: "3rd at the 2022 FNCS Invitational with Cented; 5th in C3S1 FNCS (NAE) with Cented" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 93, stats: { igling: 80, mechanics: 96, clutch: 93 }, note: "7th at the 2023 Global Championship in Copenhagen with Acorn; Won 2023 FNCS Major 1 (NAE) with Acorn" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 92, stats: { igling: 81, mechanics: 95, clutch: 92 }, note: "26th at the 2024 Global Championship in Fort Worth with Acorn; Won 2024 FNCS Major 1 (NAC) with Acorn" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 93, stats: { igling: 82, mechanics: 96, clutch: 93 }, note: "15th at the 2025 Global Championship in Lyon with Ritual and Peterbot; won NA Central FNCS Majors 2 and 3 together" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 90, stats: { igling: 82, mechanics: 94, clutch: 90 }, note: "11th at the 2026 Global Championship in Antwerp with Ritual" }
         }
       },
       {
         id: "pixie", name: "Pixie",
         seasons: {
-          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 81, clutch: 79 }, note: "Early EU qualifier appearances" },
-          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 89, stats: { igling: 85, mechanics: 90, clutch: 91 }, note: "4th place at 2023 Copenhagen Global LAN" },
-          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 89, clutch: 89 }, note: "15th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 94, stats: { igling: 90, mechanics: 94, clutch: 96 }, note: "C6 Major 2 EU Champion & 2nd at Lyon LAN" },
-          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 95, stats: { igling: 92, mechanics: 95, clutch: 97 }, note: "2026 Antwerp FNCS Global Champion with SwizzY" }
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 81, clutch: 79 }, note: "12th at DreamHack Winter 2022" },
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 89, stats: { igling: 85, mechanics: 90, clutch: 91 }, note: "4th at the 2023 Global Championship in Copenhagen with Cheetiin; 5th in 2023 FNCS Major 1 (EU) with DelaVaux" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 89, clutch: 89 }, note: "15th at the 2024 Global Championship in Fort Worth with JannisZ" },
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 94, stats: { igling: 90, mechanics: 94, clutch: 96 }, note: "2nd at the 2025 Global Championship in Lyon with Vanyak3k and MariusCOW; Won 2025 FNCS Major 2 (EU) with Vanyak3k and MariusCOW" },
+          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 95, stats: { igling: 92, mechanics: 95, clutch: 97 }, note: "1st at the 2026 Global Championship in Antwerp with SwizzY; 9th at the 2026 FNCS Major 1 Summit with SwizzY" }
         }
       },
       {
         id: "vic0", name: "vic0",
         seasons: {
-          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 80, clutch: 79 }, note: "Early EU Grand Finals qualifier" },
-          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 89, clutch: 89 }, note: "10th at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 94, stats: { igling: 91, mechanics: 94, clutch: 95 }, note: "C5 Major 3 EU Champion & 4th at 2024 LAN" },
-          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 94, stats: { igling: 92, mechanics: 94, clutch: 95 }, note: "C6 Major 1 EU Champion with Veno & Flickzy" },
-          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 92, stats: { igling: 91, mechanics: 92, clutch: 93 }, note: "3rd at 2026 Antwerp Global LAN with Malibuca" }
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 80, clutch: 79 }, note: "14th in C3S3 FNCS (EU) with YikesJxn" },
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 89, clutch: 89 }, note: "10th at the 2023 Global Championship in Copenhagen with Pinq" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 94, stats: { igling: 91, mechanics: 94, clutch: 95 }, note: "Won 2024 FNCS Major 3 (EU) with Flickzy; 5th in 2024 FNCS Major 1 (EU) with Pinq" },
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 94, stats: { igling: 92, mechanics: 94, clutch: 95 }, note: "14th at the 2025 Global Championship in Lyon with Flickzy and Veno; Won 2025 FNCS Major 1 (EU) with Flickzy and Veno" },
+          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 92, stats: { igling: 91, mechanics: 92, clutch: 93 }, note: "Won the 2026 FNCS Major 1 Summit with Malibuca" }
         }
       },
       {
         id: "flickzy", name: "Flickzy",
         seasons: {
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 77, stats: { igling: 67, mechanics: 84, clutch: 76 }, note: "Rookie EU cash cup standout" },
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 76, mechanics: 94, clutch: 87 }, note: "12th at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 80, mechanics: 96, clutch: 92 }, note: "C5 Major 3 EU Champion & 4th at 2024 LAN" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 81, mechanics: 96, clutch: 93 }, note: "C6 Major 1 EU Champion with Veno & vic0" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 80, mechanics: 92, clutch: 87 }, note: "Summit qualifier; 21st at Antwerp LAN" }
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 77, stats: { igling: 67, mechanics: 84, clutch: 76 }, note: "25th in C3S3 FNCS (EU) with Fray" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 76, mechanics: 94, clutch: 87 }, note: "12th at the 2023 Global Championship in Copenhagen with Grippey" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 80, mechanics: 96, clutch: 92 }, note: "4th at the 2024 Global Championship in Fort Worth with Vico; Won 2024 FNCS Major 3 (EU) with vic0" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 81, mechanics: 96, clutch: 93 }, note: "14th at the 2025 Global Championship in Lyon with vic0 and Veno; Won 2025 FNCS Major 1 (EU) with vic0 and Veno" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 80, mechanics: 92, clutch: 87 }, note: "21st at the 2026 Global Championship in Antwerp with Chap" }
         }
       },
       {
         id: "malibuca", name: "Malibuca",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 82, stats: { igling: 84, mechanics: 81, clutch: 82 }, note: "Breakout late-Chapter 2 EU Grand Finalist" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 92, mechanics: 89, clutch: 90 }, note: "Gamers8 LAN winner & EU Major podium" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 88, clutch: 89 }, note: "Multiple EU Major top-3 finishes" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 90, clutch: 92 }, note: "C5 Major 1 EU Champion with Merstach" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 89, clutch: 91 }, note: "8th at 2025 Lyon Global Championship" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 90, clutch: 93 }, note: "3rd at 2026 Antwerp Global LAN with vic0" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 82, stats: { igling: 84, mechanics: 81, clutch: 82 }, note: "7th in C2S8 FNCS (EU) with Merstach and shizogod" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 92, mechanics: 89, clutch: 90 }, note: "2nd in C3S3 EU FNCS with Merstach; Won Gamers8 2022 with EpikWhale" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 88, clutch: 89 }, note: "39th at the 2023 Global Championship in Copenhagen with Th0masHD; 3rd in 2023 FNCS Major 2 (EU) with Th0masHD" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 90, clutch: 92 }, note: "32nd at the 2024 Global Championship in Fort Worth with Merstach; Won 2024 FNCS Major 1 (EU) with Merstach" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 89, clutch: 91 }, note: "8th at the 2025 Global Championship in Lyon with Pinq and wox; 4th in 2025 FNCS Major 2 (EU) with Pinq and Wox" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 90, clutch: 93 }, note: "3rd at the 2026 Global Championship in Antwerp with Vico; Won the 2026 FNCS Major 1 Summit with vic0" }
         }
       },
       {
         id: "kami", name: "Kami",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 90, mechanics: 88, clutch: 95 }, note: "C2S8 EU FNCS Champion with Setty & Teeq" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 95, stats: { igling: 93, mechanics: 90, clutch: 98 }, note: "2022 FNCS Invitational LAN Champion with Setty" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 92, mechanics: 89, clutch: 96 }, note: "2nd at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 87 }, note: "23rd at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 90, mechanics: 87, clutch: 93 }, note: "4th at 2025 Lyon Global Championship" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 87, mechanics: 82, clutch: 87 }, note: "28th at 2026 Antwerp Global Championship" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 90, mechanics: 88, clutch: 95 }, note: "Won C2S8 FNCS (EU) with Setty and Teeq; 2nd in 2021 FNCS Grand Royale (EU) with Setty and Teeq" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 95, stats: { igling: 93, mechanics: 90, clutch: 98 }, note: "1st at the 2022 FNCS Invitational with Setty" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 92, mechanics: 89, clutch: 96 }, note: "2nd at the 2023 Global Championship in Copenhagen with Setty; 4th in 2023 FNCS Major 3 (EU) with Setty" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 87 }, note: "23rd at the 2024 Global Championship in Fort Worth with Setty; 3rd in 2024 FNCS Major 2 (EU) with Setty" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 90, mechanics: 87, clutch: 93 }, note: "4th at the 2025 Global Championship in Lyon with charyy and IDrop" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 87, mechanics: 82, clutch: 87 }, note: "28th at the 2026 Global Championship in Antwerp with charyy" }
         }
       },
       {
         id: "setty", name: "Setty",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 92 }, note: "C2S8 EU FNCS Champion with Kami & Teeq" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 95, stats: { igling: 97, mechanics: 89, clutch: 96 }, note: "2022 FNCS Invitational LAN Champion with Kami" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 88, clutch: 94 }, note: "2nd at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 89, mechanics: 80, clutch: 85 }, note: "EU Grand Finals IGL" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 95, mechanics: 87, clutch: 92 }, note: "3rd at 2025 Lyon Global Championship" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 92 }, note: "Won C2S8 FNCS (EU) with Kami and Teeq; 2nd in 2021 FNCS Grand Royale (EU) with Kami and Teeq" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 95, stats: { igling: 97, mechanics: 89, clutch: 96 }, note: "1st at the 2022 FNCS Invitational with Kami" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 88, clutch: 94 }, note: "2nd at the 2023 Global Championship in Copenhagen with Kami; 4th in 2023 FNCS Major 3 (EU) with Kami" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 89, mechanics: 80, clutch: 85 }, note: "23rd at the 2024 Global Championship in Fort Worth with Kami; 3rd in 2024 FNCS Major 2 (EU) with Kami" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 95, mechanics: 87, clutch: 92 }, note: "3rd at the 2025 Global Championship in Lyon with panzer and Japko; 4th in 2025 FNCS Major 3 (EU) with Japko and panzer" }
         }
       },
       {
         id: "clix", name: "Clix",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 91, clutch: 84 }, note: "Consistent NAE Trio Grand Finalist" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 81, stats: { igling: 73, mechanics: 87, clutch: 80 }, note: "Mixed NAE Duo results" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 82, stats: { igling: 75, mechanics: 87, clutch: 81 }, note: "Qualified for Copenhagen LAN" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 80, mechanics: 92, clutch: 88 }, note: "Resurgence year; 11th at 2024 Global LAN" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 87, stats: { igling: 80, mechanics: 91, clutch: 87 }, note: "18th at 2025 Lyon Global LAN" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 83, mechanics: 94, clutch: 91 }, note: "Career-best 4th place at 2026 Antwerp LAN with Rapid" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 91, clutch: 84 }, note: "14th in C2S4 FNCS (NAE) with Bizzle and illest" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 81, stats: { igling: 73, mechanics: 87, clutch: 80 }, note: "4th in C3S3 FNCS (NAE) with Dukez" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 82, stats: { igling: 75, mechanics: 87, clutch: 81 }, note: "Played at the 2023 Global Championship in Copenhagen with EpikWhale" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 80, mechanics: 92, clutch: 88 }, note: "11th at the 2024 Global Championship in Fort Worth with Veno; 4th in 2024 FNCS Major 3 (NAC) with Veno" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 87, stats: { igling: 80, mechanics: 91, clutch: 87 }, note: "18th at the 2025 Global Championship in Lyon with Higgs and Eomzo; 2nd in 2025 FNCS Major 2 (NAC) with Eomzo and Higgs" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 83, mechanics: 94, clutch: 91 }, note: "4th at the 2026 Global Championship in Antwerp with Rapid" }
         }
       },
       {
         id: "khanada", name: "Khanada",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 88, stats: { igling: 84, mechanics: 90, clutch: 90 }, note: "Top NAE Grand Finals support & clutch player" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 86, stats: { igling: 83, mechanics: 88, clutch: 88 }, note: "Consistent NAE Duo finalist" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 91, stats: { igling: 88, mechanics: 92, clutch: 93 }, note: "C4 Major 3 NAC Champion with Ajerss" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 84, mechanics: 87, clutch: 88 }, note: "20th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 88, mechanics: 90, clutch: 92 }, note: "5th at 2025 Lyon Global LAN with Rapid & Boltz" },
-          "Chapter 7 (2026)": { region: "NAW", role: "Support", overall: 87, stats: { igling: 85, mechanics: 88, clutch: 89 }, note: "C7 Major 1 NAW Champion with VicterV" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 88, stats: { igling: 84, mechanics: 90, clutch: 90 }, note: "4th in C2S7 FNCS (NAE) with Saf and Stretch" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 86, stats: { igling: 83, mechanics: 88, clutch: 88 }, note: "5th in C3S3 FNCS (NAE) with Ajerss" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 91, stats: { igling: 88, mechanics: 92, clutch: 93 }, note: "18th at the 2023 Global Championship in Copenhagen with Ajerss; Won 2023 FNCS Major 3 (NAC) with Ajerss" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 84, mechanics: 87, clutch: 88 }, note: "20th at the 2024 Global Championship in Fort Worth with Cooper; 3rd in 2024 FNCS Major 2 (NAC) with Cooper" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 88, mechanics: 90, clutch: 92 }, note: "5th at the 2025 Global Championship in Lyon with Boltz and Rapid; 3rd in 2025 FNCS Major 3 (NAC) with Boltz and Rapid" },
+          "Chapter 7 (2026)": { region: "NAW", role: "Support", overall: 87, stats: { igling: 85, mechanics: 88, clutch: 89 }, note: "45th at the 2026 Global Championship in Antwerp with Ark; Won 2026 FNCS Major 1 (NAW) with VicterV" }
         }
       },
       {
         id: "cooper", name: "Cooper",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 78, stats: { igling: 75, mechanics: 80, clutch: 79 }, note: "Early NAE Grand Finals appearances" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 85, stats: { igling: 82, mechanics: 86, clutch: 86 }, note: "Breakout NAE Duo contender" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 95, stats: { igling: 90, mechanics: 94, clutch: 97 }, note: "2023 Copenhagen FNCS Global Champion with Mero" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 84, mechanics: 86, clutch: 87 }, note: "20th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 86, mechanics: 88, clutch: 89 }, note: "13th at 2025 Lyon Global Championship" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 85, stats: { igling: 84, mechanics: 85, clutch: 86 }, note: "Summit qualifier with Reet" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 78, stats: { igling: 75, mechanics: 80, clutch: 79 }, note: "Simulation card with no verified result shown" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 85, stats: { igling: 82, mechanics: 86, clutch: 86 }, note: "30th in C3S3 FNCS (NAE) with Nani" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 95, stats: { igling: 90, mechanics: 94, clutch: 97 }, note: "1st at the 2023 Global Championship in Copenhagen with Mero; 2nd in 2023 FNCS Major 2 (NAC) with Mero" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 84, mechanics: 86, clutch: 87 }, note: "20th at the 2024 Global Championship in Fort Worth with Khanada; 3rd in 2024 FNCS Major 2 (NAC) with Khanada" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 86, mechanics: 88, clutch: 89 }, note: "13th at the 2025 Global Championship in Lyon with Curly and Reet; 3rd in 2025 FNCS Major 2 (NAC) with Curly and Reet" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 85, stats: { igling: 84, mechanics: 85, clutch: 86 }, note: "33rd at the 2026 Global Championship in Antwerp with Reet; 7th at the 2026 FNCS Major 1 Summit with Reet" }
         }
       },
       {
         id: "boltz", name: "Boltz",
         seasons: {
-          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 82, stats: { igling: 75, mechanics: 86, clutch: 81 }, note: "Rising NAW Grand Finals competitor" },
-          "Chapter 4 (2023)": { region: "NAW", role: "Fragger", overall: 86, stats: { igling: 78, mechanics: 90, clutch: 86 }, note: "C4 Major 1 NAW Champion with Thorik" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 90, stats: { igling: 81, mechanics: 94, clutch: 90 }, note: "7th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "5th at 2025 Lyon Global LAN with Rapid & Khanada" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "C7 Season 3 NAC Winner & 12th at Antwerp LAN" }
+          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 82, stats: { igling: 75, mechanics: 86, clutch: 81 }, note: "12th in C3S1 FNCS (NAW)" },
+          "Chapter 4 (2023)": { region: "NAW", role: "Fragger", overall: 86, stats: { igling: 78, mechanics: 90, clutch: 86 }, note: "48th at the 2023 Global Championship in Copenhagen with Thorik; Won 2023 FNCS Major 1 (NAW) with Thorik" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 90, stats: { igling: 81, mechanics: 94, clutch: 90 }, note: "7th at the 2024 Global Championship in Fort Worth with Brycx" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "5th at the 2025 Global Championship in Lyon with Khanada and Rapid; 3rd in 2025 FNCS Major 3 (NAC) with Khanada and Rapid" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "12th at the 2026 Global Championship in Antwerp with Acorn; Won 2026 FNCS Major 2 (NAC) with Acorn" }
         }
       },
       {
         id: "rapid", name: "Rapid",
         seasons: {
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 77, stats: { igling: 80, mechanics: 76, clutch: 77 }, note: "Early NAE qualifier runs" },
-          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 83, clutch: 86 }, note: "14th at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "9th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 91 }, note: "5th at 2025 Lyon Global Championship" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 88, clutch: 92 }, note: "4th at 2026 Antwerp Global LAN with Clix" }
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 77, stats: { igling: 80, mechanics: 76, clutch: 77 }, note: "24th in C3S3 NA East FNCS Qualifier 1, Round 4 with Ozone" },
+          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 83, clutch: 86 }, note: "14th at the 2023 Global Championship in Copenhagen with Higgs" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "9th at the 2024 Global Championship in Fort Worth with Higgs; 2nd in 2024 FNCS Major 3 (NAC) with Higgs" },
+          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 91 }, note: "5th at the 2025 Global Championship in Lyon with Boltz and Khanada; 3rd in 2025 FNCS Major 3 (NAC) with Boltz and Khanada" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 88, clutch: 92 }, note: "4th at the 2026 Global Championship in Antwerp with Clix" }
         }
       },
       {
         id: "reet", name: "Reet",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 76, mechanics: 93, clutch: 88 }, note: "C2S8 NAW Champion; dominant controller fragger" },
-          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 77, mechanics: 92, clutch: 88 }, note: "C3S1 & C3S3 NAW FNCS Champion" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 79, mechanics: 93, clutch: 89 }, note: "9th at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "12th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 80, mechanics: 91, clutch: 88 }, note: "13th at 2025 Lyon Global Championship" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 79, mechanics: 88, clutch: 85 }, note: "Summit qualifier with Cooper" }
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 76, mechanics: 93, clutch: 88 }, note: "Won C2S8 FNCS (NAW) with Snacky and Favs; Won the 2021 FNCS Grand Royale (NAW) with EpikWhale and Arkhram" },
+          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 77, mechanics: 92, clutch: 88 }, note: "27th at the 2022 FNCS Invitational with EpikWhale" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 79, mechanics: 93, clutch: 89 }, note: "9th at the 2023 Global Championship in Copenhagen with Ritual" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "12th at the 2024 Global Championship in Fort Worth with Ritual; 2nd in 2024 FNCS Major 2 (NAC) with Ritual" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 80, mechanics: 91, clutch: 88 }, note: "13th at the 2025 Global Championship in Lyon with Cooper and Curly; 3rd in 2025 FNCS Major 2 (NAC) with Cooper and Curly" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 79, mechanics: 88, clutch: 85 }, note: "33rd at the 2026 Global Championship in Antwerp with Cooper; 7th at the 2026 FNCS Major 1 Summit with Cooper" }
         }
       },
       {
         id: "epikwhale", name: "EpikWhale",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAW", role: "IGL", overall: 90, stats: { igling: 93, mechanics: 87, clutch: 91 }, note: "Won 6 NAW FNCS titles across Chapter 2" },
-          "Chapter 3 (2022)": { region: "NAW", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 88 }, note: "C3S1 NAW Champion with Reet" },
-          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 90, mechanics: 81, clutch: 85 }, note: "Transitioned to NA Central Majors" },
-          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 84, stats: { igling: 89, mechanics: 80, clutch: 84 }, note: "27th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAW", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "Returned to NAW Majors" },
-          "Chapter 7 (2026)": { region: "NAW", role: "IGL", overall: 87, stats: { igling: 91, mechanics: 83, clutch: 87 }, note: "7th career FNCS title in C7 Season 3 NAW" }
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "IGL", overall: 90, stats: { igling: 93, mechanics: 87, clutch: 91 }, note: "Won C2S2 FNCS (NAW) with Rehx; Won C2S4 FNCS (NAW) with Arkhram and Rehx" },
+          "Chapter 3 (2022)": { region: "NAW", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 88 }, note: "Won Gamers8 2022 with Malibuca" },
+          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 90, mechanics: 81, clutch: 85 }, note: "14th in 2023 FNCS Major 2 (NAC) with Reet" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 84, stats: { igling: 89, mechanics: 80, clutch: 84 }, note: "27th at the 2024 Global Championship in Fort Worth with Muz; 4th in 2024 FNCS Major 1 (NAC) with Clix" },
+          "Chapter 6 (2025)": { region: "NAW", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "31st at the 2025 Global Championship in Lyon with VicterV and Paperfn; 3rd in 2025 FNCS Major 3 (NAW) with Paper and VicterV" },
+          "Chapter 7 (2026)": { region: "NAW", role: "IGL", overall: 87, stats: { igling: 91, mechanics: 83, clutch: 87 }, note: "42nd at the 2026 Global Championship in Antwerp with PXMP; Won 2026 FNCS Major 2 (NAW) with PXMP" }
         }
       },
       {
         id: "mongraal", name: "Mongraal",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 76, mechanics: 97, clutch: 91 }, note: "Dominant C2S4 EU FNCS Champion with Mitr0 & TaySon" },
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 77, stats: { igling: 70, mechanics: 82, clutch: 76 }, note: "Semi-active competitive era" },
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 79, stats: { igling: 72, mechanics: 84, clutch: 78 }, note: "Comeback run qualifying for C5 Major 1 Finals" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 76, mechanics: 97, clutch: 91 }, note: "Won C2S4 FNCS (EU) with Mitr0 and TaySon; 2nd in C2S1 FNCS (EU) with BenjyFishy and Nayte and Wolfiez" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 77, stats: { igling: 70, mechanics: 82, clutch: 76 }, note: "Simulation card with no verified result shown" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 79, stats: { igling: 72, mechanics: 84, clutch: 78 }, note: "2024 EU FNCS Major 1 Grand Finalist with MrSavage" }
         }
       },
       {
         id: "vadeal", name: "Vadeal",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 78, mechanics: 96, clutch: 90 }, note: "Iconic EU Trio boxfighter alongside Rezon & Noahreyli" },
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 79, mechanics: 96, clutch: 91 }, note: "C3S3 EU FNCS Champion with JannisZ" },
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 91, clutch: 85 }, note: "Qualified for 2023 Copenhagen Global LAN" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 78, mechanics: 96, clutch: 90 }, note: "4th in 2021 FNCS Grand Royale (EU) with JannisZ and Noahreyli; 5th in C2S6 FNCS (EU) with Noahreyli and Rezon ay" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 79, mechanics: 96, clutch: 91 }, note: "Won C3S3 FNCS (EU) with JannisZ" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 91, clutch: 85 }, note: "36th at the 2023 Global Championship in Copenhagen with MrSavage" }
         }
       },
       {
         id: "vanyak3k", name: "Vanyak3k",
         seasons: {
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 81, mechanics: 78, clutch: 77 }, note: "Emerging EU IGL & mechanical talent" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 86, stats: { igling: 88, mechanics: 86, clutch: 85 }, note: "Breakout EU Grand Finals IGL" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 91, clutch: 92 }, note: "Back-to-back C5 Major 1 & Major 2 EU Champion" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 96, mechanics: 93, clutch: 94 }, note: "C6 Major 2 EU Champion & 2nd at Lyon LAN" }
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 81, mechanics: 78, clutch: 77 }, note: "Won C3S2 EU FNCS Semi-Final 2 with Karmy" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 86, stats: { igling: 88, mechanics: 86, clutch: 85 }, note: "13th at the 2023 Global Championship in Copenhagen with Karmy" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 91, clutch: 92 }, note: "Won 2024 FNCS Major 2 (EU) with SwizzY" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 96, mechanics: 93, clutch: 94 }, note: "2nd at the 2025 Global Championship in Lyon with Pixie and MariusCOW; Won 2025 FNCS Major 2 (EU) with MariusCOW and Pixie" }
         }
       },
       {
         id: "sky", name: "Sky",
         seasons: {
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 79, stats: { igling: 82, mechanics: 77, clutch: 79 }, note: "Rising EU Grand Finals IGL" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "Consistent EU Major top-10 IGL" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 95 }, note: "Dominant C7 Major 1 & Season 3 EU Champion; 5th at LAN" }
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 79, stats: { igling: 82, mechanics: 77, clutch: 79 }, note: "28th at the 2024 Global Championship in Fort Worth with Scroll" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "9th in 2025 FNCS Major 1 (EU) with IDrop and Scroll" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 95 }, note: "5th at the 2026 Global Championship in Antwerp with Scroll; Won 2026 FNCS Major 1 (EU) with Scroll" }
         }
       },
       {
         id: "scroll", name: "Scroll",
         seasons: {
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 84, clutch: 77 }, note: "Early EU Grand Finals qualifier" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 87, stats: { igling: 76, mechanics: 93, clutch: 86 }, note: "Breakout EU Trio fragger" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 94, stats: { igling: 81, mechanics: 98, clutch: 93 }, note: "Dominant C7 Major 1 & Season 3 EU Champion; 5th at LAN" }
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 84, clutch: 77 }, note: "28th at the 2024 Global Championship in Fort Worth with Sky" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 87, stats: { igling: 76, mechanics: 93, clutch: 86 }, note: "9th in 2025 FNCS Major 1 (EU) with IDrop and Sky" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 94, stats: { igling: 81, mechanics: 98, clutch: 93 }, note: "5th at the 2026 Global Championship in Antwerp with Sky; Won 2026 FNCS Major 1 (EU) with Sky" }
         }
       },
       {
         id: "shxrk", name: "Shxrk",
         seasons: {
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 79, stats: { igling: 70, mechanics: 85, clutch: 78 }, note: "Emerging EU Grand Finals fragger" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 79, mechanics: 93, clutch: 89 }, note: "Top EU Major contender" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 84, mechanics: 98, clutch: 96 }, note: "2nd at 2026 Antwerp Global LAN (2 pts off 1st)" }
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 79, stats: { igling: 70, mechanics: 85, clutch: 78 }, note: "Simulation card with no verified result shown" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 79, mechanics: 93, clutch: 89 }, note: "Won Game 4 of the 2025 Amar Cup with Rezon ay" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 95, stats: { igling: 84, mechanics: 98, clutch: 96 }, note: "2nd at the 2026 Global Championship in Antwerp with T3eny; Finished 2 points behind SwizzY and Pixie at Antwerp" }
         }
       },
       {
         id: "t3eny", name: "T3eny",
         seasons: {
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 81, mechanics: 77, clutch: 78 }, note: "Early EU qualifier appearances" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "Breakout EU Major finalist" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 88 }, note: "EU Major top-10 IGL" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 90, clutch: 94 }, note: "2nd at 2026 Antwerp Global LAN with Shxrk" }
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 81, mechanics: 77, clutch: 78 }, note: "17th at the 2023 Global Championship in Copenhagen with Misha" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "6th at the 2024 Global Championship in Fort Worth with Chap" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 88 }, note: "12th in 2025 FNCS Major 3 (EU) with TruleX" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 90, clutch: 94 }, note: "2nd at the 2026 Global Championship in Antwerp with Shxrk; Finished 2 points behind SwizzY and Pixie at Antwerp" }
         }
       },
       {
         id: "tjino", name: "Tjino",
         seasons: {
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 87, clutch: 81 }, note: "Rising EU mechanical talent" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 90, stats: { igling: 79, mechanics: 95, clutch: 90 }, note: "C6 Major 3 EU Champion with PabloWingu & Fredoxie" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 82, mechanics: 97, clutch: 93 }, note: "7th at Antwerp LAN (#1 elims) & C7S4 EU Solo Champ" }
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 87, clutch: 81 }, note: "20th in 2024 FNCS Major 3 (EU) with Skvii" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 90, stats: { igling: 79, mechanics: 95, clutch: 90 }, note: "7th at the 2025 Global Championship in Lyon with PabloWingu and Fredoxie; Won 2025 FNCS Major 3 (EU) with PabloWingu and Fredoxie" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 82, mechanics: 97, clutch: 93 }, note: "7th at the 2026 Global Championship in Antwerp with PabloWingu; Won 2026 FNCS Solos (EU)" }
         }
       },
       {
         id: "ritual", name: "Ritual",
         seasons: {
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 77, stats: { igling: 75, mechanics: 79, clutch: 78 }, note: "Early NAE qualifier runs" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 84, mechanics: 86, clutch: 88 }, note: "9th at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 87, stats: { igling: 85, mechanics: 87, clutch: 89 }, note: "12th at 2024 Fort Worth Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "Top NAC Major Trio finalist with Peterbot & Cold" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 87, mechanics: 89, clutch: 91 }, note: "11th at 2026 Antwerp Global LAN with Cold" }
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 77, stats: { igling: 75, mechanics: 79, clutch: 78 }, note: "32nd in C3S3 FNCS (NAE) with Tkay" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 84, mechanics: 86, clutch: 88 }, note: "9th at the 2023 Global Championship in Copenhagen with Reet" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 87, stats: { igling: 85, mechanics: 87, clutch: 89 }, note: "12th at the 2024 Global Championship in Fort Worth with Reet; 2nd in 2024 FNCS Major 2 (NAC) with Reet" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "15th at the 2025 Global Championship in Lyon with Cold and Peterbot; won NA Central FNCS Majors 2 and 3 together" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 87, mechanics: 89, clutch: 91 }, note: "11th at the 2026 Global Championship in Antwerp with Cold" }
         }
       },
       {
         id: "ajerss", name: "Ajerss",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 83, stats: { igling: 81, mechanics: 84, clutch: 84 }, note: "Consistent NAE Grand Finals support" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 86, stats: { igling: 84, mechanics: 86, clutch: 88 }, note: "Top NAE Duo Grand Finalist" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "C4 Major 3 NAC Champion with Khanada" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 85, mechanics: 86, clutch: 87 }, note: "16th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 88, mechanics: 90, clutch: 92 }, note: "C6 Major 1 NAC Champion with Acorn & Pollo" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 86, mechanics: 88, clutch: 90 }, note: "C7S4 NAC Solo FNCS Champion; qualified for Antwerp LAN" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 83, stats: { igling: 81, mechanics: 84, clutch: 84 }, note: "4th in C2S6 FNCS (NAE) with Degen and Skqttlеs" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 86, stats: { igling: 84, mechanics: 86, clutch: 88 }, note: "5th in C3S3 FNCS (NAE) with Khanada" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "18th at the 2023 Global Championship in Copenhagen with Khanada; Won 2023 FNCS Major 3 (NAC) with Khanada" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 86, stats: { igling: 85, mechanics: 86, clutch: 87 }, note: "16th at the 2024 Global Championship in Fort Worth with Rise (NA)" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 88, mechanics: 90, clutch: 92 }, note: "16th at the 2025 Global Championship in Lyon with Pollo and Acorn; Won 2025 FNCS Major 1 (NAC) with Pollo and Acorn" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 86, mechanics: 88, clutch: 90 }, note: "37th at the 2026 Global Championship in Antwerp with Veno; Won 2026 FNCS Solos (NAC)" }
         }
       },
       {
         id: "dukez", name: "Dukez",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 88, stats: { igling: 84, mechanics: 89, clutch: 90 }, note: "C2S7 NAE FNCS Champion with Justice & Userz" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 88, stats: { igling: 84, mechanics: 89, clutch: 90 }, note: "C3S3 NAE FNCS Champion with Mero" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 85, mechanics: 90, clutch: 91 }, note: "C4 Major 2 NAC Champion with Edgey" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 86, mechanics: 91, clutch: 92 }, note: "C5 Major 1 NAC Champion with Mero" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 91, stats: { igling: 87, mechanics: 92, clutch: 93 }, note: "C6 Major 1 NAC Champion with Peterbot & Mero" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 88, stats: { igling: 84, mechanics: 89, clutch: 90 }, note: "Won C2S7 FNCS (NAE) with Justice and Userz; Won the 2021 FNCS Grand Royale (NAE) with Bugha and Mero" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 88, stats: { igling: 84, mechanics: 89, clutch: 90 }, note: "4th in C3S3 FNCS (NAE) with Clix; 4th in C3S1 FNCS (NAE) with Jamper" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 85, mechanics: 90, clutch: 91 }, note: "32nd at the 2023 Global Championship in Copenhagen with Edgey; Won 2023 FNCS Major 2 (NAC) with Edgey" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 86, mechanics: 91, clutch: 92 }, note: "8th at the 2024 Global Championship in Fort Worth with Sphinx" },
+          "Chapter 6 (2025)": { region: "NAW", role: "Support", overall: 91, stats: { igling: 87, mechanics: 92, clutch: 93 }, note: "Won 2025 NA West FNCS Divisional Cup Finals Week 3 with EpikWhale and Cyrzr" }
         }
       },
       {
         id: "koyota", name: "Koyota",
         seasons: {
-          "Chapter 3 (2022)": { region: "ASIA", role: "Fragger", overall: 72, stats: { igling: 63, mechanics: 78, clutch: 71 }, note: "Rookie Asia cash cup standout" },
-          "Chapter 4 (2023)": { region: "ASIA", role: "Fragger", overall: 77, stats: { igling: 68, mechanics: 82, clutch: 76 }, note: "Breakout Asia Grand Finals year" },
-          "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 86, clutch: 81 }, note: "C5 Major 3 Asia Champion with xMipoli" },
-          "Chapter 6 (2025)": { region: "ASIA", role: "Fragger", overall: 84, stats: { igling: 75, mechanics: 88, clutch: 83 }, note: "2x C6 Asia Major Champion with Yuma & Rise" },
-          "Chapter 7 (2026)": { region: "ASIA", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 89, clutch: 84 }, note: "2x C7 Asia Champion & 8th at Antwerp LAN" }
+          "Chapter 3 (2022)": { region: "ASIA", role: "Fragger", overall: 72, stats: { igling: 63, mechanics: 78, clutch: 71 }, note: "7th in C3S1 FNCS (ASIA) with Pina" },
+          "Chapter 4 (2023)": { region: "ASIA", role: "Fragger", overall: 77, stats: { igling: 68, mechanics: 82, clutch: 76 }, note: "4th in 2023 FNCS Major 1 (ASIA) with Runa" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 86, clutch: 81 }, note: "24th at the 2024 Global Championship in Fort Worth with xMipoli; Won 2024 FNCS Major 3 (ASIA) with xMipoli" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Fragger", overall: 84, stats: { igling: 75, mechanics: 88, clutch: 83 }, note: "25th at the 2025 Global Championship in Lyon with Rise (Asia) and Yuma; Won 2025 FNCS Major 1 (ASIA) with Yuma and Rise (Asia)" },
+          "Chapter 7 (2026)": { region: "ASIA", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 89, clutch: 84 }, note: "8th at the 2026 Global Championship in Antwerp with Yuma; Won 2026 FNCS Major 1 (ASIA) with Yuma" }
         }
       },
       {
         id: "yuma", name: "Yuma",
         seasons: {
-          "Chapter 3 (2022)": { region: "ASIA", role: "IGL", overall: 73, stats: { igling: 76, mechanics: 72, clutch: 73 }, note: "Early Asia Grand Finals qualifier" },
-          "Chapter 4 (2023)": { region: "ASIA", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "C4 Major 2 Asia Champion with Jaemon" },
-          "Chapter 5 (2024)": { region: "ASIA", role: "IGL", overall: 79, stats: { igling: 82, mechanics: 77, clutch: 79 }, note: "Top Asia Major finalist" },
-          "Chapter 6 (2025)": { region: "ASIA", role: "IGL", overall: 83, stats: { igling: 86, mechanics: 80, clutch: 83 }, note: "2x C6 Asia Major Champion with Koyota & Rise" },
-          "Chapter 7 (2026)": { region: "ASIA", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "2x C7 Asia Champion & 8th at Antwerp LAN" }
+          "Chapter 3 (2022)": { region: "ASIA", role: "IGL", overall: 73, stats: { igling: 76, mechanics: 72, clutch: 73 }, note: "22nd in C3S3 FNCS (ASIA) with Sinklol" },
+          "Chapter 4 (2023)": { region: "ASIA", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "Won 2023 FNCS Major 2 (ASIA) with Jaemon" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "IGL", overall: 79, stats: { igling: 82, mechanics: 77, clutch: 79 }, note: "43rd at the 2024 Global Championship in Fort Worth with Rise (Asia); 2nd in 2024 FNCS Major 3 (ASIA) with Rise (Asia)" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "IGL", overall: 83, stats: { igling: 86, mechanics: 80, clutch: 83 }, note: "25th at the 2025 Global Championship in Lyon with Rise (Asia) and Koyota; Won 2025 FNCS Major 1 (ASIA) with Koyota and Rise (Asia)" },
+          "Chapter 7 (2026)": { region: "ASIA", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "8th at the 2026 Global Championship in Antwerp with Koyota; Won 2026 FNCS Major 1 (ASIA) with Koyota" }
         }
       },
       {
         id: "muz", name: "Muz",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "OCE", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 89, clutch: 86 }, note: "Won C2S5/S6 OCE, then won C2S8 NAE with Bugha & Mero" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 86, stats: { igling: 79, mechanics: 89, clutch: 86 }, note: "Full-time NAE Grand Finals competitor" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 80, mechanics: 88, clutch: 85 }, note: "30th at 2023 Copenhagen Global Championship" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 81, mechanics: 87, clutch: 85 }, note: "27th at 2024 Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 83, mechanics: 90, clutch: 88 }, note: "10th at 2025 Lyon Global Championship" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 81, mechanics: 87, clutch: 85 }, note: "Qualified for 2026 Antwerp Global LAN" }
+          "Chapter 2 (2019-2021)": { region: "OCE", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 89, clutch: 86 }, note: "Won C2S5 and C2S6 in Oceania with Looter and Speedy, then C2S8 in NA East with Bugha and Mero" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 86, stats: { igling: 79, mechanics: 89, clutch: 86 }, note: "Played at the 2022 FNCS Invitational with Looter" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 80, mechanics: 88, clutch: 85 }, note: "30th at the 2023 Global Championship in Copenhagen with Paper" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 81, mechanics: 87, clutch: 85 }, note: "27th at the 2024 Global Championship in Fort Worth with EpikWhale" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 83, mechanics: 90, clutch: 88 }, note: "10th at the 2025 Global Championship in Lyon with Sphinx and Shadow1x; 5th in 2025 FNCS Major 3 (NAC) with Shadow and Sphinx" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 81, mechanics: 87, clutch: 85 }, note: "31st at the 2026 Global Championship in Antwerp with Rise (NA)" }
         }
       },
       {
         id: "k1ng", name: "K1nG",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "BR", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 88, clutch: 85 }, note: "3x Brazil FNCS Champion (C2S3, C2S5, C2S6)" },
-          "Chapter 3 (2022)": { region: "BR", role: "Fragger", overall: 81, stats: { igling: 74, mechanics: 84, clutch: 81 }, note: "Top Brazil Grand Finals contender" },
-          "Chapter 4 (2023)": { region: "BR", role: "Fragger", overall: 85, stats: { igling: 77, mechanics: 88, clutch: 85 }, note: "Back-to-back C4 Major 2 & Major 3 BR Champion" },
-          "Chapter 5 (2024)": { region: "BR", role: "Fragger", overall: 84, stats: { igling: 77, mechanics: 87, clutch: 84 }, note: "C5 Major 3 Brazil Champion with Fazer" },
-          "Chapter 6 (2025)": { region: "BR", role: "Fragger", overall: 83, stats: { igling: 77, mechanics: 85, clutch: 83 }, note: "C6 Major 1 Brazil Champion with Fazer & Phzin" }
+          "Chapter 2 (2019-2021)": { region: "BR", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 88, clutch: 85 }, note: "Won C2S3 FNCS (BR); Won C2S5 FNCS (BR) with Seeyun and Cadu" },
+          "Chapter 3 (2022)": { region: "BR", role: "Fragger", overall: 81, stats: { igling: 74, mechanics: 84, clutch: 81 }, note: "7th in C3S1 FNCS (BR) with Seeyun" },
+          "Chapter 4 (2023)": { region: "BR", role: "Fragger", overall: 85, stats: { igling: 77, mechanics: 88, clutch: 85 }, note: "Won 2023 FNCS Major 2 (BR) with Fazer; Won 2023 FNCS Major 3 (BR) with Fazer" },
+          "Chapter 5 (2024)": { region: "BR", role: "Fragger", overall: 84, stats: { igling: 77, mechanics: 87, clutch: 84 }, note: "22nd at the 2024 Global Championship in Fort Worth with Fazer; Won 2024 FNCS Major 3 (BR) with Fazer" },
+          "Chapter 6 (2025)": { region: "BR", role: "Fragger", overall: 83, stats: { igling: 77, mechanics: 85, clutch: 83 }, note: "11th at the 2025 Global Championship in Lyon with Phzin and Fazer; Won 2025 FNCS Major 1 (BR) with Phzin and Fazer" }
         }
       },
       {
         id: "fks", name: "FKS",
         seasons: {
-          "Chapter 3 (2022)": { region: "ME", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "C3S1 Middle East FNCS Champion with Bleed" },
-          "Chapter 4 (2023)": { region: "ME", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "Top ME Grand Finals IGL" },
-          "Chapter 5 (2024)": { region: "ME", role: "IGL", overall: 82, stats: { igling: 85, mechanics: 79, clutch: 82 }, note: "C5 Major 2 Middle East Champion with Adapter" },
-          "Chapter 6 (2025)": { region: "ME", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "Multi-time Middle East FNCS Champion" },
-          "Chapter 7 (2026)": { region: "ME", role: "IGL", overall: 83, stats: { igling: 86, mechanics: 80, clutch: 83 }, note: "C7 Major 1 Middle East Champion with Hero" }
+          "Chapter 3 (2022)": { region: "ME", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "Won C3S1 FNCS (ME) with Bleed; 3rd in C3S3 FNCS (ME) with Spy" },
+          "Chapter 4 (2023)": { region: "ME", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "4th in 2023 FNCS Major 1 (ME) with Adapter" },
+          "Chapter 5 (2024)": { region: "ME", role: "IGL", overall: 82, stats: { igling: 85, mechanics: 79, clutch: 82 }, note: "39th at the 2024 Global Championship in Fort Worth with Adapter; Won 2024 FNCS Major 2 (ME) with Adapter" },
+          "Chapter 6 (2025)": { region: "ME", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "21st at the 2025 Global Championship in Lyon with Glory 5aald and Hero; Won 2025 FNCS Major 1 (ME) with Hero and 5aald" },
+          "Chapter 7 (2026)": { region: "ME", role: "IGL", overall: 83, stats: { igling: 86, mechanics: 80, clutch: 83 }, note: "Won 2026 FNCS Major 1 (ME) with Hero" }
         }
       },
       {
         id: "th0mashd", name: "Th0masHD",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 91, stats: { igling: 84, mechanics: 92, clutch: 94 }, note: "Perennial EU Grand Finals podium finisher & sniper specialist" },
-          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 94, stats: { igling: 87, mechanics: 94, clutch: 96 }, note: "2nd at 2022 FNCS Invitational LAN alongside Anas" },
-          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 95, stats: { igling: 88, mechanics: 95, clutch: 97 }, note: "Multiple EU Major podiums & elite LAN clutch anchor" },
-          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 92, stats: { igling: 86, mechanics: 92, clutch: 95 }, note: "Top-5 finisher at 2024 Global Championship with Queasy" },
-          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "Veteran EU Trio Grand Finalist" },
-          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "22nd at 2026 Antwerp Global LAN with FoCuS" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 91, stats: { igling: 84, mechanics: 92, clutch: 94 }, note: "3rd at the 2021 EU FNCS Grand Royale with Anas and Queasy; 4th in C2S6 FNCS (EU) with Anas and Flikk" },
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 94, stats: { igling: 87, mechanics: 94, clutch: 96 }, note: "4th at the 2022 FNCS Invitational with Trippernn; 3rd in C3S1 FNCS (EU) with TaySon" },
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 95, stats: { igling: 88, mechanics: 95, clutch: 97 }, note: "39th at the 2023 Global Championship in Copenhagen with Malibuca; 3rd in 2023 FNCS Major 2 (EU) with Malibuca" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 92, stats: { igling: 86, mechanics: 92, clutch: 95 }, note: "2nd at the 2024 Global Championship in Fort Worth with Queasy; 2nd in 2024 FNCS Major 1 (EU) with Queasy" },
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "8th in 2025 FNCS Major 2 (EU) with panzer and upl" },
+          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "22nd at the 2026 Global Championship in Antwerp with Focus yhyh" }
         }
       },
       {
         id: "jannisz", name: "JannisZ",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 95, mechanics: 91, clutch: 95 }, note: "C2S2 Solo Champion & C2S5 Trio Champion with Hen & Chapix" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 94, mechanics: 90, clutch: 94 }, note: "C3S3 EU FNCS Champion alongside Vadeal" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 88 }, note: "Consistent EU Major Grand Finals IGL" },
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 85 }, note: "Veteran EU Major finalist" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 90 }, note: "13th at 2026 Antwerp Global LAN with Rax" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 95, mechanics: 91, clutch: 95 }, note: "Won the 2020 FNCS Invitational (EU); Won C2S5 FNCS (EU) with Hen and chapix" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 94, mechanics: 90, clutch: 94 }, note: "Won C3S3 FNCS (EU) with Vadeal; 4th in C3S1 FNCS (EU) with Vortex" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 88 }, note: "28th at the 2023 Global Championship in Copenhagen with Rezon ay; 3rd in 2023 FNCS Major 1 (EU) with Rezon ay" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 85 }, note: "15th at the 2024 Global Championship in Fort Worth with Pixie" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 90 }, note: "13th at the 2026 Global Championship in Antwerp with Rax" }
         }
       },
       {
         id: "aqua", name: "Aqua",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 95, mechanics: 90, clutch: 94 }, note: "World Cup winner & dominant Chapter 2 EU Trio IGL" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 96, mechanics: 90, clutch: 95 }, note: "C3S2 EU FNCS Champion alongside Veno" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 95, mechanics: 90, clutch: 94 }, note: "Won the 2019 Fortnite World Cup Duos with Nyhrox; 3rd in C2S8 FNCS (EU) with crr and Fastroki" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 96, mechanics: 90, clutch: 95 }, note: "Won C3S2 FNCS (EU) with Veno" }
         }
       },
       {
         id: "hen", name: "Hen",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 78, mechanics: 96, clutch: 93 }, note: "C2S5 EU Trio FNCS Champion with JannisZ & Chapix" },
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 94, stats: { igling: 79, mechanics: 97, clutch: 94 }, note: "Back-to-back FNCS title in C3S1 with Queasy" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 78, mechanics: 96, clutch: 93 }, note: "Won C2S5 FNCS (EU) with JannisZ and chapix; Won the 2021 FNCS Grand Royale (EU) with TaySon and chapix" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 94, stats: { igling: 79, mechanics: 97, clutch: 94 }, note: "6th at the 2022 FNCS Invitational with Vortex; Won C3S1 FNCS (EU) with Queasy" }
         }
       },
       {
         id: "chapix", name: "chapix",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 92, stats: { igling: 86, mechanics: 92, clutch: 94 }, note: "C2S5 EU Trio FNCS Champion with Hen & JannisZ" },
-          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 93, stats: { igling: 87, mechanics: 93, clutch: 95 }, note: "C3S1 EU FNCS Champion with Queasy & Hen" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 92, stats: { igling: 86, mechanics: 92, clutch: 94 }, note: "Won C2S5 FNCS (EU) with Hen and JannisZ; Won the 2021 FNCS Grand Royale (EU) with Hen and TaySon" },
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 93, stats: { igling: 87, mechanics: 93, clutch: 95 }, note: "32nd at the 2022 FNCS Invitational with TaySon" }
         }
       },
       {
         id: "rezonay", name: "Rezon ay",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 77, mechanics: 97, clutch: 91 }, note: "Iconic Chapter 2 boxfighter alongside Vadeal & Noahreyli" },
-          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 76, mechanics: 93, clutch: 88 }, note: "Consistent EU Duo Grand Finalist" },
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "EU Major Grand Finalist" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 79, mechanics: 92, clutch: 89 }, note: "Resurgence year in C6 EU Trio Majors" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 77, mechanics: 97, clutch: 91 }, note: "5th in C2S7 FNCS (EU) with TaySon and Veno; 5th in C2S6 FNCS (EU) with Noahreyli and Vadeal" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 76, mechanics: 93, clutch: 88 }, note: "7th in C3S1 FNCS (EU) with Vadeal" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "28th at the 2023 Global Championship in Copenhagen with JannisZ; 3rd in 2023 FNCS Major 1 (EU) with JannisZ" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 79, mechanics: 92, clutch: 89 }, note: "9th at the 2025 Global Championship in Lyon with MrSavage and Chap" }
         }
       },
       {
         id: "noahreyli", name: "Noahreyli",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 90, clutch: 92 }, note: "Led iconic Chapter 2 EU Trio with Vadeal & Rezon ay" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 86, clutch: 88 }, note: "2022 Invitational LAN qualifier & EU Major finalist" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "Veteran EU Major IGL" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 90, clutch: 92 }, note: "4th in 2021 FNCS Grand Royale (EU) with JannisZ and Vadeal; 5th in C2S6 FNCS (EU) with Rezon ay and Vadeal" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 86, clutch: 88 }, note: "7th at the 2022 FNCS Invitational with BadSniper" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "16th in 2023 EU FNCS Major 3 Week 3 Finals with Juu" }
         }
       },
       {
         id: "mrsavage", name: "MrSavage",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 90, mechanics: 87, clutch: 88 }, note: "DreamHack Anaheim winner & perennial EU Trio finalist" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 84, clutch: 85 }, note: "2022 FNCS Invitational LAN competitor" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 83, stats: { igling: 87, mechanics: 81, clutch: 83 }, note: "EU Major Grand Finalist" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 91, mechanics: 86, clutch: 90 }, note: "Qualified for 2025 Lyon Global LAN via C6 Major 3" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 90, mechanics: 87, clutch: 88 }, note: "Won DreamHack Anaheim 2020; 2nd in C2S6 FNCS (EU) with Endretta and Refsgaard" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 84, clutch: 85 }, note: "31st at the 2022 FNCS Invitational with IDrop" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 83, stats: { igling: 87, mechanics: 81, clutch: 83 }, note: "36th at the 2023 Global Championship in Copenhagen with Vadeal" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 91, mechanics: 86, clutch: 90 }, note: "9th at the 2025 Global Championship in Lyon with Chap and Rezon ay" }
         }
       },
       {
         id: "andilex", name: "Andilex",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 93, mechanics: 88, clutch: 91 }, note: "C2S2 EU runner-up & dominant French Trio IGL" },
-          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "2022 FNCS Invitational LAN qualifier" },
-          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "Consistent EU Major Grand Finalist" }
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 93, mechanics: 88, clutch: 91 }, note: "Won C2S2 FNCS (EU) with Nayte; 2nd in C2S4 FNCS (EU) with JannisZ and xsweeze" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "13th in C3S1 FNCS (EU) with xsweeze" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "15th in 2023 FNCS Major 2 (EU) with Dyox" }
         }
       },
       {
         id: "pablowingu", name: "PabloWingu",
         seasons: {
-          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 87, mechanics: 91, clutch: 93 }, note: "C6 Major 3 EU Champion with Tjino & Fredoxie" },
-          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 92, stats: { igling: 89, mechanics: 92, clutch: 94 }, note: "7th at 2026 Antwerp Global LAN alongside Tjino" }
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 87, mechanics: 91, clutch: 93 }, note: "7th at the 2025 Global Championship in Lyon with Tjino and Fredoxie; Won 2025 FNCS Major 3 (EU) with Tjino and Fredoxie" },
+          "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 92, stats: { igling: 89, mechanics: 92, clutch: 94 }, note: "7th at the 2026 Global Championship in Antwerp with Tjino" }
         }
       },
       {
         id: "fredoxie", name: "Fredoxie",
         seasons: {
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 89, clutch: 92 }, note: "C6 Major 3 EU Champion with Tjino & PabloWingu" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "Top EU Major & Antwerp LAN IGL" }
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 89, clutch: 92 }, note: "7th at the 2025 Global Championship in Lyon with PabloWingu and Tjino; Won 2025 FNCS Major 3 (EU) with Tjino and PabloWingu" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "48th in the 2026 EU FNCS Global Championship Last Chance Finals with MariusCOW" }
         }
       },
       {
         id: "mariuscow", name: "MariusCOW",
         seasons: {
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 91, clutch: 85 }, note: "Breakout EU Major fragger" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 81, mechanics: 96, clutch: 93 }, note: "2nd at 2025 Lyon Global LAN with Vanyak3k & Pixie" }
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 91, clutch: 85 }, note: "4th in 2024 FNCS Major 1 (EU) with Sangild" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 81, mechanics: 96, clutch: 93 }, note: "2nd at the 2025 Global Championship in Lyon with Vanyak3k and Pixie; Won 2025 FNCS Major 2 (EU) with Vanyak3k and Pixie" }
         }
       },
       {
         id: "charyy", name: "charyy",
         seasons: {
-          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 74, mechanics: 89, clutch: 83 }, note: "Emerging EU Major fragger" },
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 90, clutch: 84 }, note: "Consistent EU Grand Finals fragger" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 80, mechanics: 94, clutch: 91 }, note: "4th at 2025 Lyon Global LAN with Kami & IDrop" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 85 }, note: "28th at 2026 Antwerp Global Championship" }
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 74, mechanics: 89, clutch: 83 }, note: "19th at the 2023 Global Championship in Copenhagen with G13ras" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 90, clutch: 84 }, note: "29th at the 2024 Global Championship in Fort Worth with G13ras" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 80, mechanics: 94, clutch: 91 }, note: "4th at the 2025 Global Championship in Lyon with Kami and IDrop" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 85 }, note: "28th at the 2026 Global Championship in Antwerp with Kami; Won the 2026 Solo Reload FNCS (EU)" }
         }
       },
       {
         id: "idrop", name: "IDrop",
         seasons: {
-          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "Consistent EU Major IGL" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 88, clutch: 91 }, note: "4th at 2025 Lyon Global LAN with Kami & charyy" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "24th at 2026 Antwerp Global LAN with Ghonzo" }
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "11th in 2024 FNCS Major 1 (EU) with nebs" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 88, clutch: 91 }, note: "4th at the 2025 Global Championship in Lyon with Kami and charyy; 9th in 2025 FNCS Major 1 (EU) with Sky and Scroll" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "24th at the 2026 Global Championship in Antwerp with solary ghonzoǃ" }
         }
       },
       {
         id: "japko", name: "Japko",
         seasons: {
-          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 85, clutch: 85 }, note: "Breakout EU Major support" },
-          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 86, stats: { igling: 83, mechanics: 87, clutch: 87 }, note: "Top-10 EU Major support player" },
-          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "3rd at 2025 Lyon Global LAN with Setty & panzer" }
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 85, clutch: 85 }, note: "23rd in 2023 FNCS Major 3 (EU) with Packo" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 86, stats: { igling: 83, mechanics: 87, clutch: 87 }, note: "10th at the 2024 Global Championship in Fort Worth with SwizzY" },
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "3rd at the 2025 Global Championship in Lyon with panzer and Setty; 4th in 2025 FNCS Major 3 (EU) with panzer and Setty" }
         }
       },
       {
         id: "panzer", name: "panzer",
         seasons: {
-          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 90, clutch: 84 }, note: "Rising EU mechanical fragger" },
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 80, mechanics: 95, clutch: 91 }, note: "3rd at 2025 Lyon Global LAN with Setty & Japko" }
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 85, stats: { igling: 75, mechanics: 90, clutch: 84 }, note: "32nd in 2024 FNCS Major 3 (EU) with Eltensy" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 80, mechanics: 95, clutch: 91 }, note: "3rd at the 2025 Global Championship in Lyon with Setty and Japko; 4th in 2025 FNCS Major 3 (EU) with Japko and Setty" }
         }
       },
       {
         id: "darm", name: "Darm",
         seasons: {
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 78, mechanics: 93, clutch: 89 }, note: "Top EU Major Trio fragger" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 80, mechanics: 95, clutch: 90 }, note: "9th at 2026 Antwerp Global LAN with Demus" }
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 78, mechanics: 93, clutch: 89 }, note: "6th at the 2025 Global Championship in Lyon with Demus and pixx; 3rd in 2025 FNCS Major 2 (EU) with Demus and pixx" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 80, mechanics: 95, clutch: 90 }, note: "9th at the 2026 Global Championship in Antwerp with Demus; 10th at the 2026 FNCS Major 1 Summit with Demus" }
         }
       },
       {
         id: "demus", name: "Demus",
         seasons: {
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "Consistent EU Major Grand Finals IGL" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 93, mechanics: 87, clutch: 90 }, note: "9th at 2026 Antwerp Global LAN with Darm" }
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "6th at the 2025 Global Championship in Lyon with Darm and pixx; 3rd in 2025 FNCS Major 2 (EU) with Darm and pixx" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 90, stats: { igling: 93, mechanics: 87, clutch: 90 }, note: "9th at the 2026 Global Championship in Antwerp with Darm; 10th at the 2026 FNCS Major 1 Summit with Darm" }
         }
       },
       {
         id: "cr1nge", name: "Cr1nge",
         seasons: {
-          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 74, mechanics: 89, clutch: 83 }, note: "Emerging EU mechanical fragger" },
-          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 80, mechanics: 96, clutch: 91 }, note: "6th at 2026 Antwerp Global LAN with Twi" }
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 74, mechanics: 89, clutch: 83 }, note: "9th in 2025 EU FNCS Divisional Cup Week 1" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 92, stats: { igling: 80, mechanics: 96, clutch: 91 }, note: "6th at the 2026 Global Championship in Antwerp with Twi; 6th in 2026 FNCS Major 2 (EU) with Twi" }
         }
       },
       {
         id: "twi", name: "Twi",
         seasons: {
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "Up-and-coming EU Grand Finals IGL" },
-          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 88, clutch: 91 }, note: "6th at 2026 Antwerp Global LAN with Cr1nge" }
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "2nd in 2025 EU FNCS Showdown Cup Week 3 with Deckzee and Eclipse" },
+          "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 88, clutch: 91 }, note: "6th at the 2026 Global Championship in Antwerp with Cr1nge; 6th in 2026 FNCS Major 2 (EU) with Cr1nge" }
         }
       },
       {
         id: "cented", name: "Cented",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 93, stats: { igling: 95, mechanics: 90, clutch: 94 }, note: "4x consecutive 2nd-place NAE FNCS finisher with Edgey & Commandment" },
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "Consistent NAE Duo Grand Finals IGL" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 93, stats: { igling: 95, mechanics: 90, clutch: 94 }, note: "2nd in four consecutive NA East FNCS finals with Edgey and Commandment; 4th in C2S8 FNCS (NAE) with Commandment and Stretch" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "3rd at the 2022 FNCS Invitational with Cold; 5th in C3S1 FNCS (NAE) with Cold" }
         }
       },
       {
         id: "edgey", name: "Edgey",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 91, stats: { igling: 87, mechanics: 91, clutch: 93 }, note: "4x NAE FNCS runner-up with Cented & Commandment" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "C3S2 NAE FNCS Champion alongside Acorn" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "C4 Major 2 NAC Champion alongside Dukez" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 91, stats: { igling: 87, mechanics: 91, clutch: 93 }, note: "2nd in four consecutive NA East FNCS finals with Cented and Commandment; 2nd in C2S7 FNCS (NAE) with Cented and Commandment" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "4th in C3S2 NA East FNCS with Acorn" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "32nd at the 2023 Global Championship in Copenhagen with Dukez; Won 2023 FNCS Major 2 (NAC) with Dukez" }
         }
       },
       {
         id: "commandment", name: "Commandment",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 92, stats: { igling: 80, mechanics: 95, clutch: 92 }, note: "Chapter 2 NAE Trio powerhouse with Cented & Edgey" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 91, clutch: 88 }, note: "2022 FNCS Invitational LAN qualifier" },
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 78, mechanics: 88, clutch: 85 }, note: "Consistent NAC Major Grand Finalist" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 92, stats: { igling: 80, mechanics: 95, clutch: 92 }, note: "2nd in four consecutive NA East FNCS finals with Cented and Edgey; 4th in C2S8 FNCS (NAE) with Cented and Stretch" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 91, clutch: 88 }, note: "Won C3S3 FNCS (NAE) with Avery" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 78, mechanics: 88, clutch: 85 }, note: "Played in the 2023 NA Central FNCS Major 2 weekly finals" }
         }
       },
       {
         id: "deyy", name: "Deyy",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 94, stats: { igling: 76, mechanics: 97, clutch: 94 }, note: "3x NAE Trio FNCS Champion with Mero & Reverse2k" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 89, stats: { igling: 75, mechanics: 93, clutch: 89 }, note: "Top NAE controller fragger & Grand Finalist" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 94, stats: { igling: 76, mechanics: 97, clutch: 94 }, note: "Won C2S4 FNCS (NAE) with Mero and Reverse2k; Won C2S6 FNCS (NAE) with Mero and Reverse2k" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 89, stats: { igling: 75, mechanics: 93, clutch: 89 }, note: "7th in C3S1 FNCS (NAE) with Clix" }
         }
       },
       {
         id: "reverse2k", name: "Reverse2k",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 86, clutch: 93 }, note: "3x NAE Trio FNCS Champion leading Mero & Deyy" },
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 86, stats: { igling: 90, mechanics: 81, clutch: 87 }, note: "Veteran NAE Grand Finals IGL" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 86, clutch: 93 }, note: "Won C2S4 FNCS (NAE) with Deyy and Mero; Won C2S6 FNCS (NAE) with Deyy and Mero" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 86, stats: { igling: 90, mechanics: 81, clutch: 87 }, note: "Played in C3S3 NA East FNCS Qualifier 1 with Resypical" }
         }
       },
       {
         id: "stretch", name: "Stretch",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 89, clutch: 92 }, note: "C2S4 NAE Trio FNCS Champion with Zayt & Saf" },
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "Consistent NAE Grand Finals IGL" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 89, clutch: 92 }, note: "4th in C2S4 NA East FNCS with Zayt and Saf; 4th in C2S8 FNCS (NAE) with Cented and Commandment" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "8th in C3S1 FNCS (NAE) with Commandment" }
         }
       },
       {
         id: "zayt", name: "Zayt",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 95, mechanics: 86, clutch: 92 }, note: "C2S4 NAE Trio FNCS Champion alongside Saf & Stretch" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 95, mechanics: 86, clutch: 92 }, note: "Won C2S2 FNCS (NAE) with Saf; 4th in C2S4 NA East FNCS with Saf and Stretch" }
         }
       },
       {
         id: "saf", name: "Saf",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "C2S4 NAE Trio FNCS Champion with Zayt & Stretch" },
-          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 87, stats: { igling: 85, mechanics: 86, clutch: 89 }, note: "Veteran NAE Grand Finals support" }
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "Won C2S2 FNCS (NAE) with Zayt; 4th in C2S4 NA East FNCS with Zayt and Stretch" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 87, stats: { igling: 85, mechanics: 86, clutch: 89 }, note: "Simulation card with no verified result shown" }
         }
       },
       {
         id: "arkhram", name: "Arkhram",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAW", role: "Fragger", overall: 94, stats: { igling: 79, mechanics: 96, clutch: 95 }, note: "6x NAW FNCS Champion with EpikWhale & Rehx" },
-          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 87, stats: { igling: 77, mechanics: 90, clutch: 87 }, note: "2022 FNCS Invitational LAN qualifier" }
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "Fragger", overall: 94, stats: { igling: 79, mechanics: 96, clutch: 95 }, note: "Won the 2020 FNCS Invitational (NAW); Won C2S4 FNCS (NAW) with EpikWhale and Rehx" },
+          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 87, stats: { igling: 77, mechanics: 90, clutch: 87 }, note: "44th at Gamers8 2022 with Falconer" }
         }
       },
       {
         id: "ark", name: "Ark",
         seasons: {
-          "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 85, stats: { igling: 89, mechanics: 81, clutch: 85 }, note: "C6 Major 2 NAW Champion with Sxhool & Salko" },
-          "Chapter 7 (2026)": { region: "NAW", role: "Fragger", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "2026 Antwerp Global LAN qualifier with Khanada" }
+          "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 85, stats: { igling: 89, mechanics: 81, clutch: 85 }, note: "Won 2025 FNCS Major 2 (NAW) with Sxhool and Salko; 2nd in 2025 FNCS Major 3 (NAW) with Salko and Sxhool" },
+          "Chapter 7 (2026)": { region: "NAW", role: "Fragger", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "45th at the 2026 Global Championship in Antwerp with Khanada" }
         }
       },
       {
         id: "rehx", name: "Rehx",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "NAW", role: "Support", overall: 89, stats: { igling: 85, mechanics: 90, clutch: 91 }, note: "Multi-time NAW Trio FNCS Champion with EpikWhale & Arkhram" },
-          "Chapter 3 (2022)": { region: "NAW", role: "Support", overall: 86, stats: { igling: 83, mechanics: 87, clutch: 87 }, note: "Top NAW Grand Finals support player" }
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "Support", overall: 89, stats: { igling: 85, mechanics: 90, clutch: 91 }, note: "Won C2S2 FNCS (NAW) with EpikWhale; Won C2S4 FNCS (NAW) with EpikWhale and Arkhram" },
+          "Chapter 3 (2022)": { region: "NAW", role: "Support", overall: 86, stats: { igling: 83, mechanics: 87, clutch: 87 }, note: "Simulation card with no verified result shown" }
         }
       },
       {
         id: "eomzo", name: "Eomzo",
         seasons: {
-          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 77, mechanics: 92, clutch: 88 }, note: "Breakout NAC Major fragger & Copenhagen LAN qualifier" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 87, stats: { igling: 77, mechanics: 91, clutch: 87 }, note: "Consistent NAC Grand Finals fragger" },
-          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "Transitioned to IGL; C6 Major 2 finalist with Clix & Higgs" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 86, stats: { igling: 90, mechanics: 83, clutch: 86 }, note: "2026 Antwerp Global Championship IGL" }
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 77, mechanics: 92, clutch: 88 }, note: "8th at the 2023 Global Championship in Copenhagen with Rise (NA); 3rd in 2023 FNCS Major 3 (NAC) with Rise (NA)" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 87, stats: { igling: 77, mechanics: 91, clutch: 87 }, note: "15th in 2024 FNCS Major 3 (NAC) with TaySon" },
+          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "18th at the 2025 Global Championship in Lyon with Clix and Higgs; 2nd in 2025 FNCS Major 2 (NAC) with Clix and Higgs" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 86, stats: { igling: 90, mechanics: 83, clutch: 86 }, note: "32nd at the 2026 Global Championship in Antwerp with josh" }
         }
       },
       {
         id: "higgs", name: "Higgs",
         seasons: {
-          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 85, stats: { igling: 83, mechanics: 86, clutch: 87 }, note: "Emerging NAC Major support player" },
-          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "9th at 2024 Fort Worth Global Championship" },
-          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 86, mechanics: 88, clutch: 90 }, note: "C6 Major 2 NAC finalist with Clix & Eomzo" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 90, stats: { igling: 93, mechanics: 87, clutch: 90 }, note: "Transitioned to IGL; 10th at 2026 Antwerp LAN with Curve" }
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 85, stats: { igling: 83, mechanics: 86, clutch: 87 }, note: "14th at the 2023 Global Championship in Copenhagen with Rapid; 5th in 2023 FNCS Major 1 (NAW) with caleb" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "9th at the 2024 Global Championship in Fort Worth with Rapid; Competed as Batman Bugha in 2024" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 88, stats: { igling: 86, mechanics: 88, clutch: 90 }, note: "18th at the 2025 Global Championship in Lyon with Clix and Eomzo; 2nd in 2025 FNCS Major 2 (NAC) with Clix and Eomzo" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 90, stats: { igling: 93, mechanics: 87, clutch: 90 }, note: "10th at the 2026 Global Championship in Antwerp with Curve" }
         }
       },
       {
         id: "curve", name: "Curve",
         seasons: {
-          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "Breakout NAC mechanical fragger" },
-          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 81, mechanics: 95, clutch: 91 }, note: "C7 Major 1 NA Champion with Veno & 10th at Antwerp LAN" }
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "12th in 2025 FNCS Major 3 (NAC) with josh and nvtylerh" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 81, mechanics: 95, clutch: 91 }, note: "10th at the 2026 Global Championship in Antwerp with Higgs; Won 2026 FNCS Major 1 (NAC) with Veno" }
         }
       },
       {
         id: "rise_asia", name: "Rise (Asia)",
         seasons: {
-          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 80, stats: { igling: 78, mechanics: 81, clutch: 81 }, note: "Consistent Asia Grand Finals support player" },
-          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 82, stats: { igling: 80, mechanics: 83, clutch: 83 }, note: "Top Asia Major finalist" },
-          "Chapter 6 (2025)": { region: "ASIA", role: "Support", overall: 84, stats: { igling: 82, mechanics: 84, clutch: 85 }, note: "2x C6 Asia Major Champion with Koyota & Yuma" }
+          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 80, stats: { igling: 78, mechanics: 81, clutch: 81 }, note: "8th in 2023 FNCS Major 1 (ASIA) with Yuma" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 82, stats: { igling: 80, mechanics: 83, clutch: 83 }, note: "43rd at the 2024 Global Championship in Fort Worth with Yuma; 2nd in 2024 FNCS Major 3 (ASIA) with Yuma" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Support", overall: 84, stats: { igling: 82, mechanics: 84, clutch: 85 }, note: "25th at the 2025 Global Championship in Lyon with Koyota and Yuma; Won 2025 FNCS Major 1 (ASIA) with Yuma and Koyota" }
         }
       },
       {
         id: "rise_na", name: "Rise (NA)",
         seasons: {
-          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 83, stats: { igling: 86, mechanics: 80, clutch: 83 }, note: "Emerging NAE Grand Finals IGL" },
-          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "Consistent NAC Major Grand Finals IGL" },
-          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "Veteran NAC Major IGL" },
-          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "NAC Trio Major finalist" },
-          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "Competed at 2026 Antwerp Global LAN alongside Muz" }
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 83, stats: { igling: 86, mechanics: 80, clutch: 83 }, note: "10th in C3S3 FNCS (NAE) with Trashy" },
+          "Chapter 4 (2023)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "8th at the 2023 Global Championship in Copenhagen with Eomzo; 3rd in 2023 FNCS Major 3 (NAC) with Eomzo" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "16th at the 2024 Global Championship in Fort Worth with Ajerss" },
+          "Chapter 6 (2025)": { region: "NAC", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "5th in 2025 FNCS Major 1 (NAC) with Japko and Muz" },
+          "Chapter 7 (2026)": { region: "NAC", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "31st at the 2026 Global Championship in Antwerp with Muz" }
         }
       },
       {
         id: "pxmp", name: "PXMP",
         seasons: {
-          "Chapter 5 (2024)": { region: "NAW", role: "Fragger", overall: 83, stats: { igling: 74, mechanics: 88, clutch: 82 }, note: "Rising NAW mechanical fragger" },
-          "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "C6 Major 1 NAW Champion" },
-          "Chapter 7 (2026)": { region: "NAW", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 89, clutch: 84 }, note: "2026 Antwerp Global LAN qualifier with EpikWhale" }
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 83, stats: { igling: 74, mechanics: 88, clutch: 82 }, note: "11th in 2024 FNCS Major 1 (NAC) with Sphinx" },
+          "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "17th at the 2025 Global Championship in Lyon with Bacca and Parz; Won 2025 FNCS Major 1 (NAW) with Bacca and Parz" },
+          "Chapter 7 (2026)": { region: "NAW", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 89, clutch: 84 }, note: "42nd at the 2026 Global Championship in Antwerp with EpikWhale; Won 2026 FNCS Major 2 (NAW) with EpikWhale" }
         }
       },
       {
         id: "fazer", name: "Fazer",
         seasons: {
-          "Chapter 3 (2022)": { region: "BR", role: "IGL", overall: 81, stats: { igling: 84, mechanics: 78, clutch: 81 }, note: "Top Brazil Grand Finals IGL" },
-          "Chapter 4 (2023)": { region: "BR", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "Multi-time Brazil FNCS Major Champion" },
-          "Chapter 5 (2024)": { region: "BR", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "C5 Major 3 Brazil Champion alongside K1nG" },
-          "Chapter 6 (2025)": { region: "BR", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "C6 Major 1 Brazil Champion with K1nG & Phzin" }
+          "Chapter 3 (2022)": { region: "BR", role: "IGL", overall: 81, stats: { igling: 84, mechanics: 78, clutch: 81 }, note: "Simulation card with no verified result shown" },
+          "Chapter 4 (2023)": { region: "BR", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "Won 2023 FNCS Major 2 (BR) with K1nG; Won 2023 FNCS Major 3 (BR) with K1nG" },
+          "Chapter 5 (2024)": { region: "BR", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "22nd at the 2024 Global Championship in Fort Worth with K1nG; Won 2024 FNCS Major 3 (BR) with K1nG" },
+          "Chapter 6 (2025)": { region: "BR", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "11th at the 2025 Global Championship in Lyon with Phzin and K1nG; Won 2025 FNCS Major 1 (BR) with Phzin and K1nG" }
         }
       },
       {
         id: "phzin", name: "Phzin",
         seasons: {
-          "Chapter 3 (2022)": { region: "BR", role: "Support", overall: 80, stats: { igling: 78, mechanics: 81, clutch: 81 }, note: "Consistent Brazil FNCS Grand Finalist" },
-          "Chapter 4 (2023)": { region: "BR", role: "Support", overall: 83, stats: { igling: 81, mechanics: 84, clutch: 84 }, note: "Multi-time Brazil FNCS Champion" },
-          "Chapter 5 (2024)": { region: "BR", role: "Support", overall: 83, stats: { igling: 81, mechanics: 84, clutch: 84 }, note: "2024 Global Championship qualifier" },
-          "Chapter 6 (2025)": { region: "BR", role: "Support", overall: 84, stats: { igling: 82, mechanics: 85, clutch: 85 }, note: "C6 Major 1 Brazil Champion with K1nG & Fazer" }
+          "Chapter 2 (2019-2021)": { region: "BR", role: "Support", overall: 80, stats: { igling: 77, mechanics: 80, clutch: 82 }, note: "Won C2S7 FNCS (BR) with Opai and GSX; Won C2S8 FNCS (BR) with Opai and GSX" },
+          "Chapter 3 (2022)": { region: "BR", role: "Support", overall: 80, stats: { igling: 78, mechanics: 81, clutch: 81 }, note: "5th at the 2022 FNCS Invitational with Kitoz; Won C3S1 FNCS (BR) with Kitoz" },
+          "Chapter 4 (2023)": { region: "BR", role: "Support", overall: 83, stats: { igling: 81, mechanics: 84, clutch: 84 }, note: "47th at the 2023 Global Championship in Copenhagen with Kitoz; Won 2023 FNCS Major 1 (BR) with Kitoz" },
+          "Chapter 5 (2024)": { region: "BR", role: "Support", overall: 83, stats: { igling: 81, mechanics: 84, clutch: 84 }, note: "16th in 2024 FNCS Major 3 (BR) with Kitoz" },
+          "Chapter 6 (2025)": { region: "BR", role: "Support", overall: 84, stats: { igling: 82, mechanics: 85, clutch: 85 }, note: "11th at the 2025 Global Championship in Lyon with Fazer and K1nG; Won 2025 FNCS Major 1 (BR) with Fazer and K1nG" }
         }
       },
       {
         id: "xmipoli", name: "xMipoli",
         seasons: {
-          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 78, stats: { igling: 76, mechanics: 79, clutch: 79 }, note: "Consistent Asia Grand Finals support" },
-          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 81, stats: { igling: 79, mechanics: 82, clutch: 82 }, note: "C5 Major 3 Asia Champion alongside Koyota" }
+          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 78, stats: { igling: 76, mechanics: 79, clutch: 79 }, note: "4th in 2023 FNCS Major 2 (ASIA) with KanA" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 81, stats: { igling: 79, mechanics: 82, clutch: 82 }, note: "24th at the 2024 Global Championship in Fort Worth with Koyota; Won 2024 FNCS Major 3 (ASIA) with Koyota" }
         }
       },
       {
         id: "minipiyo", name: "Minipiyo",
         seasons: {
-          "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 83, clutch: 77 }, note: "Rising Japanese mechanical fragger" },
-          "Chapter 6 (2025)": { region: "ASIA", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "Top Asia Major Grand Finalist" },
-          "Chapter 7 (2026)": { region: "ASIA", role: "Fragger", overall: 83, stats: { igling: 74, mechanics: 88, clutch: 82 }, note: "Qualified for 2026 Antwerp Global LAN" }
+          "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 83, clutch: 77 }, note: "5th in 2024 FNCS Major 3 (ASIA) with FuuKun; 3rd in 2024 FNCS Major 1 (ASIA) with FuuKun" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "2nd in 2025 Asia FNCS Major 2 with Rura and FuuKun; 4th in 2025 FNCS Major 1 (ASIA) with Buyuriru and FuuKun" },
+          "Chapter 7 (2026)": { region: "ASIA", role: "Fragger", overall: 83, stats: { igling: 74, mechanics: 88, clutch: 82 }, note: "26th at the 2026 Global Championship in Antwerp with FuuKun" }
         }
       },
       {
         id: "adapter", name: "Adapter",
         seasons: {
-          "Chapter 4 (2023)": { region: "ME", role: "Fragger", overall: 79, stats: { igling: 70, mechanics: 84, clutch: 78 }, note: "Top Middle East FNCS fragger" },
-          "Chapter 5 (2024)": { region: "ME", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "C5 Major 2 Middle East Champion with FKS" },
-          "Chapter 6 (2025)": { region: "ME", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "Multi-time Middle East Major finalist" }
+          "Chapter 4 (2023)": { region: "ME", role: "Fragger", overall: 79, stats: { igling: 70, mechanics: 84, clutch: 78 }, note: "4th in 2023 FNCS Major 1 (ME) with FKS" },
+          "Chapter 5 (2024)": { region: "ME", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "39th at the 2024 Global Championship in Fort Worth with FKS; Won 2024 FNCS Major 2 (ME) with FKS" },
+          "Chapter 6 (2025)": { region: "ME", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "32nd at the 2025 Global Championship in Lyon with Mansour1x and Balor; Won 2025 FNCS Major 3 (ME) with Balor and Mansour" }
         }
       },
       {
         id: "hero", name: "Hero",
         seasons: {
-          "Chapter 6 (2025)": { region: "ME", role: "Support", overall: 82, stats: { igling: 80, mechanics: 82, clutch: 83 }, note: "C6 Major 1 Middle East Champion with FKS" },
-          "Chapter 7 (2026)": { region: "ME", role: "Support", overall: 82, stats: { igling: 80, mechanics: 82, clutch: 83 }, note: "C7 Major 1 Middle East Champion with FKS" }
+          "Chapter 6 (2025)": { region: "ME", role: "Support", overall: 82, stats: { igling: 80, mechanics: 82, clutch: 83 }, note: "21st at the 2025 Global Championship in Lyon with FKS and Glory 5aald; Won 2025 FNCS Major 1 (ME) with FKS and 5aald" },
+          "Chapter 7 (2026)": { region: "ME", role: "Support", overall: 82, stats: { igling: 80, mechanics: 82, clutch: 83 }, note: "Won 2026 FNCS Major 1 (ME) with FKS" }
         }
       },
       {
         id: "alex", name: "Alex",
         seasons: {
-          "Chapter 3 (2022)": { region: "OCE", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 83, clutch: 77 }, note: "Breakout OCE Grand Finals fragger" },
-          "Chapter 4 (2023)": { region: "OCE", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "Dominant OCE FNCS Major Champion" },
-          "Chapter 5 (2024)": { region: "OCE", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 87, clutch: 81 }, note: "Multi-time OCE Champion & Global LAN regular" },
-          "Chapter 6 (2025)": { region: "OCE", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 87, clutch: 81 }, note: "Top OCE Trio fragger" }
+          "Chapter 2 (2019-2021)": { region: "OCE", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 82, clutch: 78 }, note: "Won the 2021 FNCS Grand Royale (OCE) with Suns and Tuii; 4th in C2S8 FNCS (OCE) with Suns and Tuii" },
+          "Chapter 3 (2022)": { region: "OCE", role: "Fragger", overall: 78, stats: { igling: 69, mechanics: 83, clutch: 77 }, note: "Won C3S3 FNCS (OCE) with Baily; 3rd in C3S1 FNCS (OCE) with Baily" },
+          "Chapter 4 (2023)": { region: "OCE", role: "Fragger", overall: 81, stats: { igling: 72, mechanics: 86, clutch: 80 }, note: "49th at the 2023 Global Championship in Copenhagen with WorthY; 2nd in 2023 FNCS Major 3 (OCE) with WorthY" },
+          "Chapter 5 (2024)": { region: "OCE", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 87, clutch: 81 }, note: "45th at the 2024 Global Championship in Fort Worth with WorthY; Won 2024 FNCS Major 1 (OCE) with WorthY" },
+          "Chapter 6 (2025)": { region: "OCE", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 87, clutch: 81 }, note: "24th at the 2025 Global Championship in Lyon with Anon and Resignz; Won 2025 FNCS Major 2 (OCE) with Resignz and Anon" },
+          "Chapter 7 (2026)": { region: "OCE", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 86, clutch: 82 }, note: "Won 2026 FNCS Major 1 (OCE) with Wreckless" }
         }
       },
       {
         id: "worthy", name: "WorthY",
         seasons: {
-          "Chapter 2 (2019-2021)": { region: "OCE", role: "IGL", overall: 81, stats: { igling: 84, mechanics: 78, clutch: 81 }, note: "Multi-time Chapter 2 OCE FNCS Champion" },
-          "Chapter 3 (2022)": { region: "OCE", role: "IGL", overall: 81, stats: { igling: 84, mechanics: 78, clutch: 81 }, note: "2022 FNCS Invitational LAN qualifier" },
-          "Chapter 4 (2023)": { region: "OCE", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "Veteran OCE Grand Finals IGL" }
+          "Chapter 2 (2019-2021)": { region: "OCE", role: "IGL", overall: 81, stats: { igling: 84, mechanics: 78, clutch: 81 }, note: "Won C2S4 FNCS (OCE) with Jynx and Alecc; 2nd in C2S7 FNCS (OCE) with Alecc and Jynx" },
+          "Chapter 3 (2022)": { region: "OCE", role: "IGL", overall: 81, stats: { igling: 84, mechanics: 78, clutch: 81 }, note: "5th in C3S1 FNCS (OCE) with Jynx" },
+          "Chapter 4 (2023)": { region: "OCE", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 77, clutch: 80 }, note: "49th at the 2023 Global Championship in Copenhagen with Alex; 2nd in 2023 FNCS Major 3 (OCE) with Alex" },
+          "Chapter 5 (2024)": { region: "OCE", role: "IGL", overall: 80, stats: { igling: 83, mechanics: 76, clutch: 80 }, note: "45th at the 2024 Global Championship in Fort Worth with Alex; Won 2024 FNCS Major 1 (OCE) with Alex" }
+        }
+      },
+      {
+        id: "trulex", name: "TruleX",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "Won C2S6 FNCS (EU) with Queasy and Jur3ky; 2nd in C2S2 FNCS (EU) with Queasy" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "5th in C3S1 FNCS (EU) with Chico" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "3rd at the 2023 Global Championship in Copenhagen with Chico; 2nd in 2023 FNCS Major 3 (EU) with Chico" },
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "3rd at the 2024 Global Championship in Fort Worth with Chico" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "12th in 2025 FNCS Major 3 (EU) with T3eny" }
+        }
+      },
+      {
+        id: "chico", name: "Chico",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 84, mechanics: 97, clutch: 93 }, note: "11th in 2021 FNCS Grand Royale (EU) with FORK and jimke" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 84, mechanics: 97, clutch: 93 }, note: "5th in C3S1 FNCS (EU) with TruleX" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 84, mechanics: 97, clutch: 93 }, note: "3rd at the 2023 Global Championship in Copenhagen with TruleX; 2nd in 2023 FNCS Major 3 (EU) with TruleX" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 84, mechanics: 97, clutch: 93 }, note: "3rd at the 2024 Global Championship in Fort Worth with TruleX" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 93, stats: { igling: 84, mechanics: 97, clutch: 93 }, note: "22nd at the 2025 Global Championship in Lyon with Hris and TaySon; 5th in 2025 FNCS Major 3 (EU) with Hris and TaySon" }
+        }
+      },
+      {
+        id: "mitr0", name: "Mitr0",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 94, stats: { igling: 85, mechanics: 98, clutch: 94 }, note: "Won C2S4 FNCS (EU) with Mongraal and TaySon" }
+        }
+      },
+      {
+        id: "teeq", name: "Teeq",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "Won C2S8 FNCS (EU) with Setty and Kami; 2nd in 2021 FNCS Grand Royale (EU) with Kami and Setty" }
+        }
+      },
+      {
+        id: "bylah", name: "Bylah",
+        seasons: {
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "Won C3S2 FNCS (NAE) with Peterbot" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "12th in 2025 FNCS Major 1 (NAC) with Edgey and Kwanti" }
+        }
+      },
+      {
+        id: "avery", name: "Avery",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 88, clutch: 92 }, note: "Won C2S1 FNCS (NAE) with Unknown and StableRonaldo and KEZ; 3rd in C2S6 FNCS (NAE) with Saf and Stretch" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 92, stats: { igling: 95, mechanics: 88, clutch: 92 }, note: "Won C3S3 FNCS (NAE) with Commandment" }
+        }
+      },
+      {
+        id: "unknown", name: "Unknown",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 93, stats: { igling: 84, mechanics: 97, clutch: 93 }, note: "Won C2S1 FNCS (NAE) with StableRonaldo and Avery and KEZ" }
+        }
+      },
+      {
+        id: "nayte", name: "Nayte",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 90, stats: { igling: 81, mechanics: 94, clutch: 90 }, note: "Won C2S2 FNCS (EU) with Andilex; 3rd in C2S6 FNCS (EU) with 4zr and TaySon" }
+        }
+      },
+      {
+        id: "putrick", name: "Putrick",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "5th in 2021 FNCS Grand Royale (EU) with 1lushaFN and Safik" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "11th in C3S1 FNCS (EU) with Toose" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "Won 2023 FNCS Major 3 (EU) with SwizzY" }
+        }
+      },
+      {
+        id: "chap", name: "Chap",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "4th in C2S2 FNCS (NAE) with Av" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "6th at the 2024 Global Championship in Fort Worth with T3eny; 2nd in 2024 FNCS Major 3 (EU) with T3enyy" },
+          "Chapter 6 (2025)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "9th at the 2025 Global Championship in Lyon with MrSavage and Rezon ay" },
+          "Chapter 7 (2026)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "21st at the 2026 Global Championship in Antwerp with Flickzy" }
+        }
+      },
+      {
+        id: "sphinx", name: "Sphinx",
+        seasons: {
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "16th at the 2023 Global Championship in Copenhagen with Pollo; 5th in 2023 FNCS Major 3 (NAC) with Pollo" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "8th at the 2024 Global Championship in Fort Worth with Dukez" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "10th at the 2025 Global Championship in Lyon with Muz and Shadow1x; 5th in 2025 FNCS Major 3 (NAC) with Muz and Shadow" },
+          "Chapter 7 (2026)": { region: "NAC", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "Won the 2026 Solo Reload FNCS (NAC)" }
+        }
+      },
+      {
+        id: "kitoz", name: "Kitoz",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "2nd in C2S8 FNCS (BR) with Histtory and Pattaty; 2nd in C2S6 FNCS (BR) with Frans and jpsk1ng" },
+          "Chapter 3 (2022)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "5th at the 2022 FNCS Invitational with Phzin; Won C3S1 FNCS (BR) with Phzin" },
+          "Chapter 4 (2023)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "47th at the 2023 Global Championship in Copenhagen with Phzin; Won 2023 FNCS Major 1 (BR) with Phzin" },
+          "Chapter 6 (2025)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "5th in 2025 FNCS Major 1 (BR) with Scarpa and WeY" }
+        }
+      },
+      {
+        id: "zagou", name: "Zagou",
+        seasons: {
+          "Chapter 3 (2022)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "Won C3S3 FNCS (ASIA) with Merem" },
+          "Chapter 4 (2023)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "34th at the 2023 Global Championship in Copenhagen with Pepoclip; Won 2023 FNCS Major 1 (ASIA) with Pepoclip" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "40th at the 2024 Global Championship in Fort Worth with Shelom; Won 2024 FNCS Major 1 (ASIA) with Shelom" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "3rd in 2025 FNCS Major 1 (ASIA) with Job and Michael" }
+        }
+      },
+      {
+        id: "shelom", name: "Shelom",
+        seasons: {
+          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "5th at the 2023 Global Championship in Copenhagen with Mkmkpapa; 3rd in 2023 FNCS Major 3 (ASIA) with Russ" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "40th at the 2024 Global Championship in Fort Worth with Zagou; Won 2024 FNCS Major 1 (ASIA) with Zagou" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "6th in 2025 FNCS Major 3 (ASIA) with Michael and xMipoli" }
+        }
+      },
+      {
+        id: "kalgamer", name: "Kalgamer",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "2nd in C2S8 FNCS (ME) with Hellonsteam and Murloc" },
+          "Chapter 3 (2022)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "4th in C3S1 FNCS (ME) with Hellonsteam" },
+          "Chapter 4 (2023)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "Won 2023 FNCS Major 2 (ME) with 7man; Won 2023 FNCS Major 3 (ME) with 7man" },
+          "Chapter 5 (2024)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "42nd at the 2024 Global Championship in Fort Worth with 7man; Won 2024 FNCS Major 1 (ME) with 7man" },
+          "Chapter 6 (2025)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "3rd in 2025 FNCS Major 1 (ME) with 7man and Salvatore" }
+        }
+      },
+      {
+        id: "7man", name: "7man",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "ME", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "5th in C2S6 FNCS (ME) with Heif and Speedy; 5th in C2S4 FNCS (ME) with Heif and Speedy" },
+          "Chapter 3 (2022)": { region: "ME", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "2nd in C3S3 FNCS (ME) with Speedy" },
+          "Chapter 4 (2023)": { region: "ME", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "Won 2023 FNCS Major 2 (ME) with Kalgamer; Won 2023 FNCS Major 3 (ME) with Kalgamer" },
+          "Chapter 5 (2024)": { region: "ME", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "42nd at the 2024 Global Championship in Fort Worth with Kalgamer; Won 2024 FNCS Major 1 (ME) with Kalgamer" },
+          "Chapter 6 (2025)": { region: "ME", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "3rd in 2025 FNCS Major 1 (ME) with Kalgamer and Salvatore" }
+        }
+      },
+      {
+        id: "anon", name: "Anon",
+        seasons: {
+          "Chapter 3 (2022)": { region: "OCE", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "3rd in C3S3 FNCS (OCE) with Mysty" },
+          "Chapter 4 (2023)": { region: "OCE", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "Won 2023 FNCS Major 1 (OCE) with Suns; Won 2023 FNCS Major 2 (OCE) with Suns" },
+          "Chapter 5 (2024)": { region: "OCE", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "5th in 2024 FNCS Major 1 (OCE) with Fisher" },
+          "Chapter 6 (2025)": { region: "OCE", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "24th at the 2025 Global Championship in Lyon with Alex and Resignz; Won 2025 FNCS Major 2 (OCE) with Resignz and Alex" }
+        }
+      },
+      {
+        id: "resignz", name: "Resignz",
+        seasons: {
+          "Chapter 6 (2025)": { region: "OCE", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 81, clutch: 85 }, note: "24th at the 2025 Global Championship in Lyon with Anon and Alex; Won 2025 FNCS Major 2 (OCE) with Alex and Anon" },
+          "Chapter 7 (2026)": { region: "OCE", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 81, clutch: 85 }, note: "47th at the 2026 Global Championship in Antwerp with Tinka; Won 2026 FNCS Major 2 (OCE) with Tinka" }
+        }
+      },
+      {
+        id: "looter", name: "Looter",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "OCE", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "Won C2S5 FNCS (OCE) with Muz and Speedy; Won C2S6 FNCS (OCE) with Muz and Speedy" },
+          "Chapter 3 (2022)": { region: "OCE", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "Won C3S2 FNCS (OCE) with Volx" },
+          "Chapter 4 (2023)": { region: "OCE", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "5th in 2023 FNCS Major 3 (OCE) with Radius; 2nd in 2023 FNCS Major 1 (OCE) with Volx" },
+          "Chapter 5 (2024)": { region: "OCE", role: "Fragger", overall: 86, stats: { igling: 77, mechanics: 90, clutch: 86 }, note: "15th in 2024 FNCS Major 1 (OCE) with Volx" }
+        }
+      },
+      {
+        id: "bacca", name: "Bacca",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "8th in C2S6 FNCS (NAW) with Middi and Verny" },
+          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "2nd in C3S3 FNCS (NAW) with On1" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "13th at the 2024 Global Championship in Fort Worth with Parz" },
+          "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "17th at the 2025 Global Championship in Lyon with Parz and PXMP; Won 2025 FNCS Major 1 (NAW) with Parz and PXMP" }
+        }
+      },
+      {
+        id: "parz", name: "Parz",
+        seasons: {
+          "Chapter 3 (2022)": { region: "NAW", role: "Support", overall: 87, stats: { igling: 84, mechanics: 87, clutch: 89 }, note: "2nd in C3S1 FNCS (NAW) with Rays" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Support", overall: 87, stats: { igling: 84, mechanics: 87, clutch: 89 }, note: "13th at the 2024 Global Championship in Fort Worth with Bacca" },
+          "Chapter 6 (2025)": { region: "NAW", role: "Support", overall: 87, stats: { igling: 84, mechanics: 87, clutch: 89 }, note: "17th at the 2025 Global Championship in Lyon with Bacca and PXMP; Won 2025 FNCS Major 1 (NAW) with Bacca and PXMP" }
+        }
+      },
+      {
+        id: "victerv", name: "VicterV",
+        seasons: {
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 87, stats: { igling: 78, mechanics: 91, clutch: 87 }, note: "21st at the 2024 Global Championship in Fort Worth with Paper" },
+          "Chapter 7 (2026)": { region: "NAW", role: "Fragger", overall: 87, stats: { igling: 78, mechanics: 91, clutch: 87 }, note: "Won 2026 FNCS Major 1 (NAW) with Khanada; 11th in 2026 NA Central FNCS Major 2 with Queasy" }
+        }
+      },
+      {
+        id: "jur3ky", name: "Jur3ky",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "Won C2S6 FNCS (EU) with Queasy and TruleX" }
+        }
+      },
+      {
+        id: "pinq", name: "Pinq",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "3rd in C2S7 FNCS (EU) with nebs and stompy" },
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "5th in C3S3 FNCS (EU) with Anas" },
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "10th at the 2023 Global Championship in Copenhagen with vic0" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "5th at the 2024 Global Championship in Fort Worth with Wox; 5th in 2024 FNCS Major 1 (EU) with vic0" },
+          "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "8th at the 2025 Global Championship in Lyon with Malibuca and wox; 4th in 2025 FNCS Major 2 (EU) with Malibuca and Wox" }
+        }
+      },
+      {
+        id: "seeyun", name: "Seeyun",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "BR", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 83, clutch: 87 }, note: "Won C2S5 FNCS (BR) with K1nG and Cadu; Won C2S6 FNCS (BR) with K1nG and Cadu" },
+          "Chapter 3 (2022)": { region: "BR", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 83, clutch: 87 }, note: "2nd in C3S3 FNCS (BR) with EdRoadToGlory" },
+          "Chapter 4 (2023)": { region: "BR", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 83, clutch: 87 }, note: "14th in 2023 FNCS Major 3 (BR) with Kurtz" },
+          "Chapter 5 (2024)": { region: "BR", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 83, clutch: 87 }, note: "35th at the 2024 Global Championship in Fort Worth with Cadu; Won 2024 FNCS Major 1 (BR) with Cadu" },
+          "Chapter 6 (2025)": { region: "BR", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 83, clutch: 87 }, note: "2nd in 2025 FNCS Major 3 (BR) with Edson and K1nG; 2nd in 2025 FNCS Major 1 (BR) with Diguera and K1nG" }
+        }
+      },
+      {
+        id: "cadu", name: "Cadu",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "Won C2S5 FNCS (BR) with Seeyun and K1nG; Won C2S6 FNCS (BR) with Seeyun and K1nG" },
+          "Chapter 3 (2022)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "14th in C3S3 FNCS (BR) with Bedin" },
+          "Chapter 4 (2023)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "3rd in 2023 FNCS Major 2 (BR) with Tisco" },
+          "Chapter 5 (2024)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "35th at the 2024 Global Championship in Fort Worth with Seeyun; Won 2024 FNCS Major 1 (BR) with Seeyun" },
+          "Chapter 6 (2025)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "12th at the 2025 Global Championship in Lyon with Stryker and Tisco; Won 2025 FNCS Major 2 (BR) with Tisco and Stryker" }
+        }
+      },
+      {
+        id: "snacky", name: "Snacky",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "Won C2S8 FNCS (NAW) with Reet and Favs; 3rd in C2S7 FNCS (NAW) with Favs and Kenshi" },
+          "Chapter 3 (2022)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "Won C3S1 FNCS (NAW) with Favs; Won C3S2 FNCS (NAW) with Favs" },
+          "Chapter 4 (2023)": { region: "NAW", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "3rd in 2023 FNCS Major 1 (NAW) with Parz" }
+        }
+      },
+      {
+        id: "favs", name: "Favs",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "Won C2S8 FNCS (NAW) with Reet and Snacky; 3rd in C2S7 FNCS (NAW) with Kenshi and Snacky" },
+          "Chapter 3 (2022)": { region: "NAW", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "Won C3S1 FNCS (NAW) with Snacky; Won C3S2 FNCS (NAW) with Snacky" },
+          "Chapter 4 (2023)": { region: "NAW", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "10th in 2023 FNCS Major 1 (NAW) with Chris" }
+        }
+      },
+      {
+        id: "cheetiin", name: "Cheetiin",
+        seasons: {
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "4th at the 2023 Global Championship in Copenhagen with Pixie" }
+        }
+      },
+      {
+        id: "mkmkpapa", name: "Mkmkpapa",
+        seasons: {
+          "Chapter 4 (2023)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "5th at the 2023 Global Championship in Copenhagen with Shelom" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "14th in 2024 FNCS Major 3 (ASIA) with Tayler" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "9th in 2025 FNCS Major 2 (ASIA) with Buyuriru and Shelom" }
+        }
+      },
+      {
+        id: "diguera", name: "Diguera",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "4th in 2021 FNCS Grand Royale (BR) with KBR and Rynm; 4th in C2S8 FNCS (BR) with KBR and Rynm" },
+          "Chapter 3 (2022)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "3rd in C3S3 FNCS (BR) with Persa" },
+          "Chapter 4 (2023)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "2nd in 2023 FNCS Major 2 (BR) with Persa; 3rd in 2023 FNCS Major 1 (BR) with Persa" },
+          "Chapter 5 (2024)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "11th in 2024 FNCS Major 3 (BR) with K1nG" },
+          "Chapter 6 (2025)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "2nd in 2025 FNCS Major 1 (BR) with K1nG and Seeyun" },
+          "Chapter 7 (2026)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "Won 2026 FNCS Major 2 (BR) with Mack" }
+        }
+      },
+      {
+        id: "trippernn", name: "Trippernn",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "2nd in C2S7 FNCS (EU) with EloKratz and Hottie" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "4th at the 2022 FNCS Invitational with Th0masHD" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "11th in 2023 FNCS Major 1 (EU) with Skram" }
+        }
+      },
+      {
+        id: "anas", name: "Anas",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "3rd at the 2021 EU FNCS Grand Royale with Queasy and Th0masHD; 4th in C2S6 FNCS (EU) with Flikk and Th0masHD" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "5th in C3S3 FNCS (EU) with Pinq" }
+        }
+      },
+      {
+        id: "mackwood", name: "MackWood",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 91 }, note: "4th at the 2021 NA East FNCS Grand Royale with Peterbot and Bucke; 2nd in C2S1 FNCS (NAE) with Vinny1x and yung calculator and ZexRow" },
+          "Chapter 3 (2022)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 91 }, note: "9th in C3S3 FNCS (NAE) with Threats" },
+          "Chapter 4 (2023)": { region: "NAE", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 91 }, note: "15th in 2023 FNCS Major 1 (NAE) with Threats" },
+          "Chapter 5 (2024)": { region: "NAC", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 87, clutch: 91 }, note: "11th in 2024 FNCS Major 2 (NAC) with Blake" }
+        }
+      },
+      {
+        id: "bucke", name: "Bucke",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "4th at the 2021 NA East FNCS Grand Royale with Peterbot and MackWood" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "12th in 2023 FNCS Major 3 (NAC) with Okis" },
+          "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "7th in 2025 FNCS Major 3 (NAW) with Okis and Vergo" }
+        }
+      },
+      {
+        id: "threats", name: "Threats",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "5th in C2S6 FNCS (NAE) with Jamper and Rise (NA)" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "9th in C3S3 FNCS (NAE) with MackWood" },
+          "Chapter 4 (2023)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "23rd at the 2023 Global Championship in Copenhagen with Bugha; 2nd in 2023 FNCS Major 3 (NAC) with Bugha" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "7th in 2025 FNCS Major 3 (NAC) with Bugha and kraez" }
+        }
+      },
+      {
+        id: "fuukun", name: "FuuKun",
+        seasons: {
+          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "5th in 2024 FNCS Major 3 (ASIA) with Minipiyo; 3rd in 2024 FNCS Major 1 (ASIA) with Minipiyo" },
+          "Chapter 6 (2025)": { region: "ASIA", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "2nd in 2025 Asia FNCS Major 2 with Minipiyo and Rura; 4th in 2025 FNCS Major 1 (ASIA) with Buyuriru and Minipiyo" },
+          "Chapter 7 (2026)": { region: "ASIA", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "26th at the 2026 Global Championship in Antwerp with Minipiyo; Won the 2026 Solo Reload FNCS (ASIA)" }
+        }
+      },
+      {
+        id: "rew", name: "Rew",
+        seasons: {
+          "Chapter 4 (2023)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "21st at the 2023 Global Championship in Copenhagen with Mshary; 2nd in 2023 FNCS Major 3 (ME) with Mshary" },
+          "Chapter 5 (2024)": { region: "ME", role: "IGL", overall: 86, stats: { igling: 89, mechanics: 82, clutch: 86 }, note: "3rd in 2024 FNCS Major 1 (ME) with Mshary" }
+        }
+      },
+      {
+        id: "brycx", name: "Brycx",
+        seasons: {
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "6th at the 2023 Global Championship in Copenhagen with Chubs; 4th in 2023 FNCS Major 3 (NAC) with Chubs" },
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "7th at the 2024 Global Championship in Fort Worth with Boltz" },
+          "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "14th in 2025 FNCS Major 2 (NAC) with GMoney and oSydd" }
+        }
+      },
+      {
+        id: "volx", name: "Volx",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "ME", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "Won C2S1 FNCS (ME) with X2 Jordan and X2 Jesse and Gheez; Won the 2021 FNCS All-Star Showdown (OCE)" },
+          "Chapter 3 (2022)": { region: "OCE", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "Won C3S2 FNCS (OCE) with Looter" },
+          "Chapter 4 (2023)": { region: "OCE", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "3rd in 2023 FNCS Major 3 (OCE) with Pumpkin; 2nd in 2023 FNCS Major 1 (OCE) with Looter" },
+          "Chapter 5 (2024)": { region: "OCE", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "7th in 2024 FNCS Major 3 (OCE) with Gazer" },
+          "Chapter 6 (2025)": { region: "OCE", role: "Fragger", overall: 88, stats: { igling: 79, mechanics: 92, clutch: 88 }, note: "4th in 2025 FNCS Major 3 (OCE) with teroq and ZDog; 3rd in 2025 FNCS Major 1 (OCE) with teroq and ZDog" }
+        }
+      },
+      {
+        id: "jynx", name: "Jynx",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "OCE", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "Won C2S2 FNCS (OCE) with Kquid; Won C2S3 FNCS (OCE)" },
+          "Chapter 3 (2022)": { region: "OCE", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "2nd in C3S3 FNCS (OCE) with Oreo; 5th in C3S1 FNCS (OCE) with WorthY" },
+          "Chapter 4 (2023)": { region: "OCE", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 84, clutch: 88 }, note: "4th in 2023 FNCS Major 2 (OCE) with Oreo" }
+        }
+      },
+      {
+        id: "kiryache32", name: "Kiryache32",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 91, stats: { igling: 82, mechanics: 95, clutch: 91 }, note: "Won C2S7 FNCS (EU) with Stormyrite and Toose" }
+        }
+      },
+      {
+        id: "stormyrite", name: "Stormyrite",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "Won C2S7 FNCS (EU) with Kiryache32 and Toose; 5th in C2S8 FNCS (EU) with Kiryache and Toose" },
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 89, stats: { igling: 86, mechanics: 89, clutch: 91 }, note: "2nd in C3S1 FNCS (EU) with Kiryache" }
+        }
+      },
+      {
+        id: "toose", name: "Toose",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "Won C2S7 FNCS (EU) with Kiryache32 and Stormyrite; 5th in C2S8 FNCS (EU) with Kiryache and Stormyrite" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 85, clutch: 89 }, note: "11th in C3S1 FNCS (EU) with Putrick" }
+        }
+      },
+      {
+        id: "nyhrox", name: "Nyhrox",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "Won the 2019 Fortnite World Cup Duos with Aqua" }
         }
       }
     ];

@@ -2,7 +2,7 @@
 .legacy-heading { margin-bottom: 16px; }
 .legacy-heading p { color: var(--muted); }
 
-#playerCareer {
+.player-career {
   --career-accent: #b4ec83;
   --career-border: #324444;
   --career-panel: #121d23;
@@ -76,3 +76,5 @@
 @media (max-width: 700px) {
   .pc-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.pc-world summary { margin-top: 10px; }
+.pc-world .pc-record { padding-left: 12px; border-left: 2px solid var(--career-border); }

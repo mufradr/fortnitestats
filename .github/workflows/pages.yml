@@ -22,7 +22,7 @@ jobs:
       - name: Stage homepage
         run: |
           mkdir _site
-          cp index.html players.js player-career.js player-career.css _site/
+          cp index.html players.js player-career.js player-career.css career-beta.js _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

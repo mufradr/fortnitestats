@@ -889,6 +889,7 @@
         <button type="button" class="mode-btn active" data-mode="finals">Grand Finals (Solo vs AI)</button>
         <button type="button" class="mode-btn" data-mode="pvp">Pass &amp; Play (2–8 Players)</button>
         <button type="button" class="mode-btn" data-mode="player-career">Player Career</button>
+        <button type="button" class="mode-btn" data-mode="career-beta">Career Beta</button>
         <button type="button" class="mode-btn" data-mode="career">Legacy Career</button>
       </div>
     </header>
@@ -903,7 +904,8 @@
         </ul>
       </details>
 
-    <section id="playerCareer" aria-label="Player Career" hidden></section>
+    <section id="playerCareer" class="player-career" aria-label="Player Career" hidden></section>
+    <section id="playerCareerBeta" class="player-career" aria-label="Career Beta" hidden></section>
 
     <div id="careerPanel" class="career-panel">
       <div class="legacy-heading">
@@ -3992,11 +3994,13 @@
         exitCareerModeView();
         mode = nextMode;
         playerCareerView.hidden = mode !== "player-career";
-        if (mode === "player-career") {
+        playerCareerBetaView.hidden = mode !== "career-beta";
+        if (mode === "player-career" || mode === "career-beta") {
           pvpSetupCard.classList.remove("visible");
           pvpBanner.classList.remove("visible");
           draftGrid.classList.add("hidden");
-          renderPlayerCareer();
+          if (mode === "career-beta") renderPlayerCareerBeta();
+          else renderPlayerCareer();
         } else if (mode === "career") {
           enterCareerModeView();
         } else {
@@ -5758,6 +5762,7 @@
     initHumanDraftState(1, ["You"]);
     updateUI();
   </script>
+  <script src="career-beta.js"></script>
   <script src="player-career.js"></script>
 </body>
 </html>

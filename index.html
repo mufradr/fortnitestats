@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="player-career.css" />
   <title>FNCS Grand Finals // Multi-Era Squad & POI Draft</title>
   <style>
     :root {
@@ -884,10 +885,11 @@
         <h1>FNCS GRAND FINALS // MULTI-ERA &amp; POI DRAFT</h1>
         <p>Spin Chapters 2–7, claim your Drop Spot POI, and battle a 33-Trio 12-Game Grand Finals lobby.</p>
       </div>
-      <div class="mode-tabs">
+      <div class="mode-tabs" aria-label="Game modes">
         <button type="button" class="mode-btn active" data-mode="finals">Grand Finals (Solo vs AI)</button>
         <button type="button" class="mode-btn" data-mode="pvp">Pass &amp; Play (2–8 Players)</button>
-        <button type="button" class="mode-btn" data-mode="career">Career Mode (Road to Globals)</button>
+        <button type="button" class="mode-btn" data-mode="player-career">Player Career</button>
+        <button type="button" class="mode-btn" data-mode="career">Legacy Career</button>
       </div>
     </header>
 
@@ -901,7 +903,13 @@
         </ul>
       </details>
 
+    <section id="playerCareer" aria-label="Player Career" hidden></section>
+
     <div id="careerPanel" class="career-panel">
+      <div class="legacy-heading">
+        <h2>Legacy Career</h2>
+        <p>The archived Road to Globals mode. Draft an underdog trio and play through a single season.</p>
+      </div>
       <div class="career-topbar">
         <div class="career-metrics">
           <div class="c-metric"><span>Stage</span><strong id="cStageLabel">Underdog Draft</strong></div>
@@ -3974,13 +3982,24 @@
 
     document.querySelectorAll(".mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        mode = btn.dataset.mode;
-        if (mode === "career") {
+        const nextMode = btn.dataset.mode;
+        if (mode === nextMode) return;
+        if (mode === "career" && liveLobbyState && !liveLobbyState.finished && simPanel.classList.contains("visible")) {
+          simBanner.textContent = "Finish or resume the current tournament before switching modes.";
+          return;
+        }
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+        exitCareerModeView();
+        mode = nextMode;
+        playerCareerView.hidden = mode !== "player-career";
+        if (mode === "player-career") {
+          pvpSetupCard.classList.remove("visible");
+          pvpBanner.classList.remove("visible");
+          draftGrid.classList.add("hidden");
+          renderPlayerCareer();
+        } else if (mode === "career") {
           enterCareerModeView();
         } else {
-          exitCareerModeView();
           resetDraft();
         }
       });
@@ -4220,7 +4239,12 @@
 
     function saveCareerState() {
       try {
-        if (careerState) localStorage.setItem(CAREER_STORAGE_KEY, JSON.stringify(careerState));
+        if (careerState) {
+          if (careerLastPostReport || !careerActiveEvent || careerEventRoundIdx !== 1) {
+            careerState.pendingReport = careerLastPostReport;
+          }
+          localStorage.setItem(CAREER_STORAGE_KEY, JSON.stringify(careerState));
+        }
       } catch (e) {}
     }
 
@@ -4329,15 +4353,17 @@
       simPanel.classList.remove("visible");
       careerPanel.classList.add("visible");
 
-      if (!careerState) careerState = loadCareerState();
+      if (!careerState) {
+        careerState = loadCareerState();
+        careerLastPostReport = careerState.pendingReport || null;
+      }
       renderCareerAll();
     }
 
     function exitCareerModeView() {
       if (simTimer) clearInterval(simTimer);
       careerPanel.classList.remove("visible");
-      careerActiveEvent = null;
-      careerLastPostReport = null;
+      dropMapModal.classList.remove("visible");
       simPanel.classList.remove("visible");
       draftGrid.classList.remove("hidden");
     }
@@ -5325,8 +5351,21 @@
       }
 
       saveCareerState();
-      if (careerLastPostReport && careerLastPostReport.afterPickAction) {
-        careerLastPostReport.afterPickAction();
+      continueLegacyCareer();
+    }
+
+    function continueLegacyCareer() {
+      const report = careerLastPostReport;
+      if (!report) return;
+      careerLastPostReport = null;
+      simPanel.classList.remove("visible");
+      if (report.finalsEventId) {
+        careerActiveEvent = CAREER_SCHEDULE.find(event => event.id === report.finalsEventId);
+        careerEventRoundIdx = 1;
+        prepareCareerInteractiveDropMap();
+      } else {
+        saveCareerState();
+        renderCareerAll();
       }
     }
 
@@ -5352,11 +5391,7 @@
             rewardTier: "Finals Bound",
             qualMessage: `Top 33 Overall Cut Cleared! Next: ${ev.name} 33-Trio 12-Game Grand Finals.`,
             cards: [],
-            afterPickAction: () => {
-              careerLastPostReport = null;
-              careerEventRoundIdx = 1;
-              prepareCareerInteractiveDropMap();
-            }
+            finalsEventId: ev.id
           };
         } else {
           addCareerLog(`${ev.name} Opens: #${rank}/99 (${userTeam.pts} pts) — Missed Top 33 cut.`, "DNQ");
@@ -5371,12 +5406,7 @@
             wins: userTeam.wins,
             rewardTier: openMissDraftPool.rarityLabel,
             qualMessage: `Eliminated in Round 1 Opens (Top 33 advance to ${ev.name} Finals). Draft an upgrade card before the next event!`,
-            cards: openMissDraftPool.cards,
-            afterPickAction: () => {
-              careerLastPostReport = null;
-              simPanel.classList.remove("visible");
-              renderCareerAll();
-            }
+            cards: openMissDraftPool.cards
           };
         }
         saveCareerState();
@@ -5460,12 +5490,7 @@
           qualMessage: won
             ? "TROPHY UNLOCKED! Your trio and perks have been enshrined in the Career Hall of Fame as World Champions!"
             : `Run Complete! Your #${rank} Global Championship finish has been archived in the Career Hall of Fame.`,
-          cards: [],
-          afterPickAction: () => {
-            careerLastPostReport = null;
-            simPanel.classList.remove("visible");
-            renderCareerAll();
-          }
+          cards: []
         };
         saveCareerState();
         renderCareerAll();
@@ -5491,12 +5516,7 @@
         wins: userTeam.wins,
         rewardTier: draftPool.rarityLabel,
         qualMessage: qualBannerText,
-        cards: draftPool.cards,
-        afterPickAction: () => {
-          careerLastPostReport = null;
-          simPanel.classList.remove("visible");
-          renderCareerAll();
-        }
+        cards: draftPool.cards
       };
 
       saveCareerState();
@@ -5521,7 +5541,7 @@
       } else {
         cPostQualBanner.style.display = "none";
       }
-      cPostViewMapBtn.style.display = (liveLobbyState && liveLobbyState.allLobby && liveLobbyState.allLobby.length <= 33)
+      cPostViewMapBtn.style.display = (liveLobbyState?.humanTeams[0]?.isUser && liveLobbyState.allLobby.length <= 33)
         ? "inline-block"
         : "none";
 
@@ -5577,15 +5597,15 @@
 
         cSkipRogueCardBtn.onclick = () => {
           addCareerLog("Skipped post-tournament Roguelike Upgrade Card.", "SKIP");
-          r.afterPickAction();
+          continueLegacyCareer();
         };
       } else {
         cRogueDraftSection.style.display = "none";
         cPostDirectContinueWrap.style.display = "block";
         cPostContinueBtn.textContent = careerState.seasonCompleted
           ? "View Hall of Fame & Run Hub"
-          : (careerEventRoundIdx === 0 && careerActiveEvent ? `Pick Drop Spot for ${careerActiveEvent.name} Grand Finals` : "Continue to Run Hub");
-        cPostContinueBtn.onclick = r.afterPickAction;
+          : (r.finalsEventId ? "Pick Drop Spot for Grand Finals" : "Continue to Run Hub");
+        cPostContinueBtn.onclick = continueLegacyCareer;
       }
     }
 
@@ -5695,7 +5715,12 @@
     cDraftSpinBtn.addEventListener("click", spinUnderdogDraft);
     cDraftRerollBtn.addEventListener("click", rerollUnderdogDraft);
     cEnterHubBtn.addEventListener("click", confirmStarterTrio);
-    cNewCareerBtn.addEventListener("click", startNewCareer);
+    cNewCareerBtn.addEventListener("click", () => {
+      if (simPanel.classList.contains("visible") && liveLobbyState && !liveLobbyState.finished) return;
+      if ((careerState.roster.length || careerState.started) &&
+          !window.confirm("Replace your current legacy run? Your Hall of Fame will stay.")) return;
+      startNewCareer();
+    });
     cLaunchEventBtn.addEventListener("click", launchCurrentCareerEvent);
     cConfirmDropBtn.addEventListener("click", () => {
       if (!careerPreMapSelectedPoiId) return;
@@ -5733,5 +5758,6 @@
     initHumanDraftState(1, ["You"]);
     updateUI();
   </script>
+  <script src="player-career.js"></script>
 </body>
 </html>

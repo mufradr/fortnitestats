@@ -1,4 +1,4 @@
-name: Deploy Daily Dive
+name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: false
 jobs:
   deploy:
@@ -18,18 +18,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: npm test
       - uses: actions/configure-pages@v5
-      - name: Package static game
+      - name: Stage homepage
         run: |
           mkdir _site
-          cp index.html style.css app.js game.js questions.js .nojekyll _site/
+          cp index.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Deploy
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4

@@ -889,7 +889,6 @@
         <button type="button" class="mode-btn active" data-mode="finals">Grand Finals (Solo vs AI)</button>
         <button type="button" class="mode-btn" data-mode="pvp">Pass &amp; Play (2–8 Players)</button>
         <button type="button" class="mode-btn" data-mode="player-career">Player Career</button>
-        <button type="button" class="mode-btn" data-mode="career-beta">Career Beta</button>
         <button type="button" class="mode-btn" data-mode="career">Legacy Career</button>
       </div>
     </header>
@@ -904,8 +903,7 @@
         </ul>
       </details>
 
-    <section id="playerCareer" class="player-career" aria-label="Player Career" hidden></section>
-    <section id="playerCareerBeta" class="player-career" aria-label="Career Beta" hidden></section>
+    <section id="playerCareer" aria-label="Player Career" hidden></section>
 
     <div id="careerPanel" class="career-panel">
       <div class="legacy-heading">
@@ -1114,6 +1112,11 @@
         </div>
 
         <!-- Roguelike 1-of-3 Upgrade Card Draft -->
+        <details id="cAiFinalsResults" class="player-sources" hidden>
+          <summary>AI Finals standings</summary>
+          <ol style="padding-left: 24px;"></ol>
+        </details>
+
         <div id="cRogueDraftSection" style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
           <div class="section-title">
             <span id="cRogueDraftHeading">Roguelike Post-Tournament Upgrade Draft — Pick 1 of 3 Cards</span>
@@ -3179,7 +3182,7 @@
       refreshContestStatuses(allLobby);
     }
 
-    function resolveOffSpawnContests(lobbyTeams) {
+    function resolveOffSpawnContests(lobbyTeams, userSpawnBonus = 0) {
       const byPoi = {};
       lobbyTeams.forEach(t => {
         if (!t.poi) return;
@@ -3194,7 +3197,8 @@
         if (group.length <= 1) return;
         const scored = group.map(team => ({
           team,
-          spawnScore: (team.stats.mech * 0.45) + (team.stats.clutch * 0.25) + bellRandom(18)
+          spawnScore: (team.stats.mech * 0.45) + (team.stats.clutch * 0.25) +
+            (team.isUser ? userSpawnBonus : 0) + bellRandom(18)
         }));
         scored.sort((a, b) => b.spawnScore - a.spawnScore);
         scored.forEach((entry, idx) => {
@@ -3280,10 +3284,15 @@
       if (toggleBtn) toggleBtn.addEventListener("click", toggleFullStandings);
     }
 
-    function renderLiveLeaderboard(allLobbyTeams, currentGame, totalGames = 12) {
+    function rankLobby(allLobbyTeams) {
       const standings = [...allLobbyTeams];
       standings.sort((a, b) => (b.pts - a.pts) || (b.wins - a.wins));
       standings.forEach((team, i) => { team.finalRank = i + 1; });
+      return standings;
+    }
+
+    function renderLiveLeaderboard(allLobbyTeams, currentGame, totalGames = 12) {
+      const standings = rankLobby(allLobbyTeams);
 
       const leaderPts = standings[0].pts;
       latestStandingsState = { standings, currentGame, totalGames };
@@ -3994,13 +4003,11 @@
         exitCareerModeView();
         mode = nextMode;
         playerCareerView.hidden = mode !== "player-career";
-        playerCareerBetaView.hidden = mode !== "career-beta";
-        if (mode === "player-career" || mode === "career-beta") {
+        if (mode === "player-career") {
           pvpSetupCard.classList.remove("visible");
           pvpBanner.classList.remove("visible");
           draftGrid.classList.add("hidden");
-          if (mode === "career-beta") renderPlayerCareerBeta();
-          else renderPlayerCareer();
+          renderPlayerCareer();
         } else if (mode === "career") {
           enterCareerModeView();
         } else {
@@ -4019,16 +4026,16 @@
     // CAREER MODE: ROGUELIKE ROAD TO GLOBALS
     // =========================================================================
     const CAREER_SCHEDULE = [
-      { id: 1, name: "Cash Cup #1", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "99-Trio open Cash Cup split into 3 simultaneous 33-trio lobbies per match. Place high overall to unlock higher-rarity Roguelike Upgrade Cards!" },
-      { id: 2, name: "Cash Cup #2", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Second 99-Trio Cash Cup (3 simultaneous 33-trio lobbies) before Major 1. Draft another upgrade card after finishing." },
-      { id: 3, name: "Cash Cup #3", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Final Cash Cup tune-up ahead of FNCS Major 1." },
+      { id: 1, name: "Cash Cup #1", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Six open games across three lobbies. The top 33 trios play six games in the Finals." },
+      { id: 2, name: "Cash Cup #2", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "The top 33 trios advance from Opens to six Finals games before Major 1." },
+      { id: 3, name: "Cash Cup #3", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Final Cash Cup tune-up ahead of FNCS Major 1." },
       { id: 4, name: "FNCS Major 1", type: "major", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 12, desc: "Top 33 overall across the 99-Trio Open Qualifiers (3x33 lobbies) advance to the 12-Game Finals. Top 12 qualify for Globals & lock their exact rosters!" },
-      { id: 5, name: "Cash Cup #4", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Mid-season 99-Trio Cash Cup to stack stat breakthroughs and meta perks." },
-      { id: 6, name: "Cash Cup #5", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Test your drop spot dominance and upgrade your trio before Major 2." },
-      { id: 7, name: "Cash Cup #6", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Last warm-up before FNCS Major 2." },
+      { id: 5, name: "Cash Cup #4", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Mid-season Cash Cup with a top-33 cut and six Finals games." },
+      { id: 6, name: "Cash Cup #5", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Test your drop spot dominance and upgrade your trio before Major 2." },
+      { id: 7, name: "Cash Cup #6", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Last warm-up before FNCS Major 2." },
       { id: 8, name: "FNCS Major 2", type: "major", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 15, desc: "Major 1 qualifiers can play for prize/cards — if they place Top 15, their Globals ticket rolls down to the next non-qualified trio!" },
-      { id: 9, name: "Cash Cup #7", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Late-season Cash Cup ahead of the Last Chance Qualifier." },
-      { id: 10, name: "Cash Cup #8", type: "cash_cup", format: "99-Trio Open (3x33 Lobbies • 6g)", rounds: 1, games: 6, desc: "Final warm-up before the LCQ." },
+      { id: 9, name: "Cash Cup #7", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Late-season Cash Cup ahead of the Last Chance Qualifier." },
+      { id: 10, name: "Cash Cup #8", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Final warm-up before the LCQ." },
       { id: 11, name: "Last Chance Qualifier (LCQ)", type: "lcq", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 6, desc: "Last 6 tickets to Globals! Major 1 & 2 qualifiers can compete — if already qualified, your spot rolls down to the next non-qualified trio." },
       { id: 12, name: "FNCS Global Championship", type: "globals", format: "33-Trio 12-Game LAN Finals", rounds: 1, games: 12, desc: "The 33-Trio 12-Game LAN Grand Finals featuring all locked Major 1, Major 2, and LCQ qualifiers!" }
     ];
@@ -4349,6 +4356,18 @@
       return { perfBonus, elimBonus, spawnBonus, unconIglBonus };
     }
 
+    function repairMissingCareerTickets() {
+      if (!careerState.started || careerState.seasonCompleted) return;
+      for (const event of CAREER_SCHEDULE.slice(0, careerState.eventIndex)) {
+        if (!event.qualSlots) continue;
+        const awarded = careerState.qualifiedTrios.filter(team => team.event === event.name).length;
+        if (awarded >= event.qualSlots) continue;
+        const standings = simulateCareerFinals(event);
+        const { slotsFilled } = awardCareerGlobalsTickets(event, standings);
+        if (slotsFilled) addCareerLog(`${event.name}: restored ${slotsFilled} missing AI Globals tickets.`, "QUAL");
+      }
+    }
+
     function enterCareerModeView() {
       if (simTimer) clearInterval(simTimer);
       pvpSetupCard.classList.remove("visible");
@@ -4360,6 +4379,7 @@
       if (!careerState) {
         careerState = loadCareerState();
         careerLastPostReport = careerState.pendingReport || null;
+        repairMissingCareerTickets();
       }
       renderCareerAll();
     }
@@ -4605,7 +4625,7 @@
         cNextEventDesc.textContent = ev.desc;
         cLaunchEventBtn.disabled = false;
         cLaunchEventBtn.textContent = ev.type === "globals" && !careerState.qualifiedForGlobals
-          ? "Conclude Season (Did Not Qualify for Globals)"
+          ? "Simulate Globals (AI Finals)"
           : `Enter ${ev.name} & Pick Drop Spot`;
       }
 
@@ -4625,11 +4645,10 @@
     // 2. Pre-Tournament Drop Selection (3-POI Picker for Opens / Interactive Map for Finals)
     function isCurrentCareerRoundOpen() {
       if (!careerActiveEvent) return false;
-      return careerActiveEvent.type === "cash_cup" || (careerActiveEvent.rounds === 2 && careerEventRoundIdx === 0);
+      return careerActiveEvent.rounds === 2 && careerEventRoundIdx === 0;
     }
 
-    function buildCareerLobbyRivals(count, isOpenLobby, useOnlyQualified = false) {
-      const pool = ensureCareerAiPool(false);
+    function buildCareerLobbyRivals(count, isOpenLobby, useOnlyQualified = false, finalists = null) {
       const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
       const rivals = [];
       const poiCounts = {};
@@ -4671,7 +4690,9 @@
       };
 
       let selectedTemplates = [];
-      if (useOnlyQualified) {
+      if (finalists) {
+        selectedTemplates = finalists;
+      } else if (useOnlyQualified) {
         // Globals LAN: pull the exact 32 qualified AI trios from Major 1, Major 2, and LCQ
         const qualAiEntries = (careerState.qualifiedTrios || [])
           .filter(q => !q.isUser && q.roster && q.roster.length === 3)
@@ -4684,11 +4705,14 @@
           }));
         selectedTemplates = qualAiEntries.slice(0, count);
         if (selectedTemplates.length < count) {
-          const extra = shuffle(pool).slice(0, count - selectedTemplates.length);
+          const lockedKeys = new Set(qualAiEntries.map(entry => entry.squadKey));
+          const extra = shuffle(ensureCareerAiPool()).filter(entry => !lockedKeys.has(entry.squadKey))
+            .slice(0, count - selectedTemplates.length);
           selectedTemplates.push(...extra);
         }
       } else {
-        // Always include locked qualified AI trios first so they stay intact across Major 2 & LCQ
+        // Keep previously qualified AI lineups intact across Major 2 and LCQ.
+        const pool = ensureCareerAiPool();
         const locked = pool.filter(e => e.isLockedQual);
         const unlocked = shuffle(pool.filter(e => !e.isLockedQual));
         selectedTemplates = [...locked, ...unlocked].slice(0, count);
@@ -4798,10 +4822,19 @@
       if (!ev) return;
 
       if (ev.type === "globals" && !careerState.qualifiedForGlobals) {
-        addCareerLog("Missed the FNCS Global Championship (did not qualify in Major 1, Major 2, or LCQ).", "MISSED");
-        recordRunInHallOfFame("Missed Globals Qualification", false);
+        const finals = simulateCareerFinals(ev);
         careerState.seasonCompleted = true;
-        saveCareerState();
+        careerState.eventIndex += 1;
+        careerLastPostReport = {
+          title: "Missed Globals Qualification",
+          subtitle: "FNCS Global Championship",
+          rewardTier: "Season Complete",
+          qualMessage: "The 33 qualified trios played the Global Championship.",
+          cards: [],
+          finalsResults: summarizeCareerFinals(finals)
+        };
+        recordRunInHallOfFame("Missed Globals Qualification", false);
+        addCareerLog(`Missed Globals. Champions: ${finals[0].cleanSquad}.`, "MISSED");
         renderCareerAll();
         return;
       }
@@ -4812,7 +4845,7 @@
       prepareCareerInteractiveDropMap();
     }
 
-    function prepareCareerInteractiveDropMap() {
+    function prepareCareerInteractiveDropMap(finalists = null) {
       careerSelectedRoundPoi = null;
       careerPreMapSelectedPoiId = null;
       simPanel.classList.remove("visible");
@@ -4827,13 +4860,13 @@
         careerPreLobbyRivals = buildCareerLobbyRivals(98, true, false);
         careerOpenPoiRerolls = 1;
         cPoiDraftHeading.textContent = `${roundTitle} // Choose 1 of 3 Drop Spots`;
-        cPoiRoundBadge.textContent = careerActiveEvent.type === "cash_cup" ? "99-Trio Open • 3x33 Lobbies (6g)" : "99-Trio Opens • 3x33 Lobbies (Top 33)";
+        cPoiRoundBadge.textContent = "99-Trio Opens • 6 Games • Top 33 Advance";
         cPoiDraftSub.textContent = "All 99 trios play across 3 simultaneous 33-trio lobbies each game. Stronger POIs give better loot but carry a higher per-game contest chance!";
         cOpenPoiChoicesWrap.style.display = "block";
         cFinalsMapPickerBody.style.display = "none";
         dealOpenPoiCards();
       } else {
-        careerPreLobbyRivals = buildCareerLobbyRivals(32, false, isGlobals);
+        careerPreLobbyRivals = buildCareerLobbyRivals(32, false, isGlobals, finalists);
         const unconPoiCount = POIS.filter(p => !careerPreLobbyRivals.some(r => r.poi.id === p.id)).length;
         cPoiDraftHeading.textContent = `${roundTitle} // Pre-Finals Tactical Island Map`;
         cPoiRoundBadge.textContent = `33-Trio Set Lobby (${unconPoiCount} POI${unconPoiCount === 1 ? "" : "s"} Open)`;
@@ -4952,6 +4985,53 @@
       }
     }
 
+    function playCareerFinalsMatch(lobby, game, perks = {}) {
+      if (game > 1) simulateAiMidTournamentRotations(lobby);
+      const outcomes = resolveOffSpawnContests(lobby, perks.spawnBonus);
+      const entries = lobby.map(team => {
+        const spawn = outcomes.get(team.id);
+        if (spawn.contested && spawn.wonSpawn) team.spawnWins++;
+        const stats = team.isUser && !spawn.contested
+          ? { ...team.stats, igl: Math.min(99, team.stats.igl + (perks.unconIglBonus || 0)) }
+          : team.stats;
+        const performance = computeMatchPerformance(stats, team.poi, spawn);
+        if (team.isUser) {
+          performance.perf += perks.perfBonus || 0;
+          performance.extraPoiElims += perks.elimBonus || 0;
+        }
+        return { team, spawn, ...performance, sortScore: scoreEntryForPlacement(performance) };
+      });
+
+      return entries.sort((a, b) => b.sortScore - a.sortScore).map((entry, index) => ({
+        team: entry.team,
+        spawn: entry.spawn,
+        res: buildMatchResultFromPlacement(entry.team.stats, index + 1, entry.lostOffSpawn,
+          entry.extraPoiElims, entry.bonusElim, entry.perf)
+      }));
+    }
+
+    function applyCareerMatchResults(entries) {
+      let humanWon = false;
+      for (const { team, res } of entries) {
+        team.pts += res.points;
+        team.elims += res.elims;
+        if (res.placement === 1) {
+          team.wins++;
+          if (team.isUser) humanWon = true;
+        }
+      }
+      return humanWon;
+    }
+
+    function simulateCareerFinals(ev, finalists = null) {
+      const lobby = buildCareerLobbyRivals(33, false, ev.type === "globals", finalists);
+      refreshContestStatuses(lobby);
+      for (let game = 1; game <= ev.games; game++) {
+        applyCareerMatchResults(playCareerFinalsMatch(lobby, game));
+      }
+      return rankLobby(lobby);
+    }
+
     function runCareerEventLiveSimulation() {
       const ev = careerActiveEvent;
       const poi = careerSelectedRoundPoi;
@@ -4965,7 +5045,7 @@
       const totalGames = isOpen ? 6 : (ev.games || 12);
       const isFinals = !isOpen && totalGames >= 12;
       const roundTitle = isOpen
-        ? (ev.type === "cash_cup" ? `${ev.name} (99 Trios • 3x33 Lobbies)` : `${ev.name} — Open Qualifiers (99 Trios • 3x33 Lobbies)`)
+        ? `${ev.name} — Open Qualifiers (99 Trios • 3x33 Lobbies)`
         : (ev.rounds === 2 ? `${ev.name} — Grand Finals (33 Trios)` : ev.name);
 
       const teamStats = calculateCareerTrioStats(careerState.roster, poi, isFinals);
@@ -5035,7 +5115,6 @@
         if (!liveLobbyState || liveLobbyState.paused) return;
 
         const perkMods = getCareerPerkMatchModifiers(poi, !userTeam.isContested, isFinals);
-        const spawnMap = new Map();
         const matchEntries = [];
 
         if (isOpen) {
@@ -5061,7 +5140,6 @@
                 const oppScore = rivalSkill + bellRandom(14);
                 sp = { contested: true, wonSpawn: myScore >= oppScore, opponents: ["Random Open Trio"] };
               }
-              spawnMap.set(team.id, sp);
               if (sp.contested && sp.wonSpawn) team.spawnWins++;
 
               const effectiveStats = team.isUser
@@ -5086,59 +5164,10 @@
             });
           });
         } else {
-          if (game > 1) simulateAiMidTournamentRotations(allLobby);
-          const byPoi = {};
-          allLobby.forEach(t => {
-            if (!byPoi[t.poi.id]) byPoi[t.poi.id] = [];
-            byPoi[t.poi.id].push(t);
-          });
-          allLobby.forEach(t => spawnMap.set(t.id, { contested: false, wonSpawn: true, opponents: [] }));
-          Object.values(byPoi).forEach(group => {
-            if (group.length <= 1) return;
-            const scored = group.map(team => ({
-              team,
-              spawnScore: (team.stats.mech * 0.45) + (team.stats.clutch * 0.25) + (team.isUser ? perkMods.spawnBonus : 0) + bellRandom(18)
-            }));
-            scored.sort((a, b) => b.spawnScore - a.spawnScore);
-            scored.forEach((entry, idx) => {
-              const others = group.filter(o => o.id !== entry.team.id).map(o => o.squad);
-              spawnMap.set(entry.team.id, { contested: true, wonSpawn: idx === 0, opponents: others });
-            });
-          });
-
-          const rawEntries = allLobby.map(team => {
-            const sp = spawnMap.get(team.id);
-            if (sp.contested && sp.wonSpawn) team.spawnWins++;
-            const effectiveStats = team.isUser
-              ? { ...team.stats, igl: Math.min(99, team.stats.igl + (!sp.contested ? perkMods.unconIglBonus : 0)) }
-              : team.stats;
-            const perfData = computeMatchPerformance(effectiveStats, team.poi, sp);
-            if (team.isUser) {
-              perfData.perf += perkMods.perfBonus;
-              perfData.extraPoiElims += perkMods.elimBonus;
-            }
-            return { team, spawn: sp, ...perfData, sortScore: scoreEntryForPlacement(perfData) };
-          });
-
-          rawEntries.sort((a, b) => b.sortScore - a.sortScore);
-          rawEntries.forEach((entry, idx) => {
-            matchEntries.push({
-              team: entry.team,
-              spawn: entry.spawn,
-              res: buildMatchResultFromPlacement(entry.team.stats, idx + 1, entry.lostOffSpawn, entry.extraPoiElims, entry.bonusElim, entry.perf)
-            });
-          });
+          matchEntries.push(...playCareerFinalsMatch(allLobby, game, perkMods));
         }
 
-        let humanWonThisGame = false;
-        matchEntries.forEach(({ team, res }) => {
-          team.pts += res.points;
-          team.elims += res.elims;
-          if (res.placement === 1) {
-            team.wins++;
-            if (team.isUser) humanWonThisGame = true;
-          }
-        });
+        const humanWonThisGame = applyCareerMatchResults(matchEntries);
 
         const hm = matchEntries.find(e => e.team.isUser);
         const row = document.createElement("div");
@@ -5366,71 +5395,26 @@
       if (report.finalsEventId) {
         careerActiveEvent = CAREER_SCHEDULE.find(event => event.id === report.finalsEventId);
         careerEventRoundIdx = 1;
-        prepareCareerInteractiveDropMap();
+        prepareCareerInteractiveDropMap(report.finalists);
       } else {
         saveCareerState();
         renderCareerAll();
       }
     }
 
-    function finalizeCareerRoundOutcome(ev, roundTitle, isOpenQualifier, userTeam, standings, leaderPts) {
-      const rank = userTeam.finalRank;
-      if (!careerState.bestFinish || rank < careerState.bestFinish) {
-        careerState.bestFinish = rank;
-      }
-
-      if (isOpenQualifier) {
-        const advanced = rank <= 33;
-        simBanner.className = `banner ${advanced ? "banner-win" : "banner-loss"}`;
-        simBanner.innerHTML = `<span>${advanced ? `QUALIFIED FOR FINALS! #${rank}/99 Overall (${userTeam.pts} pts)` : `MISSED TOP 33 CUT — #${rank}/99 Overall (${userTeam.pts} pts)`}</span>`;
-
-        if (advanced) {
-          addCareerLog(`${ev.name} Opens: #${rank}/99 (${userTeam.pts} pts) — Advanced to 33-Trio Grand Finals!`, "QUAL");
-          careerLastPostReport = {
-            title: `#${rank}/99 — Qualified for ${ev.name} Finals!`,
-            subtitle: `${roundTitle} • Landing ${userTeam.poi.name}`,
-            rank,
-            pts: userTeam.pts,
-            wins: userTeam.wins,
-            rewardTier: "Finals Bound",
-            qualMessage: `Top 33 Overall Cut Cleared! Next: ${ev.name} 33-Trio 12-Game Grand Finals.`,
-            cards: [],
-            finalsEventId: ev.id
-          };
-        } else {
-          addCareerLog(`${ev.name} Opens: #${rank}/99 (${userTeam.pts} pts) — Missed Top 33 cut.`, "DNQ");
-          careerState.eventIndex += 1;
-          careerActiveEvent = null;
-          const openMissDraftPool = generateRoguelikeUpgradeCards(rank);
-          careerLastPostReport = {
-            title: `#${rank}/99 — Missed Top 33 Cut`,
-            subtitle: `${roundTitle} • Landing ${userTeam.poi.name}`,
-            rank,
-            pts: userTeam.pts,
-            wins: userTeam.wins,
-            rewardTier: openMissDraftPool.rarityLabel,
-            qualMessage: `Eliminated in Round 1 Opens (Top 33 advance to ${ev.name} Finals). Draft an upgrade card before the next event!`,
-            cards: openMissDraftPool.cards
-          };
-        }
-        saveCareerState();
-        renderCareerAll();
-        return;
-      }
-
-      // Main / Finals round: Check Globals Qualification with Roll-Downs (Major 1, Major 2, and LCQ)
+    function awardCareerGlobalsTickets(ev, standings) {
       let qualifiedNow = false;
       let rolledDownForUser = false;
       let rollDownCount = 0;
 
-      if (ev.qualSlots && ev.qualSlots > 0) {
+      let slotsFilled = 0;
+      const remaining = (ev.qualSlots || 0) - careerState.qualifiedTrios.filter(team => team.event === ev.name).length;
+      if (remaining > 0) {
         const alreadyQualKeys = new Set(
           careerState.qualifiedTrios.map(q => q.isUser ? "USER_TRIO" : (q.squadKey || getTrioCanonicalKey(q.roster || [])))
         );
-        let slotsFilled = 0;
-
         for (const team of standings) {
-          if (slotsFilled >= ev.qualSlots) break;
+          if (slotsFilled >= remaining) break;
           const teamQualId = team.isUser ? "USER_TRIO" : (team.squadKey || getTrioCanonicalKey(team.roster));
 
           if (alreadyQualKeys.has(teamQualId)) {
@@ -5457,8 +5441,76 @@
         }
 
         // Lock newly qualified AI trios and shuffle non-qualified AI trios ("roster mania")
-        ensureCareerAiPool(true);
+        if (slotsFilled) ensureCareerAiPool(true);
       }
+
+      return { qualifiedNow, rolledDownForUser, rollDownCount, slotsFilled };
+    }
+
+    function summarizeCareerFinals(standings) {
+      return standings.map(team => ({ squad: team.cleanSquad, pts: team.pts, wins: team.wins }));
+    }
+
+    function finalizeCareerRoundOutcome(ev, roundTitle, isOpenQualifier, userTeam, standings, leaderPts) {
+      const rank = userTeam.finalRank;
+      if (!careerState.bestFinish || rank < careerState.bestFinish) {
+        careerState.bestFinish = rank;
+      }
+
+      if (isOpenQualifier) {
+        const top33 = standings.slice(0, 33);
+        const advanced = top33.some(team => team.isUser);
+        const finalists = top33.filter(team => !team.isUser).map(team => ({
+          roster: team.roster,
+          squad: team.cleanSquad,
+          squadKey: team.squadKey,
+          isLockedQual: team.isLockedQual,
+          qualEvent: team.qualEvent
+        }));
+        simBanner.className = `banner ${advanced ? "banner-win" : "banner-loss"}`;
+        simBanner.innerHTML = `<span>${advanced ? `QUALIFIED FOR FINALS! #${rank}/99 Overall (${userTeam.pts} pts)` : `MISSED TOP 33 CUT — #${rank}/99 Overall (${userTeam.pts} pts)`}</span>`;
+
+        if (advanced) {
+          addCareerLog(`${ev.name} Opens: #${rank}/99 (${userTeam.pts} pts) — Advanced to 33-Trio Grand Finals!`, "QUAL");
+          careerLastPostReport = {
+            title: `#${rank}/99 — Qualified for ${ev.name} Finals!`,
+            subtitle: `${roundTitle} • Landing ${userTeam.poi.name}`,
+            rank,
+            pts: userTeam.pts,
+            wins: userTeam.wins,
+            rewardTier: "Finals Bound",
+            qualMessage: `Top 33 cut cleared. Next: ${ev.games} games against the other 32 qualifiers.`,
+            cards: [],
+            finalsEventId: ev.id,
+            finalists
+          };
+        } else {
+          const finals = simulateCareerFinals(ev, finalists);
+          const { slotsFilled } = awardCareerGlobalsTickets(ev, finals);
+          careerState.eventIndex += 1;
+          careerActiveEvent = null;
+          const openMissDraftPool = generateRoguelikeUpgradeCards(rank);
+          careerLastPostReport = {
+            title: `#${rank}/99 — Missed Top 33 Cut`,
+            subtitle: `${roundTitle} • Landing ${userTeam.poi.name}`,
+            rank,
+            pts: userTeam.pts,
+            wins: userTeam.wins,
+            rewardTier: openMissDraftPool.rarityLabel,
+            qualMessage: slotsFilled
+              ? `${slotsFilled} Globals tickets awarded to AI teams. ${careerState.qualifiedTrios.length}/33 places filled.`
+              : "The top 33 trios played the Finals.",
+            finalsResults: summarizeCareerFinals(finals),
+            cards: openMissDraftPool.cards
+          };
+          addCareerLog(`${ev.name} Opens: #${rank}/99 (${userTeam.pts} pts). Finals winner: ${finals[0].cleanSquad}.`, "DNQ");
+        }
+        saveCareerState();
+        renderCareerAll();
+        return;
+      }
+
+      const { qualifiedNow, rolledDownForUser, rollDownCount, slotsFilled } = awardCareerGlobalsTickets(ev, standings);
 
       const won = rank === 1;
       simBanner.className = `banner ${won ? "banner-win" : "banner-loss"}`;
@@ -5509,7 +5561,7 @@
         qualBannerText = `ALREADY QUALIFIED! You placed #${rank} — your Globals ticket rolled down to the next non-qualified trio (${careerState.qualifiedTrios.length}/33 spots filled).`;
       } else if (ev.qualSlots && !careerState.qualifiedForGlobals) {
         const rdNote = rollDownCount > 0 ? ` (${rollDownCount} roll-down spot${rollDownCount === 1 ? "" : "s"} awarded)` : "";
-        qualBannerText = `${ev.qualSlots} Global Championship tickets awarded${rdNote} (${careerState.qualifiedTrios.length}/33 spots filled).`;
+        qualBannerText = `${slotsFilled} Global Championship tickets awarded${rdNote} (${careerState.qualifiedTrios.length}/33 spots filled).`;
       }
 
       careerLastPostReport = {
@@ -5527,16 +5579,32 @@
       renderCareerAll();
     }
 
+    function renderCareerFinalsResults(results) {
+      const details = document.getElementById("cAiFinalsResults");
+      details.hidden = !results?.length;
+      details.open = false;
+      const rows = details.querySelector("ol");
+      rows.replaceChildren();
+      if (!results?.length) return;
+      details.querySelector("summary").textContent = `Finals winner: ${results[0].squad} • View all standings`;
+      for (const team of results) {
+        const row = document.createElement("li");
+        row.textContent = `${team.squad} • ${team.pts} pts • ${team.wins} VR`;
+        rows.appendChild(row);
+      }
+    }
+
     function renderPostTourneyScreen() {
       if (!careerLastPostReport) return;
       const r = careerLastPostReport;
       cPostTourneyHeader.textContent = "Tournament Complete // Placement Report";
-      cPostTourneyBadge.textContent = `#${r.rank} Overall`;
+      renderCareerFinalsResults(r.finalsResults);
+      cPostTourneyBadge.textContent = r.rank ? `#${r.rank} Overall` : "AI Finals";
       cPostTourneyTitle.textContent = r.title;
       cPostTourneyTitle.style.color = r.rank === 1 ? "var(--mythic)" : (r.rank <= 10 ? "#86efac" : "#fff");
       cPostTourneySubtitle.textContent = r.subtitle;
-      cPostPlace.textContent = `#${r.rank}`;
-      cPostPoints.textContent = `${r.pts} pts (${r.wins} VR)`;
+      cPostPlace.textContent = r.rank ? `#${r.rank}` : "DNQ";
+      cPostPoints.textContent = r.rank ? `${r.pts} pts (${r.wins} VR)` : "—";
       cPostRewardTier.textContent = r.rewardTier;
 
       if (r.qualMessage) {
@@ -5545,7 +5613,7 @@
       } else {
         cPostQualBanner.style.display = "none";
       }
-      cPostViewMapBtn.style.display = (liveLobbyState?.humanTeams[0]?.isUser && liveLobbyState.allLobby.length <= 33)
+      cPostViewMapBtn.style.display = (!r.finalsResults && liveLobbyState?.humanTeams[0]?.isUser && liveLobbyState.allLobby.length <= 33)
         ? "inline-block"
         : "none";
 
@@ -5762,7 +5830,6 @@
     initHumanDraftState(1, ["You"]);
     updateUI();
   </script>
-  <script src="career-beta.js"></script>
   <script src="player-career.js"></script>
 </body>
 </html>

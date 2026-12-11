@@ -4026,16 +4026,16 @@
     // CAREER MODE: ROGUELIKE ROAD TO GLOBALS
     // =========================================================================
     const CAREER_SCHEDULE = [
-      { id: 1, name: "Cash Cup #1", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Six open games across three lobbies. The top 33 trios play six games in the Finals." },
-      { id: 2, name: "Cash Cup #2", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "The top 33 trios advance from Opens to six Finals games before Major 1." },
-      { id: 3, name: "Cash Cup #3", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Final Cash Cup tune-up ahead of FNCS Major 1." },
+      { id: 1, name: "Cash Cup #1", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Ten Opens games across three lobbies. The top 33 trios play six Finals games." },
+      { id: 2, name: "Cash Cup #2", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "The top 33 trios advance from Opens to six Finals games before Major 1." },
+      { id: 3, name: "Cash Cup #3", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Final Cash Cup tune-up ahead of FNCS Major 1." },
       { id: 4, name: "FNCS Major 1", type: "major", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 12, desc: "Top 33 overall across the 99-Trio Open Qualifiers (3x33 lobbies) advance to the 12-Game Finals. Top 12 qualify for Globals & lock their exact rosters!" },
-      { id: 5, name: "Cash Cup #4", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Mid-season Cash Cup with a top-33 cut and six Finals games." },
-      { id: 6, name: "Cash Cup #5", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Test your drop spot dominance and upgrade your trio before Major 2." },
-      { id: 7, name: "Cash Cup #6", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Last warm-up before FNCS Major 2." },
+      { id: 5, name: "Cash Cup #4", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Mid-season Cash Cup with a top-33 cut and six Finals games." },
+      { id: 6, name: "Cash Cup #5", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Test your drop spot dominance and upgrade your trio before Major 2." },
+      { id: 7, name: "Cash Cup #6", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Last warm-up before FNCS Major 2." },
       { id: 8, name: "FNCS Major 2", type: "major", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 15, desc: "Major 1 qualifiers can play for prize/cards — if they place Top 15, their Globals ticket rolls down to the next non-qualified trio!" },
-      { id: 9, name: "Cash Cup #7", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Late-season Cash Cup ahead of the Last Chance Qualifier." },
-      { id: 10, name: "Cash Cup #8", type: "cash_cup", format: "99-Trio Opens (Top 33) → Finals (6g)", rounds: 2, games: 6, desc: "Final warm-up before the LCQ." },
+      { id: 9, name: "Cash Cup #7", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Late-season Cash Cup ahead of the Last Chance Qualifier." },
+      { id: 10, name: "Cash Cup #8", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Final warm-up before the LCQ." },
       { id: 11, name: "Last Chance Qualifier (LCQ)", type: "lcq", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 6, desc: "Last 6 tickets to Globals! Major 1 & 2 qualifiers can compete — if already qualified, your spot rolls down to the next non-qualified trio." },
       { id: 12, name: "FNCS Global Championship", type: "globals", format: "33-Trio 12-Game LAN Finals", rounds: 1, games: 12, desc: "The 33-Trio 12-Game LAN Grand Finals featuring all locked Major 1, Major 2, and LCQ qualifiers!" }
     ];
@@ -4860,7 +4860,7 @@
         careerPreLobbyRivals = buildCareerLobbyRivals(98, true, false);
         careerOpenPoiRerolls = 1;
         cPoiDraftHeading.textContent = `${roundTitle} // Choose 1 of 3 Drop Spots`;
-        cPoiRoundBadge.textContent = "99-Trio Opens • 6 Games • Top 33 Advance";
+        cPoiRoundBadge.textContent = `99-Trio Opens • ${careerActiveEvent.openGames ?? 6} Games • Top 33 Advance`;
         cPoiDraftSub.textContent = "All 99 trios play across 3 simultaneous 33-trio lobbies each game. Stronger POIs give better loot but carry a higher per-game contest chance!";
         cOpenPoiChoicesWrap.style.display = "block";
         cFinalsMapPickerBody.style.display = "none";
@@ -5042,7 +5042,7 @@
 
       const isOpen = isCurrentCareerRoundOpen();
       const isOpenQualifier = ev.rounds === 2 && careerEventRoundIdx === 0;
-      const totalGames = isOpen ? 6 : (ev.games || 12);
+      const totalGames = isOpen ? (ev.openGames ?? 6) : ev.games;
       const isFinals = !isOpen && totalGames >= 12;
       const roundTitle = isOpen
         ? `${ev.name} — Open Qualifiers (99 Trios • 3x33 Lobbies)`

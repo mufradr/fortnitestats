@@ -890,6 +890,7 @@
         <button type="button" class="mode-btn" data-mode="pvp">Pass &amp; Play (2–8 Players)</button>
         <button type="button" class="mode-btn" data-mode="player-career">Player Career</button>
         <button type="button" class="mode-btn" data-mode="career">Legacy Career</button>
+        <button type="button" class="mode-btn" data-mode="career-beta">Career Beta</button>
       </div>
     </header>
 
@@ -904,6 +905,8 @@
       </details>
 
     <section id="playerCareer" aria-label="Player Career" hidden></section>
+
+    <section id="careerBeta" aria-label="Career Beta" hidden></section>
 
     <div id="careerPanel" class="career-panel">
       <div class="legacy-heading">
@@ -4003,11 +4006,13 @@
         exitCareerModeView();
         mode = nextMode;
         playerCareerView.hidden = mode !== "player-career";
-        if (mode === "player-career") {
+        careerBetaView.hidden = mode !== "career-beta";
+        if (mode === "player-career" || mode === "career-beta") {
           pvpSetupCard.classList.remove("visible");
           pvpBanner.classList.remove("visible");
           draftGrid.classList.add("hidden");
-          renderPlayerCareer();
+          if (mode === "career-beta") renderCareerBeta();
+          else renderPlayerCareer();
         } else if (mode === "career") {
           enterCareerModeView();
         } else {
@@ -4025,6 +4030,8 @@
     // =========================================================================
     // CAREER MODE: ROGUELIKE ROAD TO GLOBALS
     // =========================================================================
+    const LEGACY_MAJOR_3 = "FNCS Major 3";
+    const OLD_LEGACY_QUALIFIER = "Last Chance Qualifier (LCQ)";
     const CAREER_SCHEDULE = [
       { id: 1, name: "Cash Cup #1", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Ten Opens games across three lobbies. The top 33 trios play six Finals games." },
       { id: 2, name: "Cash Cup #2", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "The top 33 trios advance from Opens to six Finals games before Major 1." },
@@ -4034,10 +4041,11 @@
       { id: 6, name: "Cash Cup #5", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Test your drop spot dominance and upgrade your trio before Major 2." },
       { id: 7, name: "Cash Cup #6", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Last warm-up before FNCS Major 2." },
       { id: 8, name: "FNCS Major 2", type: "major", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 15, desc: "Major 1 qualifiers can play for prize/cards — if they place Top 15, their Globals ticket rolls down to the next non-qualified trio!" },
-      { id: 9, name: "Cash Cup #7", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Late-season Cash Cup ahead of the Last Chance Qualifier." },
-      { id: 10, name: "Cash Cup #8", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Final warm-up before the LCQ." },
-      { id: 11, name: "Last Chance Qualifier (LCQ)", type: "lcq", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 6, desc: "Last 6 tickets to Globals! Major 1 & 2 qualifiers can compete — if already qualified, your spot rolls down to the next non-qualified trio." },
-      { id: 12, name: "FNCS Global Championship", type: "globals", format: "33-Trio 12-Game LAN Finals", rounds: 1, games: 12, desc: "The 33-Trio 12-Game LAN Grand Finals featuring all locked Major 1, Major 2, and LCQ qualifiers!" }
+      { id: 9, name: "Cash Cup #7", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Late-season Cash Cup ahead of Major 3." },
+      { id: 10, name: "Cash Cup #8", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Late-season Cash Cup ahead of Major 3." },
+      { id: 11, name: "Cash Cup #9", type: "cash_cup", format: "Opens (10g) → Top 33 Finals (6g)", rounds: 2, openGames: 10, games: 6, desc: "Final Cash Cup before FNCS Major 3." },
+      { id: 12, name: LEGACY_MAJOR_3, type: "major", format: "99-Trio Opens (Top 33) → Finals (12g)", rounds: 2, games: 12, qualSlots: 6, desc: "Last 6 tickets to Globals! Major 1 & 2 qualifiers can compete — if already qualified, your spot rolls down to the next non-qualified trio." },
+      { id: 13, name: "FNCS Global Championship", type: "globals", format: "33-Trio 12-Game LAN Finals", rounds: 1, games: 12, desc: "The 33-Trio 12-Game LAN Grand Finals featuring all locked Major 1, Major 2, and Major 3 qualifiers!" }
     ];
 
     const OPEN_CONTEST_RATES = {
@@ -4149,6 +4157,7 @@
     function createDefaultCareerState() {
       return {
         started: false,
+        scheduleVersion: 2,
         eventIndex: 0,
         bestFinish: null,
         qualifiedForGlobals: false,
@@ -4264,7 +4273,29 @@
         const raw = localStorage.getItem(CAREER_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.roster)) return parsed;
+          if (parsed && Array.isArray(parsed.roster)) {
+            if (!parsed.scheduleVersion) {
+              // The new Cup occupies the old LCQ slot. Keep in-progress or completed LCQ results.
+              if (parsed.eventIndex > 10 || parsed.pendingReport?.finalsEventId === 11) parsed.eventIndex++;
+              if (parsed.pendingReport?.finalsEventId === 11) parsed.pendingReport.finalsEventId = 12;
+              for (const ticket of parsed.qualifiedTrios || []) {
+                if (ticket.event === OLD_LEGACY_QUALIFIER) ticket.event = LEGACY_MAJOR_3;
+              }
+              for (const finalist of parsed.pendingReport?.finalists || []) {
+                if (finalist.qualEvent === OLD_LEGACY_QUALIFIER) finalist.qualEvent = LEGACY_MAJOR_3;
+              }
+              for (const entry of parsed.history || []) {
+                entry.msg = entry.msg.replaceAll(OLD_LEGACY_QUALIFIER, LEGACY_MAJOR_3);
+              }
+              for (const key of ["title", "subtitle", "qualMessage"]) {
+                if (parsed.pendingReport?.[key]) {
+                  parsed.pendingReport[key] = parsed.pendingReport[key].replaceAll(OLD_LEGACY_QUALIFIER, LEGACY_MAJOR_3);
+                }
+              }
+              parsed.scheduleVersion = 2;
+            }
+            return parsed;
+          }
         }
       } catch (e) {}
       return createDefaultCareerState();
@@ -4380,6 +4411,7 @@
         careerState = loadCareerState();
         careerLastPostReport = careerState.pendingReport || null;
         repairMissingCareerTickets();
+        saveCareerState();
       }
       renderCareerAll();
     }
@@ -4693,7 +4725,7 @@
       if (finalists) {
         selectedTemplates = finalists;
       } else if (useOnlyQualified) {
-        // Globals LAN: pull the exact 32 qualified AI trios from Major 1, Major 2, and LCQ
+        // Globals LAN: pull the exact 32 qualified AI trios from Major 1, Major 2, and Major 3
         const qualAiEntries = (careerState.qualifiedTrios || [])
           .filter(q => !q.isUser && q.roster && q.roster.length === 3)
           .map(q => ({
@@ -4711,7 +4743,7 @@
           selectedTemplates.push(...extra);
         }
       } else {
-        // Keep previously qualified AI lineups intact across Major 2 and LCQ.
+        // Keep previously qualified AI lineups intact across Majors 2 and 3.
         const pool = ensureCareerAiPool();
         const locked = pool.filter(e => e.isLockedQual);
         const unlocked = shuffle(pool.filter(e => !e.isLockedQual));
@@ -5699,7 +5731,7 @@
     function renderQualifiersDrawer() {
       const list = careerState.qualifiedTrios || [];
       if (list.length === 0) {
-        cQualifiersTableWrap.innerHTML = `<p style="font-size:0.82rem;color:var(--muted);">No trios have qualified yet. Top 12 from Major 1, Top 15 non-qualified from Major 2, and Top 6 non-qualified from LCQ earn the 33 Global Championship spots.</p>`;
+        cQualifiersTableWrap.innerHTML = `<p style="font-size:0.82rem;color:var(--muted);">No trios have qualified yet. Top 12 from Major 1, Top 15 non-qualified from Major 2, and Top 6 non-qualified from Major 3 earn the 33 Global Championship spots.</p>`;
         return;
       }
       cQualifiersTableWrap.innerHTML = `
@@ -5778,7 +5810,7 @@
           careerPoiDraftView.style.display = "block";
         }
       } else {
-        cStageLabel.textContent = careerState.seasonCompleted ? "Season Complete" : `Run Hub (Event ${careerState.eventIndex + 1}/12)`;
+        cStageLabel.textContent = careerState.seasonCompleted ? "Season Complete" : `Run Hub (Event ${careerState.eventIndex + 1}/${CAREER_SCHEDULE.length})`;
         careerHubView.style.display = "grid";
         renderCareerHub();
       }
@@ -5831,5 +5863,6 @@
     updateUI();
   </script>
   <script src="player-career.js"></script>
+  <script src="career-beta.js"></script>
 </body>
 </html>

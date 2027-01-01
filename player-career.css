@@ -176,3 +176,12 @@ a.syn-tag { text-decoration: underline; }
 .career-tournament-controls button:disabled { opacity: .55; cursor: default; }
 .career-tournament-options { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
 .career-tournament-options label { display: flex; align-items: center; gap: 6px; font-size: .83rem; cursor: pointer; }
+
+.sim-pace { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .78rem; }
+.sim-pace[hidden] { display: none; }
+.sim-pace select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px; font: inherit; }
+.drop-change-button { margin-top: 10px; }
+.drop-move-row { color: var(--muted); font-size: .78rem; }
+.open-drop-change { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.open-drop-change[hidden] { display: none; }
+.open-drop-change select { max-width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px; font: inherit; }

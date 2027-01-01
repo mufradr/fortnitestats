@@ -158,7 +158,7 @@ const renderCareerBeta = (() => {
     const matches = [];
     for (let game = 1; game <= games; game++) {
       const field = shuffle(lobby);
-      const entries = playCareerFinalsMatch(field, 1);
+      const entries = playCareerFinalsMatch(field);
       applyCareerMatchResults(entries);
       const { res, spawn } = entries.find(entry => entry.team.isUser);
       matches.push({ place: res.placement, points: res.points, elims: res.elims,

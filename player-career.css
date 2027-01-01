@@ -152,7 +152,7 @@
 .career-archive-footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border); }
 .career-archive-footer button { color: #fda4af; }
 .career-archive-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-.career-archive-nav button {
+.career-archive-nav button, .career-ranking-options button {
   padding: 8px 12px;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -163,8 +163,14 @@
   font-weight: 650;
   cursor: pointer;
 }
-.career-archive-nav button[aria-pressed="true"] { background: var(--panel-2); border-color: #305778; color: #a5e2ff; }
-.career-archive-nav button:hover { color: var(--text); }
+.career-archive-nav button[aria-pressed="true"], .career-ranking-options button[aria-pressed="true"] { background: var(--panel-2); border-color: #305778; color: #a5e2ff; }
+.career-archive-nav button:hover, .career-ranking-options button:hover { color: var(--text); }
+.career-ranking-picker { min-width: 0; border: 0; margin: 8px 0 12px; }
+.career-ranking-picker legend { font-size: .85rem; font-weight: 700; margin-bottom: 5px; }
+.career-ranking-options { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); }
+.career-ranking-options button { min-width: 64px; }
+.career-ranking-picker .career-history-note { margin-top: 5px; }
+.career-ranking-total { margin: 8px 0; }
 .career-history-hall { display: grid; gap: 20px; }
 .career-history-hall[hidden] { display: none; }
 .career-history-section h3, .career-history-timeline h3 { font-size: 1.05rem; }
@@ -230,6 +236,8 @@
 .career-history-table { border-collapse: collapse; width: 100%; font-size: .82rem; }
 .career-history-table th, .career-history-table td { padding: 6px 9px; text-align: left; border-bottom: 1px solid var(--border); }
 .career-history-table th { position: sticky; top: 0; color: var(--muted); background: var(--panel); }
+.career-history-table th[aria-sort="descending"] { color: #a5e2ff; background: var(--panel-2); }
+.career-history-table th[aria-sort="descending"]::after { content: ""; display: inline-block; margin: 0 0 2px 5px; border: 4px solid transparent; border-bottom: 0; border-top-color: currentColor; }
 .career-history-log { padding: 10px 0 0 21px; }
 .career-history-note, .career-history-empty p, .career-archive-footer p, #cArchiveIntro, #cArchiveStatus { color: var(--muted); font-size: .82rem; }
 .career-reset-dialog {

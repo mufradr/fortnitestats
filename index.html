@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="player-career.css?v=phase-rankings" />
+  <link rel="stylesheet" href="player-career.css?v=off-spawn-records" />
   <title>FNCS Grand Finals // Multi-Era Squad & POI Draft</title>
   <style>
     :root {
@@ -687,8 +687,8 @@
     .tz-stat strong { display: block; font-size: 1.25rem; color: var(--mythic); }
     .tz-stat span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
 
-    .sim-split { display: grid; grid-template-columns: 1.15fr 1.2fr; gap: 18px; align-items: start; }
-    @media (max-width: 960px) { .sim-split { grid-template-columns: 1fr; } }
+    .sim-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .sim-split { grid-template-columns: minmax(0, 1fr); } }
 
     .right-sim-col { display: flex; flex-direction: column; gap: 14px; }
 
@@ -1037,6 +1037,10 @@
         </div>
 
         <!-- Set-Lobby Finals Interactive Island Map Picker -->
+        <div id="cFinalsDropPicker" class="open-drop-change" hidden>
+          <label>Starting drop <select id="cFinalsDropSelect"></select></label>
+          <button type="button" class="btn-primary" id="cConfirmDropBtn" disabled>Start Finals</button>
+        </div>
         <div class="map-modal-body" id="cFinalsMapPickerBody">
           <div>
             <div class="tactical-map-stage">
@@ -1083,10 +1087,6 @@
               <div style="font-size:0.8rem;color:var(--muted);">Click any POI pin on the map to inspect its loot tier and see which rival trio(s) are landing there.</div>
             </div>
 
-            <button type="button" class="btn-primary" id="cConfirmDropBtn" disabled>
-              Select a POI on the Map to Launch Match
-            </button>
-
             <div class="map-detail-card">
               <div class="lb-title" style="margin-bottom:4px;">Highest-Rated Rival Trios in This Lobby</div>
               <div style="font-size:0.71rem;color:var(--muted);">Click any rival trio below to locate their drop spot on the map.</div>
@@ -1110,6 +1110,7 @@
             <div class="tz-stat"><strong id="cPostPoints">0 pts</strong><span>Total Points &amp; Wins</span></div>
             <div class="tz-stat"><strong id="cPostRewardTier" style="color:var(--mythic);">Mythic Draft</strong><span>Card Rarity Pool</span></div>
           </div>
+          <p id="cPostOffSpawn" class="round-offspawn" hidden></p>
           <div id="cPostQualBanner" style="display:none;margin:0 auto 14px;max-width:580px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,0.16);border:1px solid var(--mythic);color:#fef08a;font-weight:800;font-size:0.88rem;"></div>
           <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
             <button type="button" class="btn-map" id="cPostViewMapBtn">Inspect Final Drop Map</button>
@@ -1289,6 +1290,7 @@
             </select>
           </label>
           <button type="button" class="btn-secondary" id="pauseSimBtn" style="display:none;">Pause</button>
+          <button type="button" class="btn-secondary" id="changeDropShortcutBtn" aria-controls="openDropChange" aria-expanded="false" hidden>Change Drop</button>
           <button type="button" class="btn-map" id="openDropMapBtn" style="display:none;">Tactical Drop Map</button>
         </div>
       </div>
@@ -1307,9 +1309,9 @@
 
       <div class="banner banner-running" id="simBanner">Simulating matches...</div>
       <div id="openDropChange" class="open-drop-change" hidden>
-        <label for="openNextDrop">Next game’s drop</label>
-        <select id="openNextDrop"></select>
-        <button type="button" class="btn-secondary" id="confirmOpenDrop">Change drop</button>
+        <label id="nextDropTeamLabel" hidden>Trio <select id="nextDropTeam"></select></label>
+        <label><span id="nextDropLabel">Next game’s drop</span> <select id="openNextDrop"></select></label>
+        <button type="button" class="btn-secondary" id="confirmOpenDrop">Set next drop</button>
       </div>
       <div class="sim-split">
         <div class="match-log" id="matchLog"></div>
@@ -1392,7 +1394,7 @@
   </div>
 
   <script src="verified-teammates.js"></script>
-  <script src="career-history.js?v=finals-cutoff"></script>
+  <script src="career-history.js?v=off-spawn-records"></script>
   <script>
     const POIS = [
       { id: "stark", name: "Stark Industries", chapter: "Chapter 2", tier: "S", perfMod: 1.4, elimBonus: 1, riskLabel: "High Contest Risk", note: "Unibeam Mythics, vault & Stark robot loot", x: 64, y: 39 },
@@ -2806,6 +2808,10 @@
     const simPaceControl = document.getElementById("simPaceControl");
     const openDropChange = document.getElementById("openDropChange");
     const openNextDrop = document.getElementById("openNextDrop");
+    const changeDropShortcutBtn = document.getElementById("changeDropShortcutBtn");
+    const nextDropTeamLabel = document.getElementById("nextDropTeamLabel");
+    const nextDropTeam = document.getElementById("nextDropTeam");
+    const nextDropLabel = document.getElementById("nextDropLabel");
     const confirmOpenDrop = document.getElementById("confirmOpenDrop");
     const openDropMapBtn = document.getElementById("openDropMapBtn");
     const dropMapModal = document.getElementById("dropMapModal");
@@ -3362,7 +3368,9 @@
     }
 
     function recordDropContest(team, spawn) {
+      team.spawnContests ??= 0;
       if (!spawn.contested) return;
+      team.spawnContests++;
 
       team.dropContests ??= {};
       const atDrop = team.dropContests[team.poi.id] ??= { games: 0, wins: 0 };
@@ -3372,12 +3380,13 @@
         atDrop.wins++;
       }
 
+      if (!spawn.opponentIds?.length) return;
       team.recentSpawnFights ??= [];
       team.recentSpawnFights.push({
         poiId: team.poi.id, won: spawn.wonSpawn,
         opponentIds: spawn.opponentIds, winnerId: spawn.winnerId
       });
-      if (team.recentSpawnFights.length > 5) team.recentSpawnFights.shift();
+      if (team.recentSpawnFights.length > 8) team.recentSpawnFights.shift();
     }
 
     function standingStrength(team, lobbySize) {
@@ -3385,7 +3394,7 @@
     }
 
     function dropAura(team, lobbySize) {
-      const fights = team.recentSpawnFights || [];
+      const fights = team.recentSpawnFights?.slice(-5) || [];
       const form = fights.length ? fights.filter(fight => fight.won).length / fights.length : 0.5;
       const skill = (team.stats.mech * 0.45 + team.stats.clutch * 0.25) / 70;
       return standingStrength(team, lobbySize) * 0.45 + form * 0.35 + skill * 0.20;
@@ -3398,21 +3407,28 @@
       return { squad: team.cleanSquad || team.squad, from, to: poi.name };
     }
 
-    function simulateAiMidTournamentRotations(allLobby, totalGames) {
+    function simulateAiMidTournamentRotations(allLobby, totalGames, nextGame = totalGames) {
       // Leave most lineups anchored for the round, even when several fights are lopsided.
       const moveLimit = Math.ceil(totalGames / 4);
-      if (allLobby.filter(team => team.aiDropMoved).length >= moveLimit) return [];
+      const movesMade = allLobby.filter(team => team.aiDropMoved).length;
+      if (movesMade >= moveLimit) return [];
+      const longFinals = totalGames >= 12;
+      // Leave a relocation available for a human contest that develops later in the round.
+      const playerHasPriority = longFinals && movesMade === moveLimit - 1 && nextGame <= totalGames - 2 &&
+        allLobby.some(team => team.isUser);
 
       const aura = new Map(allLobby.map(team => [team.id, dropAura(team, allLobby.length)]));
       const choices = [];
       for (const team of allLobby) {
         if (team.isUser || team.aiDropMoved || !team.isContested) continue;
-        const fights = (team.recentSpawnFights || []).filter(fight => fight.poiId === team.poi.id);
+        const fights = team.recentSpawnFights || [];
+        const recentAtDrop = fights.slice(-5).filter(fight => fight.poiId === team.poi.id);
         const rivals = allLobby.filter(other => other !== team && other.poi.id === team.poi.id);
         const defend = standingStrength(team, allLobby.length);
         for (const rival of rivals) {
-          const losses = fights.filter(fight => fight.winnerId === rival.id).length;
-          const wins = fights.filter(fight => fight.won && fight.opponentIds?.includes(rival.id)).length;
+          if (playerHasPriority && !rival.isUser) continue;
+          const losses = recentAtDrop.filter(fight => fight.winnerId === rival.id).length;
+          const wins = recentAtDrop.filter(fight => fight.won && fight.opponentIds.includes(rival.id)).length;
           const rivalAura = aura.get(rival.id);
           const elitePressure = rival.finalRank <= 5 && rivalAura >= 0.72;
           if (losses < (elitePressure ? 2 : 3) || losses <= wins) continue;
@@ -3422,22 +3438,27 @@
           const pressure = elitePressure
             ? 0.09 + Math.min(losses, 4) * 0.04 + lead * 0.08
             : Math.min(losses, 4) * 0.018 + lead * 0.04;
+          const extendedLosses = longFinals && losses >= 3
+            ? fights.filter(fight => fight.poiId === team.poi.id && fight.winnerId === rival.id).length : losses;
+          const sustainedPressure = longFinals && losses >= 3 ? Math.min(0.30, (extendedLosses - 3) * 0.075) * lead : 0;
           const chance = Math.max(0.02, Math.min(0.55,
-            0.015 + pressure + gap * 0.27 - defend * 0.10 - (team.poi.tier === "S" ? 0.025 : 0)));
+            0.015 + pressure + sustainedPressure + gap * 0.27 - defend * 0.10 - (team.poi.tier === "S" ? 0.025 : 0)));
           // The same tolerance applies across games, so the round does not stack independent rolls.
           team.dropReluctance ??= Math.random();
-          if (team.dropReluctance < chance) choices.push({ team, rival, losses, chance });
+          if (team.dropReluctance < chance) choices.push({ team, rival, losses, extendedLosses, chance });
         }
       }
 
       const emptyPois = POIS.filter(poi => !allLobby.some(team => team.poi.id === poi.id));
       choices.sort((a, b) => b.chance - a.chance);
-      for (const { team, rival, losses } of choices) {
+      for (const { team, rival, losses, extendedLosses } of choices) {
+        const sustainedLoss = longFinals && extendedLosses >= 4;
         const options = emptyPois.length || losses < 3 ? emptyPois : POIS.filter(poi => {
           const occupants = allLobby.filter(other => other.poi.id === poi.id);
           if (occupants.length !== 1 || occupants[0] === team) return false;
           const incumbentAura = aura.get(occupants[0].id);
-          return incumbentAura < aura.get(team.id) && incumbentAura + 0.25 < aura.get(rival.id);
+          return incumbentAura < aura.get(team.id) + (sustainedLoss ? 0.12 : 0) &&
+            incumbentAura + (sustainedLoss ? 0.18 : 0.25) < aura.get(rival.id);
         });
         if (!options.length) continue;
 
@@ -3500,7 +3521,7 @@
 
       const rowsHtml = rowsToShow.map((row, idx) => {
         const rank = row.customRank || (idx + 1);
-        const badgeHtml = row.isContested
+        const badgeHtml = liveLobbyState?.isOpen ? "" : row.isContested
           ? `<span class="contest-pill pill-con" title="Contested by ${row.contestedBy.join(", ")}">CONTESTED</span>`
           : `<span class="contest-pill pill-uncon">UNCON</span>`;
         const qualBadgeHtml = row.isLockedQual
@@ -3515,6 +3536,7 @@
               <div><strong>${row.poi.name}</strong> (${row.poi.tier})</div>
               <div>${badgeHtml}</div>
             </td>
+            <td class="lb-offspawn">${row.spawnContests ? `${row.spawnWins}/${row.spawnContests}` : "—"}</td>
             <td>${row.wins} VR</td>
             <td><strong>${row.pts} pts</strong></td>
           </tr>
@@ -3540,6 +3562,7 @@
                   <th>Place</th>
                   <th>Trio Roster</th>
                   <th>Drop Spot (POI)</th>
+                  <th>Off-spawn<br>Wins / contests</th>
                   <th>Wins</th>
                   <th>Points</th>
                 </tr>
@@ -3570,7 +3593,7 @@
       return { leaderPts, standings };
     }
 
-    function renderContestedPoisSummary(standings, totalGames) {
+    function renderContestedPoisSummary(standings) {
       const contestedGroups = {};
       standings.forEach(team => {
         for (const [poiId, result] of Object.entries(team.dropContests || {})) {
@@ -3584,7 +3607,7 @@
         contestedSummaryContainer.innerHTML = `
           <div class="leaderboard-box">
             <div class="lb-title">Post-Tournament Contested POIs Summary</div>
-            <div style="font-size:0.8rem;color:var(--muted);">No POIs were multi-contested in this 33-trio lobby.</div>
+            <div style="font-size:0.8rem;color:var(--muted);">No off-spawn fights were recorded.</div>
           </div>
         `;
         return;
@@ -3608,7 +3631,7 @@
           return `
             <div>
               ${isDropKing ? `<span class="spawn-winner-tag">★ ${t.squad}</span>` : `<span>${t.squad}</span>`}
-              — <strong>${t.spawnWins}/${totalGames} spawn wins</strong> • ${t.contestsHere} contested here • Finished <strong>#${t.finalRank}</strong> (${t.pts} pts)
+              — <strong>${t.spawnWins}/${t.contestsHere} spawn wins</strong> • Finished <strong>#${t.finalRank}</strong> (${t.pts} pts)
             </div>
           `;
         }).join("");
@@ -3659,6 +3682,7 @@
     }
 
     function changeHumanDrop(team, poi) {
+      if (!liveLobbyState || liveLobbyState.finished || !liveLobbyState.paused || team.poi.id === poi.id) return;
       const { allLobby, game, totalGames, isOpen } = liveLobbyState;
       const stats = mode === "career"
         ? calculateCareerTrioStats(team.roster, poi, !isOpen && totalGames >= 12)
@@ -3666,16 +3690,38 @@
       const move = moveTeamToDrop(team, poi, stats);
       if (!isOpen) refreshContestStatuses(allLobby);
       logDropMoves([move], game + 1);
+      if (game > 0) renderLiveLeaderboard(allLobby, game, totalGames);
+      updateSimControlButtons();
       refreshLiveSimBanner();
     }
 
+    function renderNextDropChoices() {
+      const { humanTeams, allLobby, isOpen, game } = liveLobbyState;
+      const team = humanTeams[activeMapHumanIndex] || humanTeams[0];
+      nextDropTeamLabel.hidden = humanTeams.length < 2;
+      nextDropTeam.replaceChildren(...humanTeams.map((human, index) => new Option(human.ownerLabel, index)));
+      nextDropTeam.value = humanTeams.indexOf(team);
+      nextDropLabel.textContent = `Game ${game + 1} drop`;
+      openNextDrop.replaceChildren(...POIS.map(poi => {
+        const detail = isOpen ? `${Math.round((OPEN_CONTEST_RATES[poi.tier] ?? 0.3) * 100)}% contest chance`
+          : dropOccupancyLabel(allLobby.filter(other => other !== team && other.poi.id === poi.id).length);
+        return new Option(`${poi.name} · ${poi.id === team.poi.id ? "current · " : ""}${detail}`, poi.id);
+      }));
+      openNextDrop.value = team.poi.id;
+      confirmOpenDrop.disabled = true;
+    }
+
+    function dropOccupancyLabel(rivals) {
+      return rivals ? `${rivals} ${rivals === 1 ? "rival trio" : "rival trios"}` : "clear drop";
+    }
+
     function updateSimControlButtons() {
-      simPaceControl.hidden = !liveLobbyState || liveLobbyState.finished;
-      openDropChange.hidden = !(liveLobbyState?.isOpen && liveLobbyState.paused && !liveLobbyState.finished);
-      if (!openDropChange.hidden) {
-        openNextDrop.value = liveLobbyState.humanTeams[0].poi.id;
-        confirmOpenDrop.disabled = true;
-      }
+      const playing = Boolean(liveLobbyState && !liveLobbyState.finished);
+      simPaceControl.hidden = !playing;
+      changeDropShortcutBtn.hidden = !playing;
+      openDropChange.hidden = !(playing && liveLobbyState.paused);
+      changeDropShortcutBtn.setAttribute("aria-expanded", !openDropChange.hidden);
+      if (!openDropChange.hidden) renderNextDropChoices();
       if (!liveLobbyState) {
         pauseSimBtn.style.display = "none";
         openDropMapBtn.style.display = "none";
@@ -3714,24 +3760,31 @@
       if (mode === "career") {
         const team = humanTeams[0];
         const finish = isOpen ? `Overall #${team.finalRank}/99` : `Currently #${team.finalRank}/33`;
-        const status = team.isContested
-          ? `<span class="contest-pill pill-con">CONTESTED @ ${team.poi.name} (${team.spawnWins}/${game} Spawn Wins)</span>`
-          : `<span class="contest-pill pill-uncon">${team.poi.name} (${team.poi.tier}-Tier)</span>`;
+        const status = liveDropStatus(team, isOpen);
         simBanner.innerHTML = `<span>${roundTitle} — Game ${game}/${totalGames} • ${finish} (${team.pts} pts | 1st: ${leaderPts} pts)${pauseTag}</span>${status}`;
         return;
       }
 
       if (mode === "finals") {
         const ht = humanTeams[0];
-        const statusPill = ht.isContested
-          ? `<span class="contest-pill pill-con">CONTESTED @ ${ht.poi.name} (${ht.spawnWins}/${game} Spawn Wins)</span>`
-          : `<span class="contest-pill pill-uncon">UNCON @ ${ht.poi.name}</span>`;
+        const statusPill = liveDropStatus(ht, false);
         simBanner.innerHTML = `<span>Game ${game}/${totalGames} — Currently #${ht.finalRank} (${ht.pts} pts | 1st: ${leaderPts} pts)${pauseTag}</span>${statusPill}`;
       } else {
         const sortedHumans = [...humanTeams].sort((a, b) => a.finalRank - b.finalRank);
         const topHuman = sortedHumans[0];
         simBanner.innerHTML = `<span>Game ${game}/${totalGames} — Best Human: ${topHuman.ownerLabel} at #${topHuman.finalRank} (${topHuman.pts} pts | Lobby 1st: ${leaderPts} pts)${pauseTag}</span>`;
       }
+    }
+
+    function offSpawnRecordText(team) {
+      return team.spawnContests ? `${team.spawnWins}/${team.spawnContests} off-spawn wins` : "No contested games";
+    }
+
+    function liveDropStatus(team, isOpen) {
+      const contested = !isOpen && team.isContested;
+      const status = isOpen ? `${team.poi.name} (${team.poi.tier}-Tier)`
+        : `${contested ? "CONTESTED" : "UNCON"} @ ${team.poi.name}`;
+      return `<span class="contest-pill ${contested ? "pill-con" : "pill-uncon"}">${status} · ${offSpawnRecordText(team)}</span>`;
     }
 
     function openDropMapModal() {
@@ -3945,7 +3998,7 @@
       simTick = () => {
         if (!liveLobbyState || liveLobbyState.paused) return;
 
-        if (game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby, liveLobbyState.totalGames), game);
+        if (game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby, liveLobbyState.totalGames, game), game);
         const spawnMap = resolveOffSpawnContests(allLobby);
 
         const rawEntries = allLobby.map(team => {
@@ -4037,7 +4090,7 @@
           liveLobbyState.finished = true;
           liveLobbyState.paused = false;
           updateSimControlButtons();
-          renderContestedPoisSummary(standings, liveLobbyState.totalGames);
+          renderContestedPoisSummary(standings);
 
           const twelveWinHuman = humanTeams.find(h => h.wins === 12);
           if (twelveWinHuman) showTwelveZeroCelebration(twelveWinHuman.squad, twelveWinHuman.pts, twelveWinHuman.elims);
@@ -4066,6 +4119,7 @@
 
         game++;
       };
+      simPanel.scrollIntoView({ block: "start" });
       restartMatchTimer();
     }
 
@@ -4334,17 +4388,28 @@
     humanCountSelect.addEventListener("change", renderPvpSetupForm);
     startPvpDraftBtn.addEventListener("click", confirmPvpSetup);
     pauseSimBtn.addEventListener("click", toggleSimulationPause);
+    changeDropShortcutBtn.addEventListener("click", () => {
+      if (!liveLobbyState || liveLobbyState.finished) return;
+      if (!liveLobbyState.paused) toggleSimulationPause();
+      openNextDrop.focus();
+    });
     simPace.addEventListener("change", restartMatchTimer);
+    nextDropTeam.addEventListener("change", () => {
+      activeMapHumanIndex = Number(nextDropTeam.value);
+      selectedMapPoiId = liveLobbyState.humanTeams[activeMapHumanIndex].poi.id;
+      renderNextDropChoices();
+    });
     openNextDrop.addEventListener("change", () => {
-      confirmOpenDrop.disabled = openNextDrop.value === liveLobbyState.humanTeams[0].poi.id;
+      confirmOpenDrop.disabled = openNextDrop.value === liveLobbyState.humanTeams[activeMapHumanIndex].poi.id;
     });
     confirmOpenDrop.addEventListener("click", () => {
       if (openDropChange.hidden) return;
-      const team = liveLobbyState.humanTeams[0];
+      const team = liveLobbyState.humanTeams[activeMapHumanIndex];
       const poi = POIS.find(drop => drop.id === openNextDrop.value);
       if (!poi || poi.id === team.poi.id) return;
       changeHumanDrop(team, poi);
-      updateSimControlButtons();
+      selectedMapPoiId = poi.id;
+      openNextDrop.focus();
     });
     openDropMapBtn.addEventListener("click", openDropMapModal);
     closeDropMapBtn.addEventListener("click", closeDropMapModal);
@@ -4412,10 +4477,6 @@
       B: 0.24,
       C: 0.10
     };
-
-    openNextDrop.replaceChildren(...POIS.map(poi => new Option(
-      `${poi.name} · ${Math.round((OPEN_CONTEST_RATES[poi.tier] ?? 0) * 100)}% contest chance`, poi.id
-    )));
 
     const ROGUE_PERKS_CATALOG = [
       { id: "highground_kings", name: "Highground Kings", rarity: "mythic", desc: "+2 Team Endgame in 12-Game Finals & +1.0 Finale Perf.", effect: { finalsClutch: 2, finalsPerf: 1.0 } },
@@ -4487,6 +4548,8 @@
     const cOpenPoiRerollBtn = document.getElementById("cOpenPoiRerollBtn");
     const cOpenPoiChoicesGrid = document.getElementById("cOpenPoiChoicesGrid");
     const cFinalsMapPickerBody = document.getElementById("cFinalsMapPickerBody");
+    const cFinalsDropPicker = document.getElementById("cFinalsDropPicker");
+    const cFinalsDropSelect = document.getElementById("cFinalsDropSelect");
     const cPreMapPinsLayer = document.getElementById("cPreMapPinsLayer");
     const cPrePoiDetailCard = document.getElementById("cPrePoiDetailCard");
     const cConfirmDropBtn = document.getElementById("cConfirmDropBtn");
@@ -5286,6 +5349,7 @@
 
       const isOpen = isCurrentCareerRoundOpen();
       const isGlobals = careerActiveEvent.type === "globals";
+      cFinalsDropPicker.hidden = isOpen;
       const roundTitle = careerActiveEvent.rounds === 1
         ? careerActiveEvent.name
         : (isOpen ? `${careerActiveEvent.name} — Round 1: Open Qualifiers (99 Trios)` : `${careerActiveEvent.name} — Round 2: Grand Finals (33 Trios)`);
@@ -5305,16 +5369,28 @@
         cPoiDraftHeading.textContent = `${roundTitle} // Pre-Finals Tactical Island Map`;
         cPoiRoundBadge.textContent = `33-Trio Set Lobby (${unconPoiCount} POI${unconPoiCount === 1 ? "" : "s"} Open)`;
         cPoiDraftSub.textContent = unconPoiCount === 0
-          ? "All 25 POIs have at least 1 rival trio landing there! Pick the best drop spot to contest off-spawn."
-          : `Inspect where the 32 Finals trios are landing — ${unconPoiCount} POI${unconPoiCount === 1 ? " is" : "s are"} currently uncontested (0 rivals) if you want a clean drop!`;
+          ? "Every drop has a rival trio. Use the list or map to choose where to contest."
+          : `Choose a drop from the list or map. ${unconPoiCount} ${unconPoiCount === 1 ? "drop is" : "drops are"} open for Game 1.`;
         cOpenPoiChoicesWrap.style.display = "none";
         cFinalsMapPickerBody.style.display = "grid";
+        const placeholder = new Option("Choose a drop", "");
+        placeholder.disabled = true;
+        cFinalsDropSelect.replaceChildren(placeholder, ...POIS.map(poi => new Option(
+          `${poi.name} · ${dropOccupancyLabel(careerPreLobbyRivals.filter(team => team.poi.id === poi.id).length)}`, poi.id
+        )));
+        cFinalsDropSelect.value = "";
         cConfirmDropBtn.disabled = true;
-        cConfirmDropBtn.textContent = "Click a POI on the Map to Select Drop";
         renderCareerPreMap();
       }
 
       renderCareerAll();
+    }
+
+    function selectCareerFinalsDrop(poiId) {
+      careerPreMapSelectedPoiId = poiId;
+      cFinalsDropSelect.value = poiId;
+      cConfirmDropBtn.disabled = false;
+      renderCareerPreMap();
     }
 
     function renderCareerPreMap() {
@@ -5356,16 +5432,7 @@
         pin.style.left = `${poi.x}%`;
         pin.style.top = `${poi.y}%`;
         pin.innerHTML = `${poi.name}${subTagHtml}`;
-        pin.addEventListener("click", () => {
-          careerPreMapSelectedPoiId = poi.id;
-          const chosenPoi = POIS.find(p => p.id === poi.id);
-          const occCount = rivals.filter(t => t.poi.id === poi.id).length;
-          cConfirmDropBtn.disabled = false;
-          cConfirmDropBtn.textContent = occCount === 0
-            ? `Lock Uncontested Drop: ${chosenPoi.name} (${chosenPoi.tier}-Tier)`
-            : `Contest ${chosenPoi.name} vs ${occCount} Rival Trio(s)`;
-          renderCareerPreMap();
-        });
+        pin.addEventListener("click", () => selectCareerFinalsDrop(poi.id));
         cPreMapPinsLayer.appendChild(pin);
       });
 
@@ -5378,25 +5445,18 @@
           <span><strong style="color:var(--mythic);">#${idx + 1}</strong> ${team.squad} <small style="color:var(--muted);">(${avgOvr} OVR)</small></span>
           <span style="color:var(--accent);font-weight:700;white-space:nowrap;">${team.poi.name} (${team.poi.tier})</span>
         `;
-        row.addEventListener("click", () => {
-          careerPreMapSelectedPoiId = team.poi.id;
-          const chosenPoi = POIS.find(p => p.id === team.poi.id);
-          const occCount = rivals.filter(t => t.poi.id === team.poi.id).length;
-          cConfirmDropBtn.disabled = false;
-          cConfirmDropBtn.textContent = `Contest ${chosenPoi.name} vs ${occCount} Rival Trio(s)`;
-          renderCareerPreMap();
-        });
+        row.addEventListener("click", () => selectCareerFinalsDrop(team.poi.id));
         cPreTopRivalsList.appendChild(row);
       });
 
       if (!careerPreMapSelectedPoiId) {
-        cPrePoiDetailCard.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);">Click any POI pin on the map to inspect its loot tier and see which rival trio(s) are landing there.</div>`;
+        cPrePoiDetailCard.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);">Select a drop from the list or map to see its loot tier and rival trios.</div>`;
       } else {
         const selectedPoi = POIS.find(p => p.id === careerPreMapSelectedPoiId);
         const occupants = rivals.filter(t => t.poi.id === selectedPoi.id);
         const sign = selectedPoi.perfMod >= 0 ? "+" : "";
         const occHtml = occupants.length === 0
-          ? `<div style="color:#86efac;font-weight:800;font-size:0.82rem;margin-top:6px;">WIDE OPEN — 0 Rival Trios landing here (Guaranteed Uncontested!)</div>`
+          ? `<div style="color:#86efac;font-weight:800;font-size:0.82rem;margin-top:6px;">No rival trios are starting here.</div>`
           : `<div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">
               ${occupants.map(occ => {
                 const avg = Math.round((occ.stats.igl + occ.stats.mech + occ.stats.clutch) / 3);
@@ -5460,11 +5520,13 @@
     function simulateCareerFinals(ev, finalists = null) {
       const lobby = buildCareerLobbyRivals(33, false, ev.type === "globals", finalists);
       refreshContestStatuses(lobby);
+      let standings = lobby;
       for (let game = 1; game <= ev.games; game++) {
-        if (game > 1) simulateAiMidTournamentRotations(lobby, ev.games);
+        if (game > 1) simulateAiMidTournamentRotations(lobby, ev.games, game);
         applyCareerMatchResults(playCareerFinalsMatch(lobby));
+        standings = rankLobby(lobby);
       }
-      return rankLobby(lobby);
+      return standings;
     }
 
     function runCareerEventLiveSimulation() {
@@ -5537,7 +5599,7 @@
 
       simBanner.className = "banner banner-running";
       if (isOpen) {
-        const cPct = Math.round((OPEN_CONTEST_RATES[poi.tier] || 0.3) * 100);
+        const cPct = Math.round((OPEN_CONTEST_RATES[poi.tier] ?? 0.3) * 100);
         simBanner.innerHTML = `<span>${roundTitle} Live — Landing ${poi.name} (${poi.tier}-Tier)</span><span class="contest-pill pill-uncon">~${cPct}% Per-Game Contest Odds</span>`;
       } else {
         simBanner.innerHTML = userTeam.isContested
@@ -5549,11 +5611,12 @@
       simTick = () => {
         if (!liveLobbyState || liveLobbyState.paused) return;
 
-        if (!isOpen && game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby, liveLobbyState.totalGames), game);
-        const perkMods = getCareerPerkMatchModifiers(userTeam.poi, !userTeam.isContested, isFinals);
+        if (!isOpen && game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby, totalGames, game), game);
+        const perkMods = getCareerPerkMatchModifiers(userTeam.poi, !isOpen && !userTeam.isContested, isFinals);
         const matchEntries = [];
 
         if (isOpen) {
+          const clearDropPerks = getCareerPerkMatchModifiers(userTeam.poi, true, false);
           // 99-Trio Open session: shuffle all 99 trios into 3 simultaneous 33-trio lobbies each game
           const shuffledField = [...allLobby].sort(() => Math.random() - 0.5);
           const lobbies = [
@@ -5564,7 +5627,7 @@
 
           lobbies.forEach(lobbySlice => {
             const lobbyEntries = lobbySlice.map(team => {
-              const cRate = OPEN_CONTEST_RATES[team.poi.tier] || 0.3;
+              const cRate = OPEN_CONTEST_RATES[team.poi.tier] ?? 0.3;
               const contested = Math.random() < cRate;
               let sp;
               if (!contested) {
@@ -5576,15 +5639,16 @@
                 const oppScore = rivalSkill + bellRandom(14);
                 sp = { contested: true, wonSpawn: myScore >= oppScore, opponents: ["Random Open Trio"] };
               }
-              if (sp.contested && sp.wonSpawn) team.spawnWins++;
+              recordDropContest(team, sp);
+              const matchPerks = sp.contested ? perkMods : clearDropPerks;
 
               const effectiveStats = team.isUser
-                ? { ...team.stats, igl: Math.min(99, team.stats.igl + (!sp.contested ? perkMods.unconIglBonus : 0)) }
+                ? { ...team.stats, igl: Math.min(99, team.stats.igl + matchPerks.unconIglBonus) }
                 : team.stats;
               const perfData = computeMatchPerformance(effectiveStats, team.poi, sp);
               if (team.isUser) {
-                perfData.perf += perkMods.perfBonus;
-                perfData.extraPoiElims += perkMods.elimBonus;
+                perfData.perf += matchPerks.perfBonus;
+                perfData.extraPoiElims += matchPerks.elimBonus;
               }
               return { team, spawn: sp, ...perfData, sortScore: scoreEntryForPlacement(perfData) };
             });
@@ -5646,11 +5710,12 @@
                 <div class="lb-title">Open Session Drop Summary (Last drop: ${userTeam.poi.name})</div>
                 <div style="font-size:0.8rem;color:var(--muted);">
                   Finished <strong>#${userTeam.finalRank} out of 99 trios</strong> (3x33 lobbies) with <strong>${userTeam.pts} pts</strong> (${userTeam.wins} VR, ${userTeam.elims} elims).
+                  <p class="round-offspawn">${offSpawnRecordText(userTeam)}</p>
                 </div>
               </div>
             `;
           } else {
-            renderContestedPoisSummary(standings, totalGames);
+            renderContestedPoisSummary(standings);
           }
 
           finalizeCareerRoundOutcome(ev, roundTitle, isOpenQualifier, userTeam, standings, leaderPts);
@@ -5658,6 +5723,7 @@
 
         game++;
       };
+      simPanel.scrollIntoView({ block: "start" });
       restartMatchTimer();
     }
 
@@ -5885,6 +5951,7 @@
 
     function finalizeCareerRoundOutcome(ev, roundTitle, isOpenQualifier, userTeam, standings, leaderPts) {
       const rank = userTeam.finalRank;
+      const offSpawn = { spawnWins: userTeam.spawnWins, spawnContests: userTeam.spawnContests };
       const phase = isOpenQualifier ? "Opens" : ev.type === "globals" ? "Globals" : "Finals";
       careerHistory.capture(careerState, ev, phase, standings);
       if (!careerState.bestFinish || rank < careerState.bestFinish) {
@@ -5907,6 +5974,7 @@
         if (advanced) {
           addCareerLog(`${ev.name} Opens: #${rank}/99 (${userTeam.pts} pts) — Advanced to 33-Trio Grand Finals!`, "QUAL");
           careerLastPostReport = {
+            ...offSpawn,
             title: `#${rank}/99 — Qualified for ${ev.name} Finals!`,
             subtitle: `${roundTitle} • Landing ${userTeam.poi.name}`,
             rank,
@@ -5926,6 +5994,7 @@
           careerActiveEvent = null;
           const openMissDraftPool = generateRoguelikeUpgradeCards(rank);
           careerLastPostReport = {
+            ...offSpawn,
             title: `#${rank}/99 — Missed Top 33 Cut`,
             subtitle: `${roundTitle} • Landing ${userTeam.poi.name}`,
             rank,
@@ -5970,6 +6039,7 @@
           ? `FNCS Global Championship Champions (#1 • ${userTeam.pts} pts)`
           : `FNCS Global Championship #${rank} Finish (${userTeam.pts} pts)`;
         careerLastPostReport = {
+          ...offSpawn,
           title: won ? "FNCS WORLD CHAMPIONS! (#1 LAN)" : `#${rank} Place at FNCS Global Championship`,
           subtitle: `${roundTitle} • Drop Spot: ${userTeam.poi.name}`,
           rank,
@@ -5998,6 +6068,7 @@
       }
 
       careerLastPostReport = {
+        ...offSpawn,
         title: won ? `#1 Place — ${ev.name} Champions!` : `#${rank} Place Finish`,
         subtitle: `${roundTitle} • Drop Spot: ${userTeam.poi.name}`,
         rank,
@@ -6042,6 +6113,9 @@
       cPostPlace.textContent = r.rank ? `#${r.rank}` : "DNQ";
       cPostPoints.textContent = r.rank ? `${r.pts} pts (${r.wins} VR)` : "—";
       cPostRewardTier.textContent = r.rewardTier;
+      const offSpawn = document.getElementById("cPostOffSpawn");
+      offSpawn.hidden = !Number.isInteger(r.spawnContests);
+      offSpawn.textContent = offSpawnRecordText(r);
 
       if (r.qualMessage) {
         cPostQualBanner.style.display = "block";
@@ -6273,6 +6347,7 @@
       startNewCareer();
     });
     cLaunchEventBtn.addEventListener("click", launchCurrentCareerEvent);
+    cFinalsDropSelect.addEventListener("change", () => selectCareerFinalsDrop(cFinalsDropSelect.value));
     cConfirmDropBtn.addEventListener("click", () => {
       if (!careerPreMapSelectedPoiId) return;
       careerSelectedRoundPoi = POIS.find(p => p.id === careerPreMapSelectedPoiId) || null;

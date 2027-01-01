@@ -142,11 +142,42 @@ const careerHistory = (() => {
           (team.isUser ? "Your trio" : `Trio ${rank + 1}`),
         roster: (team.roster || []).map(player => ({ ...player, stats: { ...player.stats } })),
         drop: team.poi?.name, pts: team.pts, wins: team.wins, elims: team.elims || 0,
-        spawnWins: team.spawnWins || 0
+        spawnWins: team.spawnWins || 0, spawnContests: team.spawnContests ?? null
       }))
     };
     if (index < 0) state.rounds.push(round);
     else state.rounds[index] = round;
+  }
+
+  function offSpawnTotals() {
+    return Object.fromEntries(rankingModes.map(mode => [mode.points, { wins: 0, contests: 0, rounds: 0 }]));
+  }
+
+  function addOffSpawnResult(totals, phase, team) {
+    // Earlier saves recorded wins, but not how many games the team was contested.
+    if (!Number.isInteger(team.spawnContests)) return;
+    const phaseKey = phase === "Opens" ? "opensPoints" : "finalsPoints";
+    for (const record of [totals.cumulativePoints, totals[phaseKey]]) {
+      record.wins += team.spawnWins ?? 0;
+      record.contests += team.spawnContests;
+      record.rounds++;
+    }
+  }
+
+  function offSpawnRatio(record) {
+    return `${number.format(record.wins)}/${number.format(record.contests)}`;
+  }
+
+  function playerOffSpawn(rounds) {
+    const totals = offSpawnTotals();
+    let olderRounds = 0;
+    for (const round of rounds) {
+      const team = round.standings.find(row => row.isUser);
+      if (!team) continue;
+      if (!Number.isInteger(team.spawnContests)) olderRounds++;
+      addOffSpawnResult(totals, round.phase, team);
+    }
+    return { totals, olderRounds };
   }
 
   function teamTotals(rounds) {
@@ -157,10 +188,12 @@ const careerHistory = (() => {
         let total = teams.get(key);
         if (!total) {
           total = { squad: team.roster?.map(player => player.name).join(" · ") || team.squad,
-            finalsPoints: 0, opensPoints: 0, opensPlayed: 0, finalsPlayed: 0, finalsWins: 0, isUser: false };
+            finalsPoints: 0, opensPoints: 0, opensPlayed: 0, finalsPlayed: 0, finalsWins: 0, isUser: false,
+            offSpawn: offSpawnTotals() };
           teams.set(key, total);
         }
         total.isUser ||= team.isUser;
+        addOffSpawnResult(total.offSpawn, round.phase, team);
         if (round.phase === "Opens") {
           total.opensPoints += team.pts;
           total.opensPlayed++;
@@ -280,6 +313,7 @@ const careerHistory = (() => {
     picker.appendChild(choices);
     const totals = node("p", undefined, "career-ranking-total");
     totals.setAttribute("aria-live", "polite");
+    const offSpawn = node("p", undefined, "career-history-note");
     const output = node("div");
 
     function update() {
@@ -288,6 +322,11 @@ const careerHistory = (() => {
       const score = summarize({ rounds: counted });
       const pointLabel = ranking === combinedRanking ? "points" : `${ranking.label} points`;
       totals.textContent = `Your lineups earned ${number.format(score[ranking.points])} ${pointLabel} across the selected tournaments.`;
+      const record = playerOffSpawn(counted).totals[ranking.points];
+      const phaseLabel = ranking === combinedRanking ? "Opens + Finals" : ranking.label;
+      offSpawn.textContent = record.rounds
+        ? `${phaseLabel} off-spawn: ${offSpawnRatio(record)} wins in contested games. Only rounds with contest counts are included.`
+        : `${phaseLabel} off-spawn: no contest records for your lineups in this selection.`;
       selectAll.disabled = selected.size === events.length;
       clear.disabled = selected.size === 0;
       if (!counted.length) {
@@ -302,11 +341,13 @@ const careerHistory = (() => {
       }
       const pointColumns = [ranking, ...rankingModes.filter(mode => mode !== ranking)];
       output.replaceChildren(makeTable(
-        ["Rank", "Exact trio", ...pointColumns.map(mode => mode.column), "Finals played", "Titles"],
-        teams.map((team, rank) => [
-          rank + 1, `${team.squad}${team.isUser ? " (your lineup)" : ""}`,
-          ...pointColumns.map(mode => number.format(team[mode.points])), team.finalsPlayed, team.finalsWins
-        ]),
+        ["Rank", "Exact trio", ranking.column, "Off-spawn W / C", ...pointColumns.slice(1).map(mode => mode.column), "Finals played", "Titles"],
+        teams.map((team, rank) => {
+          const teamRecord = team.offSpawn[ranking.points];
+          return [rank + 1, `${team.squad}${team.isUser ? " (your lineup)" : ""}`, number.format(team[ranking.points]),
+            teamRecord.rounds ? offSpawnRatio(teamRecord) : "—",
+            ...pointColumns.slice(1).map(mode => number.format(team[mode.points])), team.finalsPlayed, team.finalsWins];
+        }),
         teams.map(team => team.isUser), 2
       ));
     }
@@ -320,16 +361,19 @@ const careerHistory = (() => {
       update();
     });
     picker.addEventListener("change", update);
-    container.append(rankBy, picker, totals, output);
+    container.append(rankBy, picker, totals, offSpawn, output);
     update();
     return container;
   }
 
   function roundContents(round) {
     const container = node("div");
-    container.appendChild(makeTable(["Place", "Trio", "Points", "Wins", "Elims", "Spawn wins", "Last drop"],
+    container.appendChild(makeTable(["Place", "Trio", "Points", "Wins", "Elims", "Off-spawn W / C", "Last drop"],
       round.standings.map(team => [team.rank, `${team.squad || "Trio"}${team.isUser ? " (you)" : ""}`,
-        team.pts, team.wins, team.elims, team.spawnWins, team.drop || "—"]), round.standings.map(team => team.isUser)));
+        team.pts, team.wins, team.elims,
+        Number.isInteger(team.spawnContests) ? offSpawnRatio({ wins: team.spawnWins, contests: team.spawnContests })
+          : Number.isInteger(team.spawnWins) ? `${team.spawnWins} wins · contests unknown` : "—",
+        team.drop || "—"]), round.standings.map(team => team.isUser)));
     container.appendChild(disclosure("Lineups and ratings", () => makeTable(["Place", "Player", "Era", "Region", "Role", "OVR", "IGL / Mech / Clutch"],
       round.standings.flatMap(team => (team.roster || []).map(player => [
         team.rank, player.name, player.era, player.region, player.role, player.overall,
@@ -360,6 +404,26 @@ const careerHistory = (() => {
     return metrics;
   }
 
+  function offSpawnOverview(rounds) {
+    const { totals, olderRounds } = playerOffSpawn(rounds);
+    const section = node("section", undefined, "career-offspawn");
+    const note = "Wins / contested games across your lineups. Finals include Globals.";
+    section.append(node("h3", "Your off-spawn record"),
+      node("p", olderRounds ? `${note} Earlier rounds without contest counts are excluded.` : note, "career-history-note"));
+    const metrics = node("dl", undefined, "career-history-overview career-offspawn-overview");
+    for (const [label, points] of [["Opens", "opensPoints"], ["Finals", "finalsPoints"], ["Both", "cumulativePoints"]]) {
+      const record = totals[points];
+      const tile = node("div");
+      const detail = record.contests ? `${Math.round(record.wins / record.contests * 100)}% win rate`
+        : record.rounds ? "No contests" : "No records";
+      tile.append(node("dt", label), node("dd", record.rounds ? offSpawnRatio(record) : "—"),
+        node("dd", detail, "career-offspawn-detail"));
+      metrics.appendChild(tile);
+    }
+    section.appendChild(metrics);
+    return section;
+  }
+
   function tournamentHistory(rounds) {
     const timeline = node("section", undefined, "career-history-timeline");
     timeline.appendChild(node("h3", "Tournament history"));
@@ -385,7 +449,7 @@ const careerHistory = (() => {
     container.replaceChildren();
     const rounds = run.rounds || [];
     if (rounds.length) {
-      container.appendChild(scoreOverview(summarize(run)));
+      container.append(scoreOverview(summarize(run)), offSpawnOverview(rounds));
       if (run.historyStartIndex > 0) {
         container.appendChild(node("p", `Recorded standings begin at event ${run.historyStartIndex + 1}.`, "career-history-note"));
       }

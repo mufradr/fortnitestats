@@ -228,6 +228,11 @@
 .career-history-overview > div { min-width: 0; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); }
 .career-history-overview dt { color: var(--muted); font-size: .76rem; }
 .career-history-overview dd { margin: 2px 0 0; font-weight: 700; font-size: clamp(.91rem, 2vw, 1.13rem); font-variant-numeric: tabular-nums; }
+.career-offspawn { margin: 14px 0; }
+.career-offspawn h3 { font-size: 1rem; }
+.career-offspawn-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 7px; }
+.career-offspawn-overview dd:not(.career-offspawn-detail) { color: #a5e2ff; }
+.career-offspawn-overview .career-offspawn-detail { color: var(--muted); font-size: .75rem; font-weight: 500; }
 .career-history-timeline { display: grid; gap: 9px; margin: 14px 0; }
 .career-history-event { padding: 9px 10px; border-left: 2px solid #305778; background: #0c1422; border-radius: 0 8px 8px 0; }
 .career-history-event h4 { font-size: .88rem; margin-bottom: 6px; }
@@ -256,7 +261,7 @@
 .career-reset-actions .career-reset-danger { border-color: #9b4254; background: #572535; color: #fff; }
 .career-reset-dialog #cResetError { color: #fda4af; }
 @media (max-width: 600px) {
-  .career-history-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .career-history-overview:not(.career-offspawn-overview) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .career-archive-nav { gap: 4px; }
   .career-archive-nav button { padding-inline: 8px; }
 }
@@ -285,6 +290,11 @@ a.syn-tag { text-decoration: underline; }
 .sim-pace select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px; font: inherit; }
 .drop-change-button { margin-top: 10px; }
 .drop-move-row { color: var(--muted); font-size: .78rem; }
-.open-drop-change { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.open-drop-change { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); }
 .open-drop-change[hidden] { display: none; }
-.open-drop-change select { max-width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px; font: inherit; }
+.open-drop-change label { display: grid; min-width: 0; max-width: 100%; gap: 4px; color: var(--muted); font-size: .82rem; }
+.open-drop-change label[hidden] { display: none; }
+.open-drop-change select { width: 100%; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; font: inherit; font-size: 1rem; }
+.open-drop-change .btn-primary { width: auto; padding: 8px 14px; }
+.round-offspawn { margin: 4px 0 12px; color: #a5e2ff; font-weight: 700; font-size: .84rem; }
+.lb-offspawn { color: #a5e2ff; font-variant-numeric: tabular-nums; white-space: nowrap; }

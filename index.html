@@ -922,7 +922,9 @@
           <div class="c-metric qual"><span>Globals Ticket</span><strong id="cQualLabel">Not Qualified (0/33)</strong></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" id="cViewHofBtn">Hall of Fame (0)</button>
+          <button type="button" class="btn-secondary" id="cViewRunHistoryBtn">Run History</button>
+          <button type="button" class="btn-secondary" id="cViewHofBtn">Hall of Fame</button>
+          <span id="cArchiveStatus" role="status"></span>
           <button type="button" class="btn-secondary" id="cViewQualifiersBtn">Globals Qualified (0/33)</button>
           <button type="button" class="btn-secondary" id="cNewCareerBtn">New Roguelike Run</button>
         </div>
@@ -1114,6 +1116,8 @@
           </div>
         </div>
 
+        <div id="cCompletedSeason" class="career-history-hall" hidden></div>
+
         <!-- Roguelike 1-of-3 Upgrade Card Draft -->
         <details id="cAiFinalsResults" class="player-sources" hidden>
           <summary>AI Finals standings</summary>
@@ -1152,13 +1156,11 @@
       <!-- Stage F: Career Hall of Fame Drawer -->
       <div class="card-box" id="careerHofView" style="display:none;margin-bottom:18px;">
         <div class="section-title">
-          <span>Career Hall of Fame — Past Roguelike Runs</span>
+          <span id="cArchiveHeading">Career Hall of Fame</span>
           <button type="button" class="btn-secondary" id="cCloseHofBtn">Back to Run Hub</button>
         </div>
-        <p style="font-size:0.8rem;color:var(--muted);">
-          Every completed Road to Globals season is archived here with your final trio, active perks, and Global Championship finish.
-        </p>
-        <div class="hof-grid" id="cHofGrid"></div>
+        <p id="cArchiveIntro"></p>
+        <div id="cHofGrid"></div>
       </div>
     </div>
 
@@ -1357,6 +1359,8 @@
     </div>
   </div>
 
+  <script src="verified-teammates.js"></script>
+  <script src="career-history.js"></script>
   <script>
     const POIS = [
       { id: "stark", name: "Stark Industries", chapter: "Chapter 2", tier: "S", perfMod: 1.4, elimBonus: 1, riskLabel: "High Contest Risk", note: "Unibeam Mythics, vault & Stark robot loot", x: 64, y: 39 },
@@ -1665,6 +1669,7 @@
       {
         id: "vanyak3k", name: "Vanyak3k",
         seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "29th at C2S8 FNCS Finals (EU) with G0lDx2 and Vowfnz", source: "https://www.esportsearnings.com/tournaments/50683-fncs-chapter-2-season-8-grand-finals-europe" },
           "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 81, mechanics: 78, clutch: 77 }, note: "Won C3S2 EU FNCS Semi-Final 2 with Karmy" },
           "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 86, stats: { igling: 88, mechanics: 86, clutch: 85 }, note: "13th at the 2023 Global Championship in Copenhagen with Karmy" },
           "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 91, clutch: 92 }, note: "Won 2024 FNCS Major 2 (EU) with SwizzY" },
@@ -1746,6 +1751,7 @@
       {
         id: "koyota", name: "Koyota",
         seasons: {
+          "Chapter 2 (2019-2021)": { region: "ASIA", role: "Fragger", overall: 78, stats: { igling: 73, mechanics: 83, clutch: 78 }, note: "23rd at C2S7 FNCS Finals (ASIA) with Koa and Shuto", source: "https://www.esportsearnings.com/tournaments/48806-fncs-chapter-2-season-7-grand-finals-asia" },
           "Chapter 3 (2022)": { region: "ASIA", role: "Fragger", overall: 72, stats: { igling: 63, mechanics: 78, clutch: 71 }, note: "7th in C3S1 FNCS (ASIA) with Pina" },
           "Chapter 4 (2023)": { region: "ASIA", role: "Fragger", overall: 77, stats: { igling: 68, mechanics: 82, clutch: 76 }, note: "4th in 2023 FNCS Major 1 (ASIA) with Runa" },
           "Chapter 5 (2024)": { region: "ASIA", role: "Fragger", overall: 82, stats: { igling: 73, mechanics: 86, clutch: 81 }, note: "24th at the 2024 Global Championship in Fort Worth with xMipoli; Won 2024 FNCS Major 3 (ASIA) with xMipoli" },
@@ -1873,6 +1879,8 @@
       {
         id: "pablowingu", name: "PabloWingu",
         seasons: {
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "24th at C3S1 FNCS Finals (EU) with Swag", source: "https://www.esportsearnings.com/tournaments/52162-fncs-chapter-3-season-1-grand-finals-europe" },
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 76, stats: { igling: 73, mechanics: 76, clutch: 79 }, note: "31st at C2S4 FNCS Finals (EU) with Downs2k and QB", source: "https://www.esportsearnings.com/tournaments/44179-fncs-chapter-2-season-4-grand-finals-europe" },
           "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 87, mechanics: 91, clutch: 93 }, note: "7th at the 2025 Global Championship in Lyon with Tjino and Fredoxie; Won 2025 FNCS Major 3 (EU) with Tjino and Fredoxie" },
           "Chapter 7 (2026)": { region: "EU", role: "Support", overall: 92, stats: { igling: 89, mechanics: 92, clutch: 94 }, note: "7th at the 2026 Global Championship in Antwerp with Tjino" }
         }
@@ -1880,6 +1888,8 @@
       {
         id: "fredoxie", name: "Fredoxie",
         seasons: {
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "24th at 2024 FNCS Major 2 Finals (EU) with Trippernn", source: "https://www.esportsearnings.com/tournaments/68325-fncs-major-2-2024-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "22nd at 2023 FNCS Major 2 Finals (EU) with Jur3ky", source: "https://www.esportsearnings.com/tournaments/61423-fncs-major-2-2023-grand-finals-europe" },
           "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 92, stats: { igling: 94, mechanics: 89, clutch: 92 }, note: "7th at the 2025 Global Championship in Lyon with PabloWingu and Tjino; Won 2025 FNCS Major 3 (EU) with Tjino and PabloWingu" },
           "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 89, stats: { igling: 92, mechanics: 86, clutch: 89 }, note: "48th in the 2026 EU FNCS Global Championship Last Chance Finals with MariusCOW" }
         }
@@ -1903,6 +1913,7 @@
       {
         id: "idrop", name: "IDrop",
         seasons: {
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 76, stats: { igling: 80, mechanics: 72, clutch: 76 }, note: "42nd at 2023 FNCS Global Championship with Mappi", source: "https://esports.gg/news/fortnite/fncs-global-championship-2023-live-results-and-leaderboard/" },
           "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 81, clutch: 84 }, note: "11th in 2024 FNCS Major 1 (EU) with nebs" },
           "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 88, clutch: 91 }, note: "4th at the 2025 Global Championship in Lyon with Kami and charyy; 9th in 2025 FNCS Major 1 (EU) with Sky and Scroll" },
           "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 87, stats: { igling: 90, mechanics: 84, clutch: 87 }, note: "24th at the 2026 Global Championship in Antwerp with solary ghonzoǃ" }
@@ -1911,6 +1922,7 @@
       {
         id: "japko", name: "Japko",
         seasons: {
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "28th at C3S3 FNCS Finals (EU) with Karma", source: "https://www.esportsearnings.com/tournaments/55006-fncs-chapter-3-season-3-grand-finals-europe" },
           "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 85, clutch: 85 }, note: "23rd in 2023 FNCS Major 3 (EU) with Packo" },
           "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 86, stats: { igling: 83, mechanics: 87, clutch: 87 }, note: "10th at the 2024 Global Championship in Fort Worth with SwizzY" },
           "Chapter 6 (2025)": { region: "EU", role: "Support", overall: 91, stats: { igling: 88, mechanics: 91, clutch: 93 }, note: "3rd at the 2025 Global Championship in Lyon with panzer and Setty; 4th in 2025 FNCS Major 3 (EU) with panzer and Setty" }
@@ -1947,6 +1959,7 @@
       {
         id: "twi", name: "Twi",
         seasons: {
+          "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "28th at 2024 FNCS Major 2 Finals (EU) with Jakei", source: "https://www.esportsearnings.com/tournaments/68325-fncs-major-2-2024-grand-finals-europe" },
           "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 87, mechanics: 81, clutch: 84 }, note: "2nd in 2025 EU FNCS Showdown Cup Week 3 with Deckzee and Eclipse" },
           "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 91, stats: { igling: 94, mechanics: 88, clutch: 91 }, note: "6th at the 2026 Global Championship in Antwerp with Cr1nge; 6th in 2026 FNCS Major 2 (EU) with Cr1nge" }
         }
@@ -2050,6 +2063,7 @@
       {
         id: "curve", name: "Curve",
         seasons: {
+          "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 78, stats: { igling: 73, mechanics: 83, clutch: 78 }, note: "21st at 2024 FNCS Major 2 Finals (NAC) with nvtylerh", source: "https://www.esportsearnings.com/tournaments/68378-fncs-major-2-2024-grand-finals-north-america" },
           "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "12th in 2025 FNCS Major 3 (NAC) with josh and nvtylerh" },
           "Chapter 7 (2026)": { region: "NAC", role: "Fragger", overall: 91, stats: { igling: 81, mechanics: 95, clutch: 91 }, note: "10th at the 2026 Global Championship in Antwerp with Higgs; Won 2026 FNCS Major 1 (NAC) with Veno" }
         }
@@ -2075,6 +2089,7 @@
       {
         id: "pxmp", name: "PXMP",
         seasons: {
+          "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 78, stats: { igling: 73, mechanics: 83, clutch: 78 }, note: "24th at 2023 FNCS Major 3 Finals (NAC) with Degen", source: "https://www.esportsearnings.com/tournaments/63261-fncs-major-3-2023-grand-finals-north-america" },
           "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 83, stats: { igling: 74, mechanics: 88, clutch: 82 }, note: "11th in 2024 FNCS Major 1 (NAC) with Sphinx" },
           "Chapter 6 (2025)": { region: "NAW", role: "Fragger", overall: 86, stats: { igling: 76, mechanics: 90, clutch: 85 }, note: "17th at the 2025 Global Championship in Lyon with Bacca and Parz; Won 2025 FNCS Major 1 (NAW) with Bacca and Parz" },
           "Chapter 7 (2026)": { region: "NAW", role: "Fragger", overall: 85, stats: { igling: 76, mechanics: 89, clutch: 84 }, note: "42nd at the 2026 Global Championship in Antwerp with EpikWhale; Won 2026 FNCS Major 2 (NAW) with EpikWhale" }
@@ -2102,6 +2117,7 @@
       {
         id: "xmipoli", name: "xMipoli",
         seasons: {
+          "Chapter 2 (2019-2021)": { region: "ASIA", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "22nd at C2S7 FNCS Finals (ASIA) with Merem and P0te", source: "https://www.esportsearnings.com/tournaments/48806-fncs-chapter-2-season-7-grand-finals-asia" },
           "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 78, stats: { igling: 76, mechanics: 79, clutch: 79 }, note: "4th in 2023 FNCS Major 2 (ASIA) with KanA" },
           "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 81, stats: { igling: 79, mechanics: 82, clutch: 82 }, note: "24th at the 2024 Global Championship in Fort Worth with Koyota; Won 2024 FNCS Major 3 (ASIA) with Koyota" }
         }
@@ -2291,6 +2307,7 @@
       {
         id: "resignz", name: "Resignz",
         seasons: {
+          "Chapter 5 (2024)": { region: "OCE", role: "IGL", overall: 76, stats: { igling: 80, mechanics: 72, clutch: 76 }, note: "33rd at 2024 FNCS Global Championship with Deymo", source: "https://esports.gg/news/fortnite/fortnite-fncs-global-championship-2024-live-results-and-leaderboard/" },
           "Chapter 6 (2025)": { region: "OCE", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 81, clutch: 85 }, note: "24th at the 2025 Global Championship in Lyon with Anon and Alex; Won 2025 FNCS Major 2 (OCE) with Alex and Anon" },
           "Chapter 7 (2026)": { region: "OCE", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 81, clutch: 85 }, note: "47th at the 2026 Global Championship in Antwerp with Tinka; Won 2026 FNCS Major 2 (OCE) with Tinka" }
         }
@@ -2383,6 +2400,7 @@
       {
         id: "cheetiin", name: "Cheetiin",
         seasons: {
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "24th at C3S3 FNCS Finals (EU) with Gripey", source: "https://www.esportsearnings.com/tournaments/55006-fncs-chapter-3-season-3-grand-finals-europe" },
           "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 90 }, note: "4th at the 2023 Global Championship in Copenhagen with Pixie" }
         }
       },
@@ -2449,6 +2467,7 @@
       {
         id: "fuukun", name: "FuuKun",
         seasons: {
+          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "23rd at 2023 FNCS Major 1 Finals (ASIA) with SPRINGHERO", source: "https://www.esportsearnings.com/tournaments/60429-fncs-major-1-2023-grand-finals-asia" },
           "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "5th in 2024 FNCS Major 3 (ASIA) with Minipiyo; 3rd in 2024 FNCS Major 1 (ASIA) with Minipiyo" },
           "Chapter 6 (2025)": { region: "ASIA", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "2nd in 2025 Asia FNCS Major 2 with Minipiyo and Rura; 4th in 2025 FNCS Major 1 (ASIA) with Buyuriru and Minipiyo" },
           "Chapter 7 (2026)": { region: "ASIA", role: "Support", overall: 86, stats: { igling: 83, mechanics: 86, clutch: 88 }, note: "26th at the 2026 Global Championship in Antwerp with Minipiyo; Won the 2026 Solo Reload FNCS (ASIA)" }
@@ -2464,6 +2483,7 @@
       {
         id: "brycx", name: "Brycx",
         seasons: {
+          "Chapter 3 (2022)": { region: "NAE", role: "Fragger", overall: 78, stats: { igling: 73, mechanics: 83, clutch: 78 }, note: "28th at C3S3 FNCS Finals (NAE) with NOSN", source: "https://www.esportsearnings.com/tournaments/55030-fncs-chapter-3-season-3-grand-finals-na-east" },
           "Chapter 4 (2023)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "6th at the 2023 Global Championship in Copenhagen with Chubs; 4th in 2023 FNCS Major 3 (NAC) with Chubs" },
           "Chapter 5 (2024)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "7th at the 2024 Global Championship in Fort Worth with Boltz" },
           "Chapter 6 (2025)": { region: "NAC", role: "Fragger", overall: 89, stats: { igling: 80, mechanics: 93, clutch: 89 }, note: "14th in 2025 FNCS Major 2 (NAC) with GMoney and oSydd" }
@@ -2512,37 +2532,169 @@
         seasons: {
           "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 90, stats: { igling: 87, mechanics: 90, clutch: 92 }, note: "Won the 2019 Fortnite World Cup Duos with Aqua" }
         }
+      },
+      {
+        id: "benjyfishy", name: "Benjyfishy",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 83, mechanics: 93, clutch: 88 }, note: "2nd at C2S1 FNCS Finals (EU) with Mongraal and Nayte and Wolfiez", source: "https://www.esportsearnings.com/tournaments/41945-fncs-chapter-2-season-1-grand-finals-europe" }
+        }
+      },
+      {
+        id: "endretta", name: "Endretta",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 92, mechanics: 84, clutch: 88 }, note: "2nd at C2S6 FNCS Finals (EU) with MrSavage and Refsgaard", source: "https://www.esportsearnings.com/tournaments/47662-fncs-chapter-2-season-6-grand-finals-europe" }
+        }
+      },
+      {
+        id: "bizzle", name: "Bizzle",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "IGL", overall: 88, stats: { igling: 92, mechanics: 84, clutch: 88 }, note: "3rd at C2S1 FNCS Finals (NAE) with Dubs and Eclipsae and Megga", source: "https://www.esportsearnings.com/tournaments/41966-fncs-chapter-2-season-1-grand-finals-na-east" }
+        }
+      },
+      {
+        id: "scoped", name: "Scoped",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Fragger", overall: 80, stats: { igling: 75, mechanics: 85, clutch: 80 }, note: "15th at C2S6 FNCS Finals (NAE) with Ceice and Tragix", source: "https://www.esportsearnings.com/tournaments/47940-fncs-chapter-2-season-6-grand-finals-na-east" }
+        }
+      },
+      {
+        id: "ceice", name: "Ceice",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAE", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "5th at 2021 FNCS Grand Royale Finals (NAE) with Cold and Elitxe", source: "https://www.esportsearnings.com/tournaments/52419-fncs-grand-royale-2021-na-east" },
+          "Chapter 3 (2022)": { region: "NAE", role: "Support", overall: 80, stats: { igling: 77, mechanics: 80, clutch: 83 }, note: "16th at C3S3 FNCS Finals (NAE) with Deyy", source: "https://www.esportsearnings.com/tournaments/55030-fncs-chapter-3-season-3-grand-finals-na-east" },
+          "Chapter 4 (2023)": { region: "NAE", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "24th at 2023 FNCS Major 1 Finals (NAE) with Tragix", source: "https://www.esportsearnings.com/tournaments/60179-fncs-major-1-2023-grand-finals-na-east" }
+        }
+      },
+      {
+        id: "falconer", name: "Falconer",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "NAW", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 91 }, note: "2nd at C2S7 FNCS Finals (NAW) with Chris and Reet", source: "https://www.esportsearnings.com/tournaments/52655-fncs-chapter-2-season-7-grand-finals-na-west" }
+        }
+      },
+      {
+        id: "karmy", name: "Karmy",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "24th at C2S8 FNCS Finals (EU) with Folnet and WіngS", source: "https://www.esportsearnings.com/tournaments/50683-fncs-chapter-2-season-8-grand-finals-europe" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "29th at C3S1 FNCS Finals (EU) with NeFrizi", source: "https://www.esportsearnings.com/tournaments/52162-fncs-chapter-3-season-1-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "4th at 2023 FNCS Major 2 Finals (EU) with Vanyak3k", source: "https://www.esportsearnings.com/tournaments/61423-fncs-major-2-2023-grand-finals-europe" }
+        }
+      },
+      {
+        id: "nebs", name: "nebs",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 83, mechanics: 93, clutch: 88 }, note: "3rd at C2S7 FNCS Finals (EU) with Pinq and stompy", source: "https://www.esportsearnings.com/tournaments/50675-fncs-chapter-2-season-7-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 79, mechanics: 89, clutch: 84 }, note: "7th at 2023 FNCS Major 1 Finals (EU) with Pinq", source: "https://www.esportsearnings.com/tournaments/60092-fncs-major-1-2023-grand-finals-europe" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 80, stats: { igling: 75, mechanics: 85, clutch: 80 }, note: "11th at 2024 FNCS Major 1 Finals (EU) with IDrop", source: "https://www.esportsearnings.com/tournaments/67037-fncs-major-1-2024-grand-finals-europe" }
+        }
+      },
+      {
+        id: "refsgaard", name: "Refsgaard",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 92, mechanics: 84, clutch: 88 }, note: "2nd at C2S6 FNCS Finals (EU) with Endretta and MrSavage", source: "https://www.esportsearnings.com/tournaments/47662-fncs-chapter-2-season-6-grand-finals-europe" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "10th at C3S1 FNCS Finals (EU) with Skram", source: "https://www.esportsearnings.com/tournaments/52162-fncs-chapter-3-season-1-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 80, stats: { igling: 84, mechanics: 76, clutch: 80 }, note: "18th at 2023 FNCS Major 1 Finals (EU) with Hellfire", source: "https://www.esportsearnings.com/tournaments/60092-fncs-major-1-2023-grand-finals-europe" }
+        }
+      },
+      {
+        id: "skite", name: "Skite",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 88, stats: { igling: 83, mechanics: 93, clutch: 88 }, note: "3rd at C2S1 FNCS Finals (EU) with Aïrwaks and Nikof and Vato", source: "https://www.esportsearnings.com/tournaments/41945-fncs-chapter-2-season-1-grand-finals-europe" }
+        }
+      },
+      {
+        id: "sangild", name: "Sangild",
+        seasons: {
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "4th at 2024 FNCS Major 1 Finals (EU) with MariusCOW", source: "https://www.esportsearnings.com/tournaments/67037-fncs-major-1-2024-grand-finals-europe" }
+        }
+      },
+      {
+        id: "merijn", name: "Merijn",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 80, stats: { igling: 84, mechanics: 76, clutch: 80 }, note: "16th at C2S4 FNCS Finals (EU) with Jaspaay and Lnuef", source: "https://www.esportsearnings.com/tournaments/44179-fncs-chapter-2-season-4-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 80, stats: { igling: 84, mechanics: 76, clutch: 80 }, note: "13th at 2023 FNCS Major 1 Finals (EU) with Packo", source: "https://www.esportsearnings.com/tournaments/60092-fncs-major-1-2023-grand-finals-europe" }
+        }
+      },
+      {
+        id: "wox", name: "Wox",
+        seasons: {
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 80, stats: { igling: 77, mechanics: 80, clutch: 83 }, note: "12th at C3S3 FNCS Finals (EU) with Robban", source: "https://www.esportsearnings.com/tournaments/55006-fncs-chapter-3-season-3-grand-finals-europe" },
+          "Chapter 5 (2024)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "5th at 2024 FNCS Global Championship with Pinq", source: "https://esports.gg/news/fortnite/fortnite-fncs-global-championship-2024-live-results-and-leaderboard/" }
+        }
+      },
+      {
+        id: "merem", name: "Merem",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "ASIA", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "10th at C2S2 FNCS Finals (ASIA) with Erima", source: "https://www.esportsearnings.com/tournaments/55200-fncs-chapter-2-season-2-grand-finals-asia" },
+          "Chapter 3 (2022)": { region: "ASIA", role: "IGL", overall: 88, stats: { igling: 92, mechanics: 84, clutch: 88 }, note: "1st at C3S3 FNCS Finals (ASIA) with Zagou", source: "https://www.esportsearnings.com/tournaments/55167-fncs-chapter-3-season-3-grand-finals-asia" },
+          "Chapter 4 (2023)": { region: "ASIA", role: "IGL", overall: 80, stats: { igling: 84, mechanics: 76, clutch: 80 }, note: "11th at 2023 FNCS Major 3 Finals (ASIA) with Naetor", source: "https://www.esportsearnings.com/tournaments/63289-fncs-major-3-2023-grand-finals-asia" }
+        }
+      },
+      {
+        id: "buyuriru", name: "Buyuriru",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "ASIA", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 91 }, note: "1st at 2021 FNCS Grand Royale Finals (ASIA) with albedo and Dokn", source: "https://www.esportsearnings.com/tournaments/52907-fncs-grand-royale-2021-asia" },
+          "Chapter 3 (2022)": { region: "ASIA", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "8th at C3S1 FNCS Finals (ASIA) with Shunsyan", source: "https://www.esportsearnings.com/tournaments/52755-fncs-chapter-3-season-1-grand-finals-asia" },
+          "Chapter 4 (2023)": { region: "ASIA", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "9th at 2023 FNCS Major 1 Finals (ASIA) with Harukiyo", source: "https://www.esportsearnings.com/tournaments/60429-fncs-major-1-2023-grand-finals-asia" },
+          "Chapter 5 (2024)": { region: "ASIA", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "7th at 2024 FNCS Major 1 Finals (ASIA) with Rainy", source: "https://www.esportsearnings.com/tournaments/67231-fncs-major-1-2024-grand-finals-asia" }
+        }
+      },
+      {
+        id: "gsx", name: "GSX",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "BR", role: "IGL", overall: 88, stats: { igling: 92, mechanics: 84, clutch: 88 }, note: "1st at 2021 FNCS Grand Royale Finals (BR) with OPai and Phzin", source: "https://www.esportsearnings.com/tournaments/52440-fncs-grand-royale-2021-brazil" },
+          "Chapter 4 (2023)": { region: "BR", role: "IGL", overall: 80, stats: { igling: 84, mechanics: 76, clutch: 80 }, note: "17th at 2023 FNCS Major 2 Finals (BR) with Slw", source: "https://www.esportsearnings.com/tournaments/61463-fncs-major-2-2023-grand-finals-brazil" },
+          "Chapter 5 (2024)": { region: "BR", role: "IGL", overall: 80, stats: { igling: 84, mechanics: 76, clutch: 80 }, note: "14th at 2024 FNCS Major 1 Finals (BR) with Magni", source: "https://www.esportsearnings.com/tournaments/67230-fncs-major-1-2024-grand-finals-brazil" }
+        }
+      },
+      {
+        id: "opai", name: "OPai",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "BR", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 91 }, note: "1st at 2021 FNCS Grand Royale Finals (BR) with GSX and Phzin", source: "https://www.esportsearnings.com/tournaments/52440-fncs-grand-royale-2021-brazil" }
+        }
+      },
+      {
+        id: "snayzy", name: "Snayzy",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 79, mechanics: 89, clutch: 84 }, note: "7th at C2S6 FNCS Finals (EU) with Andilex and xsweeze", source: "https://www.esportsearnings.com/tournaments/47662-fncs-chapter-2-season-6-grand-finals-europe" },
+          "Chapter 3 (2022)": { region: "EU", role: "Fragger", overall: 78, stats: { igling: 73, mechanics: 83, clutch: 78 }, note: "29th at C3S3 FNCS Finals (EU) with Andilex", source: "https://www.esportsearnings.com/tournaments/55006-fncs-chapter-3-season-3-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "Fragger", overall: 84, stats: { igling: 79, mechanics: 89, clutch: 84 }, note: "7th at 2023 FNCS Major 3 Finals (EU) with PodaSai", source: "https://www.esportsearnings.com/tournaments/63238-fncs-major-3-2023-grand-finals-europe" },
+          "Chapter 5 (2024)": { region: "EU", role: "Fragger", overall: 80, stats: { igling: 75, mechanics: 85, clutch: 80 }, note: "18th at 2024 FNCS Major 2 Finals (EU) with PodaSai", source: "https://www.esportsearnings.com/tournaments/68325-fncs-major-2-2024-grand-finals-europe" }
+        }
+      },
+      {
+        id: "nikof", name: "Nikof",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 88, stats: { igling: 85, mechanics: 88, clutch: 91 }, note: "3rd at C2S1 FNCS Finals (EU) with Aïrwaks and Skite and Vato", source: "https://www.esportsearnings.com/tournaments/41945-fncs-chapter-2-season-1-grand-finals-europe" }
+        }
+      },
+      {
+        id: "clement", name: "Clement",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "IGL", overall: 84, stats: { igling: 88, mechanics: 80, clutch: 84 }, note: "4th at C2S8 FNCS Finals (EU) with Decyptos and Floki", source: "https://www.esportsearnings.com/tournaments/50683-fncs-chapter-2-season-8-grand-finals-europe" },
+          "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 82, mechanics: 74, clutch: 78 }, note: "25th at C3S1 FNCS Finals (EU) with Floki", source: "https://www.esportsearnings.com/tournaments/52162-fncs-chapter-3-season-1-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 76, stats: { igling: 80, mechanics: 72, clutch: 76 }, note: "37th at 2023 FNCS Global Championship with Kyzen", source: "https://esports.gg/news/fortnite/fncs-global-championship-2023-live-results-and-leaderboard/" }
+        }
+      },
+      {
+        id: "saevid", name: "Saevid",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Fragger", overall: 78, stats: { igling: 73, mechanics: 83, clutch: 78 }, note: "21st at C2S7 FNCS Finals (EU) with AstroSMZ and raifla", source: "https://www.esportsearnings.com/tournaments/50675-fncs-chapter-2-season-7-grand-finals-europe" }
+        }
+      },
+      {
+        id: "shizogod", name: "Shizogod",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "7th at C2S8 FNCS Finals (EU) with Malibuca and Merstach", source: "https://www.esportsearnings.com/tournaments/50683-fncs-chapter-2-season-8-grand-finals-europe" }
+        }
+      },
+      {
+        id: "badsniper", name: "BadSniper",
+        seasons: {
+          "Chapter 2 (2019-2021)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "30th at C2S6 FNCS Finals (EU) with EsTy and Marvin", source: "https://www.esportsearnings.com/tournaments/47662-fncs-chapter-2-season-6-grand-finals-europe" },
+          "Chapter 3 (2022)": { region: "EU", role: "Support", overall: 84, stats: { igling: 81, mechanics: 84, clutch: 87 }, note: "9th at C3S1 FNCS Finals (EU) with DKS", source: "https://www.esportsearnings.com/tournaments/52162-fncs-chapter-3-season-1-grand-finals-europe" },
+          "Chapter 4 (2023)": { region: "EU", role: "Support", overall: 78, stats: { igling: 75, mechanics: 78, clutch: 81 }, note: "26th at 2023 FNCS Major 1 Finals (EU) with Floki", source: "https://www.esportsearnings.com/tournaments/60092-fncs-major-1-2023-grand-finals-europe" }
+        }
       }
-    ];
-
-    const CHEMISTRY_PAIRS = [
-      ["peterbot", "pollo"], ["peterbot", "cold"], ["peterbot", "ritual"], ["peterbot", "mero"], ["peterbot", "dukez"],
-      ["queasy", "veno"], ["queasy", "merstach"], ["swizzy", "pixie"], ["swizzy", "vanyak3k"], ["swizzy", "merstach"],
-      ["acorn", "cold"], ["acorn", "boltz"], ["acorn", "ajerss"], ["acorn", "pollo"], ["kami", "setty"],
-      ["bugha", "mero"], ["bugha", "muz"], ["mero", "cooper"], ["mero", "dukez"], ["mero", "muz"],
-      ["sky", "scroll"], ["clix", "rapid"], ["khanada", "boltz"], ["khanada", "ajerss"],
-      ["shxrk", "t3eny"], ["koyota", "yuma"], ["k1ng", "fazer"],
-      ["th0mashd", "queasy"], ["th0mashd", "malibuca"], ["th0mashd", "tayson"],
-      ["jannisz", "vadeal"], ["jannisz", "hen"], ["jannisz", "chapix"],
-      ["aqua", "veno"], ["hen", "queasy"], ["hen", "chapix"],
-      ["rezonay", "vadeal"], ["rezonay", "noahreyli"], ["noahreyli", "vadeal"],
-      ["mrsavage", "mongraal"], ["pablowingu", "tjino"], ["pablowingu", "fredoxie"], ["fredoxie", "tjino"],
-      ["mariuscow", "vanyak3k"], ["mariuscow", "pixie"],
-      ["charyy", "kami"], ["charyy", "idrop"], ["idrop", "kami"],
-      ["japko", "setty"], ["japko", "panzer"], ["panzer", "setty"],
-      ["darm", "demus"], ["cr1nge", "twi"],
-      ["cented", "edgey"], ["cented", "commandment"], ["edgey", "commandment"], ["edgey", "acorn"], ["edgey", "dukez"],
-      ["deyy", "mero"], ["deyy", "reverse2k"], ["reverse2k", "mero"],
-      ["stretch", "zayt"], ["stretch", "saf"], ["zayt", "saf"],
-      ["arkhram", "epikwhale"], ["arkhram", "rehx"], ["arkhram", "reet"], ["rehx", "epikwhale"],
-      ["ark", "khanada"],
-      ["eomzo", "clix"], ["eomzo", "higgs"], ["higgs", "clix"], ["higgs", "curve"], ["curve", "veno"],
-      ["rise_asia", "koyota"], ["rise_asia", "yuma"],
-      ["rise_na", "muz"], ["rise_na", "ajerss"],
-      ["pxmp", "epikwhale"],
-      ["fazer", "phzin"], ["phzin", "k1ng"],
-      ["xmipoli", "koyota"],
-      ["adapter", "fks"], ["hero", "fks"]
     ];
 
     const FNCS_2025_PLACEMENT_PTS = {
@@ -2783,25 +2935,21 @@
           tags.push({ text: `+1 Same-Region Duo (${sharedReg})`, pos: true });
         }
 
-        let chemCount = 0;
-        for (let i = 0; i < roster.length; i++) {
-          for (let j = i + 1; j < roster.length; j++) {
-            const a = roster[i].id, b = roster[j].id;
-            if (CHEMISTRY_PAIRS.some(pair => (pair[0] === a && pair[1] === b) || (pair[0] === b && pair[1] === a))) {
-              chemCount++;
-            }
-          }
-        }
-        if (chemCount > 0) {
-          const chemBonus = chemCount * 2;
-          mod += chemBonus;
-          tags.push({ text: `+${chemBonus} Real-Life Teammate Chem`, pos: true });
-        }
-
         const eras = roster.map(p => p.era);
         if (new Set(eras).size < 3) {
           mod += 1;
           tags.push({ text: "+1 Same-Era Meta Synergy", pos: true });
+        }
+      }
+
+      for (let first = 0; first < roster.length; first++) {
+        for (let second = first + 1; second < roster.length; second++) {
+          const a = roster[first];
+          const b = roster[second];
+          const evidence = VERIFIED_TEAMMATES.get([a.id, b.id].sort().join("|"));
+          if (!evidence) continue;
+          mod += 2;
+          tags.push({ text: `+2 ${a.name} / ${b.name}`, pos: true, event: evidence[0], source: evidence[1] });
         }
       }
 
@@ -3742,6 +3890,18 @@
       }, 650);
     }
 
+    function attachCardSource(card, source) {
+      if (!source) return;
+      const link = document.createElement("a");
+      link.href = source;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Tournament result";
+      link.className = "card-result-source";
+      link.addEventListener("click", event => event.stopPropagation());
+      card.querySelector(".player-note").append(" · ", link);
+    }
+
     function renderChoices() {
       choicesGrid.innerHTML = "";
       if (currentChoices.length === 0) return;
@@ -3786,6 +3946,7 @@
             </div>
           `;
         }
+        attachCardSource(card, item.source);
         card.addEventListener("click", () => selectChoice(idx));
         choicesGrid.appendChild(card);
       });
@@ -3878,10 +4039,16 @@
       const synList = document.getElementById("synergyList");
       synList.innerHTML = "";
       team.tags.forEach(t => {
-        const span = document.createElement("span");
-        span.className = `syn-tag ${t.pos ? "syn-pos" : "syn-neg"}`;
-        span.textContent = t.text;
-        synList.appendChild(span);
+        const tag = document.createElement(t.source ? "a" : "span");
+        tag.className = `syn-tag ${t.pos ? "syn-pos" : "syn-neg"}`;
+        tag.textContent = t.text;
+        if (t.source) {
+          tag.href = t.source;
+          tag.target = "_blank";
+          tag.rel = "noopener";
+          tag.title = `Verified teammates at ${t.event}`;
+        }
+        synList.appendChild(tag);
       });
     }
 
@@ -4166,6 +4333,7 @@
         roster: [],
         perks: [],
         history: [],
+        rounds: [],
         seasonCompleted: false,
         globalsFinish: null
       };
@@ -4312,25 +4480,31 @@
       return [];
     }
 
-    function recordRunInHallOfFame(outcomeLabel, isChampion = false) {
-      const hof = loadHallOfFame();
-      hof.unshift({
-        date: new Date().toLocaleDateString(),
-        trio: careerState.roster.map(p => `${p.name} (${p.overall})`).join(" • "),
-        outcome: outcomeLabel,
-        isChampion,
-        bestFinish: careerState.bestFinish || 33,
-        perks: (careerState.perks || []).map(pk => pk.name)
+    let careerArchiveWrite = Promise.resolve();
+
+    function archiveCompletedCareer() {
+      if (!careerState.completedRun) return;
+      careerArchiveWrite = careerHistory.archive(careerState).then(() => {
+        document.getElementById("cArchiveStatus").textContent = "";
+      }).catch(() => {
+        document.getElementById("cArchiveStatus").textContent = "Archive unavailable. Keep this run to retry saving.";
       });
-      if (hof.length > 25) hof.length = 25;
-      try {
-        localStorage.setItem(CAREER_HOF_KEY, JSON.stringify(hof));
-      } catch (e) {}
+    }
+
+    function recordRunInHallOfFame(outcome, isChampion = false) {
+      careerState.completedRun = {
+        id: crypto.randomUUID(),
+        endedAt: Date.now(),
+        outcome,
+        isChampion,
+        bestFinish: careerState.bestFinish
+      };
+      saveCareerState();
+      archiveCompletedCareer();
     }
 
     function addCareerLog(msg, badge = "") {
       careerState.history.unshift({ msg, badge });
-      if (careerState.history.length > 40) careerState.history.length = 40;
       saveCareerState();
     }
 
@@ -4412,6 +4586,7 @@
         careerLastPostReport = careerState.pendingReport || null;
         repairMissingCareerTickets();
         saveCareerState();
+        archiveCompletedCareer();
       }
       renderCareerAll();
     }
@@ -4487,7 +4662,8 @@
               role: base.seasons[chosenPool.era].role,
               overall: base.seasons[chosenPool.era].overall,
               stats: { ...base.seasons[chosenPool.era].stats },
-              note: base.seasons[chosenPool.era].note
+              note: base.seasons[chosenPool.era].note,
+              source: base.seasons[chosenPool.era].source
             });
           }
           careerDraftChoices = picked;
@@ -4543,6 +4719,7 @@
             <div><span>${item.stats.clutch}</span>CLUTCH</div>
           </div>
         `;
+        attachCardSource(card, item.source);
         card.addEventListener("click", () => selectUnderdogStarter(idx));
         cDraftChoicesGrid.appendChild(card);
       });
@@ -4575,10 +4752,16 @@
       const synList = document.getElementById("cStartSynList");
       synList.innerHTML = "";
       team.tags.forEach(t => {
-        const span = document.createElement("span");
-        span.className = `syn-tag ${t.pos ? "syn-pos" : "syn-neg"}`;
-        span.textContent = t.text;
-        synList.appendChild(span);
+        const tag = document.createElement(t.source ? "a" : "span");
+        tag.className = `syn-tag ${t.pos ? "syn-pos" : "syn-neg"}`;
+        tag.textContent = t.text;
+        if (t.source) {
+          tag.href = t.source;
+          tag.target = "_blank";
+          tag.rel = "noopener";
+          tag.title = `Verified teammates at ${t.event}`;
+        }
+        synList.appendChild(tag);
       });
     }
 
@@ -4622,10 +4805,16 @@
       const synList = document.getElementById("cHubSynList");
       synList.innerHTML = "";
       team.tags.forEach(t => {
-        const span = document.createElement("span");
-        span.className = `syn-tag ${t.pos ? "syn-pos" : "syn-neg"}`;
-        span.textContent = t.text;
-        synList.appendChild(span);
+        const tag = document.createElement(t.source ? "a" : "span");
+        tag.className = `syn-tag ${t.pos ? "syn-pos" : "syn-neg"}`;
+        tag.textContent = t.text;
+        if (t.source) {
+          tag.href = t.source;
+          tag.target = "_blank";
+          tag.rel = "noopener";
+          tag.title = `Verified teammates at ${t.event}`;
+        }
+        synList.appendChild(tag);
       });
 
       cActivePerksList.innerHTML = "";
@@ -4855,6 +5044,7 @@
 
       if (ev.type === "globals" && !careerState.qualifiedForGlobals) {
         const finals = simulateCareerFinals(ev);
+        careerHistory.capture(careerState, ev, "Globals", finals);
         careerState.seasonCompleted = true;
         careerState.eventIndex += 1;
         careerLastPostReport = {
@@ -4865,8 +5055,8 @@
           cards: [],
           finalsResults: summarizeCareerFinals(finals)
         };
-        recordRunInHallOfFame("Missed Globals Qualification", false);
         addCareerLog(`Missed Globals. Champions: ${finals[0].cleanSquad}.`, "MISSED");
+        recordRunInHallOfFame("Missed Globals Qualification", false);
         renderCareerAll();
         return;
       }
@@ -5485,6 +5675,8 @@
 
     function finalizeCareerRoundOutcome(ev, roundTitle, isOpenQualifier, userTeam, standings, leaderPts) {
       const rank = userTeam.finalRank;
+      const phase = isOpenQualifier ? "Opens" : ev.type === "globals" ? "Globals" : "Finals";
+      careerHistory.capture(careerState, ev, phase, standings);
       if (!careerState.bestFinish || rank < careerState.bestFinish) {
         careerState.bestFinish = rank;
       }
@@ -5518,6 +5710,7 @@
           };
         } else {
           const finals = simulateCareerFinals(ev, finalists);
+          careerHistory.capture(careerState, ev, "Finals", finals);
           const { slotsFilled } = awardCareerGlobalsTickets(ev, finals);
           careerState.eventIndex += 1;
           careerActiveEvent = null;
@@ -5566,8 +5759,6 @@
         const outcomeStr = won
           ? `FNCS Global Championship Champions (#1 • ${userTeam.pts} pts)`
           : `FNCS Global Championship #${rank} Finish (${userTeam.pts} pts)`;
-        recordRunInHallOfFame(outcomeStr, won);
-
         careerLastPostReport = {
           title: won ? "FNCS WORLD CHAMPIONS! (#1 LAN)" : `#${rank} Place at FNCS Global Championship`,
           subtitle: `${roundTitle} • Drop Spot: ${userTeam.poi.name}`,
@@ -5580,7 +5771,7 @@
             : `Run Complete! Your #${rank} Global Championship finish has been archived in the Career Hall of Fame.`,
           cards: []
         };
-        saveCareerState();
+        recordRunInHallOfFame(outcomeStr, won);
         renderCareerAll();
         return;
       }
@@ -5629,6 +5820,9 @@
     function renderPostTourneyScreen() {
       if (!careerLastPostReport) return;
       const r = careerLastPostReport;
+      const season = document.getElementById("cCompletedSeason");
+      season.hidden = !careerState.seasonCompleted;
+      if (careerState.seasonCompleted) careerHistory.renderRun(season, careerState);
       cPostTourneyHeader.textContent = "Tournament Complete // Placement Report";
       renderCareerFinalsResults(r.finalsResults);
       cPostTourneyBadge.textContent = r.rank ? `#${r.rank} Overall` : "AI Finals";
@@ -5751,28 +5945,27 @@
       `;
     }
 
-    function renderHallOfFameDrawer() {
-      const hof = loadHallOfFame();
-      cHofGrid.innerHTML = "";
-      if (hof.length === 0) {
-        cHofGrid.innerHTML = `<p style="font-size:0.82rem;color:var(--muted);">No completed runs yet. Finish a Road to Globals season to enshrine your trio in the Hall of Fame!</p>`;
-        return;
+    function openCareerArchive(showHall) {
+      careerStarterDraftView.style.display = "none";
+      careerHubView.style.display = "none";
+      careerPoiDraftView.style.display = "none";
+      careerPostTourneyView.style.display = "none";
+      careerQualifiersView.style.display = "none";
+      careerHofView.style.display = "block";
+      document.getElementById("cArchiveHeading").textContent = showHall ? "Career Hall of Fame" : "Current Run History";
+      document.getElementById("cArchiveIntro").textContent = showHall
+        ? "Ranked by total Finals points scored by your lineups. Ties use Globals points, finals won, then most recent."
+        : "Select an event to see every trio’s round standings. Roster changes start a separate lineup on the season leaderboard.";
+      if (showHall) {
+        const loading = document.createElement("p");
+        loading.textContent = "Loading completed runs…";
+        cHofGrid.replaceChildren(loading);
+        careerArchiveWrite.then(() => {
+          if (loading.parentNode === cHofGrid) careerHistory.renderHall(cHofGrid, loadHallOfFame());
+        });
+      } else {
+        careerHistory.renderRun(cHofGrid, careerState);
       }
-      hof.forEach(entry => {
-        const card = document.createElement("div");
-        card.className = `hof-card ${entry.isChampion ? "champ" : ""}`;
-        card.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <strong style="color:${entry.isChampion ? "var(--mythic)" : "#fff"};font-size:0.9rem;">${entry.isChampion ? "🏆 " : ""}${entry.outcome}</strong>
-            <span style="font-size:0.7rem;color:var(--muted);">${entry.date}</span>
-          </div>
-          <div style="font-size:0.8rem;color:#e2e8f0;font-weight:700;margin-bottom:6px;">${entry.trio}</div>
-          <div style="font-size:0.72rem;color:var(--muted);">
-            Best Season Finish: #${entry.bestFinish} • Perks: ${entry.perks && entry.perks.length ? entry.perks.join(", ") : "None"}
-          </div>
-        `;
-        cHofGrid.appendChild(card);
-      });
     }
 
     function renderCareerAll() {
@@ -5785,7 +5978,6 @@
       const qCount = (careerState.qualifiedTrios || []).length;
       cQualLabel.textContent = careerState.qualifiedForGlobals ? `QUALIFIED (${qCount}/33)` : `Not Qualified (${qCount}/33)`;
       cViewQualifiersBtn.textContent = `Globals Qualified (${qCount}/33)`;
-      cViewHofBtn.textContent = `Hall of Fame (${loadHallOfFame().length})`;
 
       renderCareerCalendarStrip();
 
@@ -5847,15 +6039,8 @@
       renderQualifiersDrawer();
     });
     cCloseQualifiersBtn.addEventListener("click", renderCareerAll);
-    cViewHofBtn.addEventListener("click", () => {
-      careerStarterDraftView.style.display = "none";
-      careerHubView.style.display = "none";
-      careerPoiDraftView.style.display = "none";
-      careerPostTourneyView.style.display = "none";
-      careerQualifiersView.style.display = "none";
-      careerHofView.style.display = "block";
-      renderHallOfFameDrawer();
-    });
+    cViewHofBtn.addEventListener("click", () => openCareerArchive(true));
+    document.getElementById("cViewRunHistoryBtn").addEventListener("click", () => openCareerArchive(false));
     cCloseHofBtn.addEventListener("click", renderCareerAll);
 
     // Initialize default Solo Grand Finals state on page load

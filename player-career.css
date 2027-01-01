@@ -138,3 +138,24 @@
 .cb-details ol, .cb-record { padding: 10px 0 0 21px; }
 #cb-event-error { color: #ffc894; margin: 6px 0 0; }
 @media (max-width: 710px) { .cb-layout { grid-template-columns: 1fr; } }
+
+.career-history-hall { display: grid; gap: 10px; }
+.career-history-hall[hidden] { display: none; }
+.career-history-list { display: grid; gap: 6px; }
+.career-history-detail {
+  margin: 7px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--panel);
+}
+.career-history-detail summary { cursor: pointer; font-weight: 600; }
+.career-history-detail p { margin-top: 8px; }
+.career-history-scroll { margin: 8px 0 0; max-height: 450px; overflow: auto; }
+.career-history-table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.career-history-table th, .career-history-table td { padding: 6px 9px; text-align: left; border-bottom: 1px solid var(--border); }
+.career-history-table th { position: sticky; top: 0; color: var(--muted); background: var(--panel); }
+.career-history-log { padding: 10px 0 0 21px; }
+#cArchiveIntro, #cArchiveStatus { color: var(--muted); font-size: .82rem; }
+a.syn-tag { text-decoration: underline; }
+.card-result-source { color: var(--accent); }

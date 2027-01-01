@@ -1392,7 +1392,7 @@
   </div>
 
   <script src="verified-teammates.js"></script>
-  <script src="career-history.js?v=phase-rankings"></script>
+  <script src="career-history.js?v=finals-cutoff"></script>
   <script>
     const POIS = [
       { id: "stark", name: "Stark Industries", chapter: "Chapter 2", tier: "S", perfMod: 1.4, elimBonus: 1, riskLabel: "High Contest Risk", note: "Unibeam Mythics, vault & Stark robot loot", x: 64, y: 39 },
@@ -6171,7 +6171,7 @@
       cArchiveHeading.textContent = view === "hall" ? "Career Hall of Fame" : "Run History";
       cArchiveIntro.textContent = view === "current" ? "Results and standings from your current Legacy Career season."
         : view === "saved" ? "Browse completed seasons and reopen their results."
-        : "Thirty ranked spots across Globals and season points. Each run can claim one spot.";
+        : "Ten spots for Globals points and twenty for season Finals points. Each run can claim one spot.";
       if (view !== "current") {
         const loading = document.createElement("p");
         loading.textContent = "Loading completed runs…";

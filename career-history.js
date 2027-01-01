@@ -7,7 +7,7 @@ const careerHistory = (() => {
     { label: "Finals", points: "finalsPoints", column: "Finals pts", badge: "Finals pts", played: "finalsPlayed" },
     { label: "Opens", points: "opensPoints", column: "Opens pts", badge: "Opens pts", played: "opensPlayed" }
   ];
-  const combinedRanking = rankingModes[0];
+  const [combinedRanking, finalsRanking] = rankingModes;
 
   function openDatabase() {
     if (!database) {
@@ -231,13 +231,13 @@ const careerHistory = (() => {
     summary.appendChild(node("span", `${prefix}${medal[0].toUpperCase()}${medal.slice(1)}`, `career-medal career-medal-${medal}`));
   }
 
-  function rankingPicker(onChange) {
+  function rankingPicker(onChange, initialMode = combinedRanking, label = "Rank by points") {
     const picker = node("fieldset", undefined, "career-ranking-picker");
     const choices = node("div", undefined, "career-ranking-options");
     for (const mode of rankingModes) {
       const button = node("button", mode.label);
       button.type = "button";
-      button.setAttribute("aria-pressed", mode === combinedRanking);
+      button.setAttribute("aria-pressed", mode === initialMode);
       button.addEventListener("click", () => {
         if (button.getAttribute("aria-pressed") === "true") return;
         for (const option of choices.children) option.setAttribute("aria-pressed", option === button);
@@ -245,7 +245,7 @@ const careerHistory = (() => {
       });
       choices.appendChild(button);
     }
-    picker.append(node("legend", "Rank by points"), choices,
+    picker.append(node("legend", label), choices,
       node("p", "Both adds Opens and Finals. Finals include Globals.", "career-history-note"));
     return picker;
   }
@@ -430,9 +430,12 @@ const careerHistory = (() => {
     const mode = ranking && ranking !== "globals" ? ranking : combinedRanking;
     const score = ranking === "globals"
       ? `${number.format(run.globalsPoints)} Globals pts`
-      : run.hasStandings && hasScore(run, mode) ? `${number.format(run[mode.points])} ${mode.badge}` : "Summary only";
+      : run.hasStandings && Number.isFinite(run[mode.points]) ? `${number.format(run[mode.points])} ${mode.badge}` : "Summary only";
     header.append(title, node("span", score, "career-history-result"));
     const meta = node("span", undefined, "career-history-run-meta");
+    if (ranking && ranking !== "globals" && mode !== finalsRanking) {
+      meta.appendChild(node("span", `${number.format(run.finalsPoints)} Finals pts`));
+    }
     addPodiumBadge(meta, run.globalsPlacement ?? (run.isChampion ? 1 : null), "Globals");
     if (run.globalsPlacement) meta.appendChild(node("span", `Globals #${run.globalsPlacement}`));
     if (runDate(run)) meta.appendChild(node("span", runDate(run)));
@@ -520,26 +523,28 @@ const careerHistory = (() => {
       b.globalsPoints - a.globalsPoints || a.globalsPlacement - b.globalsPlacement || b.endedAt - a.endedAt
     ).slice(0, 10);
     const globalsIds = new Set(globals.map(run => run.id));
-    const candidates = saved.filter(run => run.hasStandings && !globalsIds.has(run.id));
+    const qualified = saved.filter(run => run.hasStandings && !globalsIds.has(run.id) && hasScore(run, finalsRanking))
+      .sort((a, b) => compareScores(a, b, finalsRanking) || b.endedAt - a.endedAt)
+      .slice(0, 20);
     const season = node("div");
     const count = node("p", undefined, "career-history-note career-ranking-total");
     count.setAttribute("role", "status");
 
     function rankSeason(mode) {
-      const ranked = candidates.filter(run => hasScore(run, mode)).sort((a, b) =>
-        compareScores(a, b, mode) || b.endedAt - a.endedAt).slice(0, 20);
-      count.textContent = `${ranked.length} of 20 spots filled${mode === combinedRanking ? " by combined points" : ` by ${mode.label} points`}.`;
+      const ranked = [...qualified].sort((a, b) => compareScores(a, b, mode));
+      const sortLabel = mode === combinedRanking ? "combined" : mode.label;
+      count.textContent = `${qualified.length} of 20 spots filled. Sorted by ${sortLabel} points.`;
       season.replaceChildren(runList(ranked, mode));
     }
 
     const seasonBody = node("div");
-    seasonBody.append(rankingPicker(rankSeason), count, season);
-    rankSeason(combinedRanking);
+    seasonBody.append(rankingPicker(rankSeason, finalsRanking, "Sort qualifying runs by points"), count, season);
+    rankSeason(finalsRanking);
 
     const content = node("div", undefined, "career-history-hall");
     content.append(
       archiveSection("Top 10 by Globals points", "Ties use Globals placement, then the most recent run.", runList(globals, "globals")),
-      archiveSection("Top 20 season runs", "Points from all your lineups in each run.", seasonBody),
+      archiveSection("Top 20 season runs", "Finals points across all your lineups determine which runs qualify. Ties use Finals titles, then the most recent run.", seasonBody),
       archiveSection("Recent five", "", runList(recent.slice(0, 5)))
     );
     return content;

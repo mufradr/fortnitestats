@@ -1,7 +1,6 @@
 const playerCareerView = document.getElementById("playerCareer");
 
 const renderPlayerCareer = (() => {
-  const storageKey = "fncs_player_career_v1";
   const formats = [3, 2, 2, 2, 3, 2];
   const regions = ["NAE", "NAC", "NAW", "EU", "BR", "ASIA", "ME", "OCE"];
   const builds = {
@@ -35,7 +34,7 @@ const renderPlayerCareer = (() => {
 
   function load() {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
+      const saved = JSON.parse(localStorage.getItem(PLAYER_CAREER_STORAGE_KEY));
       if (saved?.version === 1 && typeof saved.name === "string" &&
           Object.hasOwn(builds, saved.role) && regions.includes(saved.region) &&
           Number.isInteger(saved.chapter) && saved.chapter >= 0 && saved.chapter < ERAS.length &&
@@ -49,8 +48,8 @@ const renderPlayerCareer = (() => {
 
   function persist() {
     try {
-      if (career) localStorage.setItem(storageKey, JSON.stringify(career));
-      else localStorage.removeItem(storageKey);
+      if (career) localStorage.setItem(PLAYER_CAREER_STORAGE_KEY, JSON.stringify(career));
+      else localStorage.removeItem(PLAYER_CAREER_STORAGE_KEY);
       saveWarning = "";
     } catch {
       saveWarning = "Browser storage is unavailable. This career is only saved for the current session.";

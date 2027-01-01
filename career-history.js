@@ -1,5 +1,7 @@
 const careerHistory = (() => {
   let database;
+  const number = new Intl.NumberFormat();
+  const shortDate = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 
   function openDatabase() {
     if (!database) {
@@ -95,6 +97,17 @@ const careerHistory = (() => {
     });
   }
 
+  async function clear() {
+    const db = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(["seasons", "summaries"], "readwrite");
+      transaction.objectStore("seasons").clear();
+      transaction.objectStore("summaries").clear();
+      transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error);
+    });
+  }
+
   function capture(state, event, phase, standings) {
     if (!state.rounds?.length) {
       state.rounds = [];
@@ -150,7 +163,7 @@ const careerHistory = (() => {
     return element;
   }
 
-  function makeTable(headers, rows) {
+  function makeTable(headers, rows, highlightedRows) {
     const wrap = node("div", undefined, "career-history-scroll");
     const table = node("table", undefined, "career-history-table");
     const header = table.createTHead().insertRow();
@@ -160,25 +173,23 @@ const careerHistory = (() => {
       header.appendChild(cell);
     }
     const body = table.createTBody();
-    for (const row of rows) {
+    rows.forEach((row, index) => {
       const line = body.insertRow();
+      if (highlightedRows?.[index]) line.className = "career-history-your-row";
       for (const value of row) line.insertCell().textContent = value;
-    }
+    });
     wrap.appendChild(table);
     return wrap;
   }
 
-  function disclosure(label, render, open = false) {
+  function disclosure(label, render) {
     const details = node("details", undefined, "career-history-detail");
-    details.appendChild(node("summary", label));
-    if (open) {
-      details.open = true;
-      details.appendChild(render());
-    } else {
-      details.addEventListener("toggle", () => {
-        if (details.open && details.childElementCount === 1) details.appendChild(render());
-      });
-    }
+    const summary = node("summary");
+    summary.append(label);
+    details.appendChild(summary);
+    details.addEventListener("toggle", () => {
+      if (details.open && details.childElementCount === 1) details.appendChild(render());
+    });
     return details;
   }
 
@@ -186,7 +197,7 @@ const careerHistory = (() => {
     const medal = ["", "gold", "silver", "bronze"][rank];
     if (!medal) return;
     const prefix = event ? `${event} ` : "";
-    summary.prepend(node("span", `${prefix}${medal[0].toUpperCase()}${medal.slice(1)}`, `career-medal career-medal-${medal}`), " ");
+    summary.appendChild(node("span", `${prefix}${medal[0].toUpperCase()}${medal.slice(1)}`, `career-medal career-medal-${medal}`));
   }
 
   function cumulativeLeaderboard(rounds) {
@@ -220,19 +231,21 @@ const careerHistory = (() => {
       const selected = new Set(checkboxes.filter(box => box.checked).map(box => box.value));
       const counted = rounds.filter(round => selected.has(round.event));
       const score = summarize({ rounds: counted });
-      totals.textContent = `Your lineups earned ${score.cumulativePoints} points across the selected tournaments.`;
+      totals.textContent = `Your lineups earned ${number.format(score.cumulativePoints)} points across the selected tournaments.`;
       selectAll.disabled = selected.size === events.length;
       clear.disabled = selected.size === 0;
       if (!counted.length) {
         output.replaceChildren(node("p", "Select a tournament to show its points."));
         return;
       }
+      const teams = teamLeaderboard(counted);
       output.replaceChildren(makeTable(
         ["Rank", "Exact trio", "Total pts", "Opens pts", "Finals pts", "Finals played", "Titles"],
-        teamLeaderboard(counted).map((team, rank) => [
+        teams.map((team, rank) => [
           rank + 1, `${team.squad}${team.isUser ? " (your lineup)" : ""}`, team.totalPoints, team.opensPoints,
           team.finalsPoints, team.finals, team.titles
-        ])
+        ]),
+        teams.map(team => team.isUser)
       ));
     }
 
@@ -254,37 +267,74 @@ const careerHistory = (() => {
     const container = node("div");
     container.appendChild(makeTable(["Place", "Trio", "Points", "Wins", "Elims", "Spawn wins", "Last drop"],
       round.standings.map(team => [team.rank, `${team.squad || "Trio"}${team.isUser ? " (you)" : ""}`,
-        team.pts, team.wins, team.elims, team.spawnWins, team.drop || "—"])));
+        team.pts, team.wins, team.elims, team.spawnWins, team.drop || "—"]), round.standings.map(team => team.isUser)));
     container.appendChild(disclosure("Lineups and ratings", () => makeTable(["Place", "Player", "Era", "Region", "Role", "OVR", "IGL / Mech / Clutch"],
-      round.standings.flatMap(team => team.roster.map(player => [
+      round.standings.flatMap(team => (team.roster || []).map(player => [
         team.rank, player.name, player.era, player.region, player.role, player.overall,
         `${player.stats?.igling} / ${player.stats?.mechanics} / ${player.stats?.clutch}`
       ])))));
     return container;
   }
 
+  function emptyState(title, message) {
+    const state = node("div", undefined, "career-history-empty");
+    state.append(node("strong", title), node("p", message));
+    return state;
+  }
+
+  function scoreOverview(score) {
+    const metrics = node("dl", undefined, "career-history-overview");
+    const entries = [
+      ["Total points", number.format(score.cumulativePoints)],
+      ["Finals points", number.format(score.finalsPoints)],
+      ["Finals won", number.format(score.finalsWins)],
+      ["Globals", score.globalsPlacement ? `#${score.globalsPlacement} · ${number.format(score.globalsPoints)} pts` : "—"]
+    ];
+    for (const [label, value] of entries) {
+      const tile = node("div");
+      tile.append(node("dt", label), node("dd", value));
+      metrics.appendChild(tile);
+    }
+    return metrics;
+  }
+
+  function tournamentHistory(rounds) {
+    const timeline = node("section", undefined, "career-history-timeline");
+    timeline.appendChild(node("h3", "Tournament history"));
+    const events = new Map();
+    for (const round of rounds) {
+      if (!events.has(round.event)) {
+        const event = node("div", undefined, "career-history-event");
+        event.appendChild(node("h4", round.event));
+        timeline.appendChild(event);
+        events.set(round.event, event);
+      }
+      const user = round.standings.find(team => team.isUser);
+      const summary = node("span", undefined, "career-history-summary");
+      const result = node("span", user ? `#${user.rank} · ${number.format(user.pts)} pts` : "AI only", "career-history-result");
+      if (user) addPodiumBadge(result, user.rank);
+      summary.append(node("span", round.games ? `${round.phase} · ${round.games} games` : round.phase), result);
+      events.get(round.event).appendChild(disclosure(summary, () => roundContents(round)));
+    }
+    return timeline;
+  }
+
   function renderRun(container, run) {
     container.replaceChildren();
     const rounds = run.rounds || [];
     if (rounds.length) {
-      const score = summarize(run);
+      container.appendChild(scoreOverview(summarize(run)));
       if (run.historyStartIndex > 0) {
-        container.appendChild(node("p", `Recorded standings begin at event ${run.historyStartIndex + 1}.`));
+        container.appendChild(node("p", `Recorded standings begin at event ${run.historyStartIndex + 1}.`, "career-history-note"));
       }
-      container.appendChild(node("p", `${score.cumulativePoints} total player points · ${score.finalsPoints} Finals points · ${score.globalsPlacement
-        ? `Globals #${score.globalsPlacement} with ${score.globalsPoints} points` : "No player Globals appearance recorded"} · ${score.finalsWins} finals won`));
-      container.appendChild(disclosure("Season team leaderboard", () => cumulativeLeaderboard(rounds),
-        Boolean(run.completedRun || run.seasonCompleted || run.outcome)));
-      container.appendChild(node("h3", "Tournament history"));
-      for (const round of rounds) {
-        const user = round.standings.find(team => team.isUser);
-        const line = user ? `#${user.rank} · ${user.pts} pts` : "AI only";
-        const section = disclosure(`${round.event} · ${round.phase} · ${line}`, () => roundContents(round));
-        if (user) addPodiumBadge(section.firstChild, user.rank);
-        container.appendChild(section);
-      }
+      container.append(
+        disclosure("Season team leaderboard", () => cumulativeLeaderboard(rounds)),
+        tournamentHistory(rounds)
+      );
     } else {
-      container.appendChild(node("p", "Tournament standings are available for rounds played with history enabled."));
+      container.appendChild(run.outcome || run.seasonCompleted
+        ? emptyState("No round standings saved", "This season has a saved summary. Roster and activity details appear below when available.")
+        : emptyState("No tournament results yet", "Play a round in Legacy Career to see its standings here."));
     }
     if (run.roster?.length) {
       container.appendChild(disclosure("Saved roster and perks", () => node("p", [
@@ -305,18 +355,104 @@ const careerHistory = (() => {
     }
   }
 
-  async function renderHall(container, legacySummaries) {
-    const content = node("div", undefined, "career-history-hall");
-    container.replaceChildren(node("p", "Loading completed runs…"), content);
-    const loading = container.firstChild;
-    let saved = [];
-    try {
-      saved = await readHallSummaries();
-    } catch {
-      content.appendChild(node("p", "The browser could not open the full-run archive."));
+  function runDate(run) {
+    return run.endedAt ? shortDate.format(run.endedAt) : run.date || "";
+  }
+
+  function runCard(run, ranking, rank) {
+    const summary = node("span", undefined, "career-history-run-card");
+    const header = node("span", undefined, "career-history-summary");
+    const title = node("span", undefined, "career-history-run-title");
+    if (ranking) title.appendChild(node("span", `#${rank + 1}`, "career-history-rank"));
+    title.appendChild(node("strong", run.outcome || "Completed season"));
+    const score = ranking === "globals"
+      ? `${number.format(run.globalsPoints)} Globals pts`
+      : Number.isFinite(run.cumulativePoints) && run.hasStandings ? `${number.format(run.cumulativePoints)} total pts` : "Summary only";
+    header.append(title, node("span", score, "career-history-result"));
+    const meta = node("span", undefined, "career-history-run-meta");
+    addPodiumBadge(meta, run.globalsPlacement ?? (run.isChampion ? 1 : null), "Globals");
+    if (run.globalsPlacement) meta.appendChild(node("span", `Globals #${run.globalsPlacement}`));
+    if (runDate(run)) meta.appendChild(node("span", runDate(run)));
+    if (run.trio) meta.appendChild(node("span", run.trio));
+    summary.append(header, meta);
+    return disclosure(summary, () => {
+      const pane = node("div", undefined, "career-history-run-body");
+      if (!run.id) {
+        if (run.perks?.length) pane.appendChild(node("p", `Perks: ${run.perks.join(", ")}`));
+        else pane.appendChild(node("p", "Round standings were unavailable for this save."));
+        return pane;
+      }
+      pane.appendChild(node("p", "Loading tournament results…"));
+      read("seasons", run.id).then(record => {
+        if (record) renderRun(pane, record);
+        else pane.replaceChildren(node("p", "The full run could not be found."));
+      }).catch(() => pane.replaceChildren(node("p", "The full run could not be loaded.")));
+      return pane;
+    });
+  }
+
+  function runList(runs, ranking) {
+    const list = node("div", undefined, "career-history-list");
+    if (!runs.length) list.appendChild(node("p", "No qualifying runs yet.", "career-history-note"));
+    runs.forEach((run, rank) => list.appendChild(runCard(run, ranking, rank)));
+    return list;
+  }
+
+  function archiveSection(title, caption, body) {
+    const section = node("section", undefined, "career-history-section");
+    section.appendChild(node("h3", title));
+    if (caption) section.appendChild(node("p", caption, "career-history-note"));
+    section.appendChild(body);
+    return section;
+  }
+
+  function savedRuns(recent) {
+    const section = node("section", undefined, "career-history-saved");
+    const toolbar = node("div", undefined, "career-history-toolbar");
+    const filter = node("label", "Search saved runs");
+    const search = node("input");
+    search.type = "search";
+    search.placeholder = "Trio or result";
+    filter.appendChild(search);
+    const count = node("p", undefined, "career-history-note");
+    count.setAttribute("role", "status");
+    toolbar.append(filter, count);
+    const list = node("div");
+    const more = node("button", "Show more runs", "btn-secondary");
+    more.type = "button";
+    let matches;
+    let shown;
+
+    function showMore() {
+      const batch = matches.slice(shown, shown + 12);
+      batch.forEach(run => list.appendChild(runCard(run)));
+      shown += batch.length;
+      more.hidden = shown >= matches.length;
+      return batch.length;
     }
-    loading.remove();
-    const recent = [...saved].sort((a, b) => b.endedAt - a.endedAt).concat(legacySummaries);
+
+    function update() {
+      const query = search.value.trim().toLocaleLowerCase();
+      matches = recent.filter(run => [run.trio, run.outcome, runDate(run)].join(" ").toLocaleLowerCase().includes(query));
+      count.textContent = query ? `${number.format(matches.length)} of ${number.format(recent.length)} runs` : `${number.format(recent.length)} saved ${recent.length === 1 ? "run" : "runs"} · Newest first`;
+      list.replaceChildren();
+      shown = 0;
+      showMore();
+      if (!matches.length) list.appendChild(emptyState("No matching runs", "Try another player name or result."));
+    }
+
+    list.className = "career-history-list";
+    search.addEventListener("input", update);
+    more.addEventListener("click", () => {
+      const next = shown;
+      if (showMore()) list.children[next].querySelector("summary").focus();
+    });
+    section.append(toolbar, list, more);
+    update();
+    return section;
+  }
+
+  function hallRankings(saved, recent) {
     const globals = saved.filter(run => Number.isInteger(run.globalsPlacement)).sort((a, b) =>
       b.globalsPoints - a.globalsPoints || a.globalsPlacement - b.globalsPlacement || b.endedAt - a.endedAt
     ).slice(0, 10);
@@ -326,46 +462,32 @@ const careerHistory = (() => {
       b.finalsWins - a.finalsWins || b.endedAt - a.endedAt
     ).slice(0, 20);
 
-    function list(runs, ranking = null) {
-      const list = node("div", undefined, "career-history-list");
-      if (!runs.length) list.appendChild(node("p", "No runs in this list yet."));
-      runs.forEach((run, rank) => {
-        const date = run.endedAt ? new Date(run.endedAt).toLocaleDateString() : run.date;
-        const score = ranking === "globals"
-          ? `Globals #${run.globalsPlacement} · ${run.globalsPoints} Globals points`
-          : run.hasStandings && Number.isFinite(run.cumulativePoints) ? `${run.cumulativePoints} total points` : "Summary only";
-        const line = [ranking ? `#${rank + 1}` : "", score, run.outcome, date].filter(Boolean).join(" · ");
-        const entry = disclosure(line, () => {
-          const pane = node("div");
-          if (run.trio) pane.appendChild(node("p", run.trio));
-          if (run.id) {
-            read("seasons", run.id).then(record => {
-              if (record) renderRun(pane, record);
-              else pane.appendChild(node("p", "The full run could not be found."));
-            }).catch(() => pane.appendChild(node("p", "The full run could not be loaded.")));
-          } else if (run.perks?.length) {
-            pane.appendChild(node("p", `Perks: ${run.perks.join(", ")}`));
-          }
-          return pane;
-        });
-        addPodiumBadge(entry.firstChild, run.globalsPlacement ?? (run.isChampion ? 1 : null), "Globals");
-        list.appendChild(entry);
-      });
-      return list;
-    }
-
+    const content = node("div", undefined, "career-history-hall");
     content.append(
-      node("h3", "Top 30 Hall of Fame"),
-      node("h4", "Top 10 by Globals points"),
-      node("p", "Ten spots reserved for points scored at Globals. Ties use Globals placement, then most recent."),
-      list(globals, "globals"),
-      node("h4", "Top 20 by cumulative run points"),
-      node("p", "Includes points earned by all of your lineups in Opens, Finals, and Globals. Ties use Finals points, finals won, then most recent."),
-      list(season, "season"),
-      node("h3", "Recent five"), list(recent.slice(0, 5))
+      archiveSection("Top 10 by Globals points", "Ties use Globals placement, then the most recent run.", runList(globals, "globals")),
+      archiveSection("Top 20 by cumulative run points", "Points from all your lineups in Opens, Finals, and Globals. Ties use Finals points, titles, then the most recent run.", runList(season, "season")),
+      archiveSection("Recent five", "", runList(recent.slice(0, 5)))
     );
-    if (recent.length > 5) content.appendChild(disclosure("All saved runs", () => list(recent)));
+    return content;
   }
 
-  return { capture, archive, renderRun, renderHall };
+  async function renderArchive(container, legacySummaries, view) {
+    const panel = node("div");
+    const loading = node("p", "Loading completed runs…", "career-history-note");
+    loading.setAttribute("role", "status");
+    panel.appendChild(loading);
+    container.replaceChildren(panel);
+    let saved = [];
+    try {
+      saved = await readHallSummaries();
+    } catch {
+      panel.appendChild(node("p", "The browser could not open the full-run archive."));
+    }
+    loading.remove();
+    const recent = saved.sort((a, b) => b.endedAt - a.endedAt).concat(legacySummaries);
+    if (recent.length) panel.appendChild(view === "hall" ? hallRankings(saved, recent) : savedRuns(recent));
+    else if (!panel.childElementCount) panel.appendChild(emptyState("No saved runs yet", "Finish a Legacy Career season to save its full results here."));
+  }
+
+  return { capture, archive, clear, renderRun, renderArchive };
 })();

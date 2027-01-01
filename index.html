@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="player-career.css" />
+  <link rel="stylesheet" href="player-career.css?v=run-history" />
   <title>FNCS Grand Finals // Multi-Era Squad & POI Draft</title>
   <style>
     :root {
@@ -1153,16 +1153,36 @@
         <div id="cQualifiersTableWrap" style="max-height:420px;overflow-y:auto;"></div>
       </div>
 
-      <!-- Stage F: Career Hall of Fame Drawer -->
-      <div class="card-box" id="careerHofView" style="display:none;margin-bottom:18px;">
-        <div class="section-title">
-          <span id="cArchiveHeading">Career Hall of Fame</span>
+      <section class="card-box career-archive" id="careerHofView" aria-labelledby="cArchiveHeading" style="display:none;">
+        <div class="career-archive-header">
+          <div>
+            <h2 id="cArchiveHeading" tabindex="-1">Run History</h2>
+            <p id="cArchiveIntro"></p>
+          </div>
           <button type="button" class="btn-secondary" id="cCloseHofBtn">Back to Run Hub</button>
         </div>
-        <p id="cArchiveIntro"></p>
+        <div class="career-archive-nav" role="group" aria-label="Run history views">
+          <button type="button" data-archive-view="current" aria-pressed="true">Current Run</button>
+          <button type="button" data-archive-view="saved" aria-pressed="false">Saved Runs</button>
+          <button type="button" data-archive-view="hall" aria-pressed="false">Hall of Fame</button>
+        </div>
         <div id="cHofGrid"></div>
-      </div>
+        <footer class="career-archive-footer">
+          <p>Completed Legacy Career runs are saved automatically in this browser.</p>
+          <button type="button" class="btn-secondary" id="cClearHistoryBtn">Clear career history</button>
+        </footer>
+      </section>
     </div>
+
+    <dialog class="career-reset-dialog" id="careerResetDialog" aria-labelledby="cResetTitle" aria-describedby="cResetDescription">
+      <h2 id="cResetTitle">Clear all career history?</h2>
+      <p id="cResetDescription">This permanently deletes the current saves for Legacy Career, Player Career, and Career Beta, plus every saved run and Hall of Fame entry in this browser.</p>
+      <p id="cResetError" role="alert" hidden></p>
+      <div class="career-reset-actions">
+        <button type="button" class="btn-secondary" id="cCancelHistoryReset" autofocus>Cancel</button>
+        <button type="button" class="btn-secondary career-reset-danger" id="cConfirmHistoryReset">Clear all career data</button>
+      </div>
+    </dialog>
 
     <div id="pvpSetupCard" class="pvp-setup-card">
       <div class="setup-top-row">
@@ -1372,7 +1392,7 @@
   </div>
 
   <script src="verified-teammates.js"></script>
-  <script src="career-history.js"></script>
+  <script src="career-history.js?v=run-history"></script>
   <script>
     const POIS = [
       { id: "stark", name: "Stark Industries", chapter: "Chapter 2", tier: "S", perfMod: 1.4, elimBonus: 1, riskLabel: "High Contest Risk", note: "Unibeam Mythics, vault & Stark robot loot", x: 64, y: 39 },
@@ -4410,6 +4430,9 @@
 
     const CAREER_STORAGE_KEY = "fncs_roguelike_career_v1";
     const CAREER_HOF_KEY = "fncs_roguelike_hof_v1";
+    const PLAYER_CAREER_STORAGE_KEY = "fncs_player_career_v1";
+    const CAREER_BETA_STORAGE_KEY = "fncs_circuit_career_beta_v1";
+    const CAREER_RESET_SIGNAL_KEY = "fncs_career_reset";
 
     let careerState = null;
     let careerDraftChoices = [];
@@ -4495,6 +4518,13 @@
     const careerHofView = document.getElementById("careerHofView");
     const cCloseHofBtn = document.getElementById("cCloseHofBtn");
     const cHofGrid = document.getElementById("cHofGrid");
+    const cArchiveHeading = document.getElementById("cArchiveHeading");
+    const cArchiveIntro = document.getElementById("cArchiveIntro");
+    const careerArchiveViews = careerHofView.querySelectorAll("[data-archive-view]");
+    const careerResetDialog = document.getElementById("careerResetDialog");
+    const cConfirmHistoryReset = document.getElementById("cConfirmHistoryReset");
+    const cCancelHistoryReset = document.getElementById("cCancelHistoryReset");
+    const cResetError = document.getElementById("cResetError");
 
     function createDefaultCareerState() {
       return {
@@ -6125,27 +6155,71 @@
       `;
     }
 
-    function openCareerArchive(showHall) {
+    function openCareerArchive(view, focusHeading = false) {
+      if (simPanel.classList.contains("visible") && liveLobbyState && !liveLobbyState.finished) {
+        simBanner.textContent = "Finish the current tournament to open Run History.";
+        return false;
+      }
       careerStarterDraftView.style.display = "none";
       careerHubView.style.display = "none";
       careerPoiDraftView.style.display = "none";
       careerPostTourneyView.style.display = "none";
       careerQualifiersView.style.display = "none";
+      careerCalendarStrip.style.display = "none";
       careerHofView.style.display = "block";
-      document.getElementById("cArchiveHeading").textContent = showHall ? "Career Hall of Fame" : "Current Run History";
-      document.getElementById("cArchiveIntro").textContent = showHall
-        ? "Each ranked run claims one spot. Globals spots are awarded first. Open any run to see its saved results."
-        : "Select an event to see every trio’s round standings. Roster changes start a separate lineup on the season leaderboard.";
-      if (showHall) {
+      for (const button of careerArchiveViews) button.setAttribute("aria-pressed", button.dataset.archiveView === view);
+      cArchiveHeading.textContent = view === "hall" ? "Career Hall of Fame" : "Run History";
+      cArchiveIntro.textContent = view === "current" ? "Results and standings from your current Legacy Career season."
+        : view === "saved" ? "Browse completed seasons and reopen their results."
+        : "Thirty ranked spots across Globals and season points. Each run can claim one spot.";
+      if (view !== "current") {
         const loading = document.createElement("p");
         loading.textContent = "Loading completed runs…";
+        loading.setAttribute("role", "status");
         cHofGrid.replaceChildren(loading);
         careerArchiveWrite.then(() => {
-          if (loading.parentNode === cHofGrid) careerHistory.renderHall(cHofGrid, loadHallOfFame());
+          if (loading.parentNode === cHofGrid) careerHistory.renderArchive(cHofGrid, loadHallOfFame(), view);
         });
       } else {
         careerHistory.renderRun(cHofGrid, careerState);
       }
+      if (focusHeading) cArchiveHeading.focus();
+      return true;
+    }
+
+    function openCareerReset() {
+      cResetError.hidden = true;
+      if (!careerResetDialog.open) careerResetDialog.showModal();
+    }
+
+    async function clearCareerHistory() {
+      if (cConfirmHistoryReset.disabled) return;
+      cConfirmHistoryReset.disabled = cCancelHistoryReset.disabled = true;
+      cResetError.hidden = true;
+      try {
+        await careerArchiveWrite;
+        await careerHistory.clear();
+        for (const key of [CAREER_STORAGE_KEY, CAREER_HOF_KEY, PLAYER_CAREER_STORAGE_KEY, CAREER_BETA_STORAGE_KEY]) {
+          localStorage.removeItem(key);
+        }
+        localStorage.setItem(CAREER_RESET_SIGNAL_KEY, crypto.randomUUID());
+        history.replaceState(null, "", "#career-history-cleared");
+        location.reload();
+      } catch {
+        cResetError.textContent = "The browser couldn’t finish clearing your history. Try again.";
+        cResetError.hidden = false;
+        cConfirmHistoryReset.disabled = cCancelHistoryReset.disabled = false;
+      }
+    }
+
+    function handleCareerHistoryLink() {
+      const hash = location.hash;
+      if (hash !== "#clear-career-history" && hash !== "#career-history-cleared") return;
+      history.replaceState(null, "", location.pathname + location.search);
+      document.querySelector('[data-mode="career"]').click();
+      if (!openCareerArchive("current", true)) return;
+      if (hash === "#clear-career-history") openCareerReset();
+      else document.getElementById("cArchiveStatus").textContent = "Career history cleared. New runs will be saved automatically.";
     }
 
     function renderCareerAll() {
@@ -6159,6 +6233,7 @@
       cQualLabel.textContent = careerState.qualifiedForGlobals ? `QUALIFIED (${qCount}/33)` : `Not Qualified (${qCount}/33)`;
       cViewQualifiersBtn.textContent = `Globals Qualified (${qCount}/33)`;
 
+      careerCalendarStrip.style.display = "";
       renderCareerCalendarStrip();
 
       careerStarterDraftView.style.display = "none";
@@ -6215,19 +6290,37 @@
       careerPoiDraftView.style.display = "none";
       careerPostTourneyView.style.display = "none";
       careerHofView.style.display = "none";
+      careerCalendarStrip.style.display = "";
       careerQualifiersView.style.display = "block";
       renderQualifiersDrawer();
     });
     cCloseQualifiersBtn.addEventListener("click", renderCareerAll);
-    cViewHofBtn.addEventListener("click", () => openCareerArchive(true));
-    document.getElementById("cViewRunHistoryBtn").addEventListener("click", () => openCareerArchive(false));
-    cCloseHofBtn.addEventListener("click", renderCareerAll);
+    cViewHofBtn.addEventListener("click", () => openCareerArchive("hall", true));
+    document.getElementById("cViewRunHistoryBtn").addEventListener("click", () => openCareerArchive("current", true));
+    for (const button of careerArchiveViews) {
+      button.addEventListener("click", () => openCareerArchive(button.dataset.archiveView));
+    }
+    cCloseHofBtn.addEventListener("click", () => {
+      renderCareerAll();
+      document.getElementById("cViewRunHistoryBtn").focus();
+    });
+    document.getElementById("cClearHistoryBtn").addEventListener("click", openCareerReset);
+    cCancelHistoryReset.addEventListener("click", () => careerResetDialog.close());
+    careerResetDialog.addEventListener("cancel", event => {
+      if (cConfirmHistoryReset.disabled) event.preventDefault();
+    });
+    cConfirmHistoryReset.addEventListener("click", clearCareerHistory);
+    window.addEventListener("storage", event => {
+      if (event.key === CAREER_RESET_SIGNAL_KEY && event.newValue) location.reload();
+    });
+    window.addEventListener("hashchange", handleCareerHistoryLink);
 
     // Initialize default Solo Grand Finals state on page load
     initHumanDraftState(1, ["You"]);
     updateUI();
+    document.addEventListener("DOMContentLoaded", handleCareerHistoryLink, { once: true });
   </script>
-  <script src="player-career.js"></script>
-  <script src="career-beta.js"></script>
+  <script src="player-career.js?v=run-history"></script>
+  <script src="career-beta.js?v=run-history"></script>
 </body>
 </html>

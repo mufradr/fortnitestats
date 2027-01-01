@@ -1,7 +1,6 @@
 const careerBetaView = document.getElementById("careerBeta");
 
 const renderCareerBeta = (() => {
-  const saveKey = "fncs_circuit_career_beta_v1";
   const regions = ["EU", "NAC", "NAW", "BR", "ASIA", "ME", "OCE"];
   const seasons = {
     2024: { era: ERAS[3], size: 2, majors: 3 },
@@ -40,7 +39,7 @@ const renderCareerBeta = (() => {
   let storageWarning = false;
   let career = null;
   try {
-    const saved = JSON.parse(localStorage.getItem(saveKey));
+    const saved = JSON.parse(localStorage.getItem(CAREER_BETA_STORAGE_KEY));
     if (saved?.version === 1 && Object.hasOwn(seasons, saved.year) && Array.isArray(saved.history)) career = saved;
   } catch {
     storageWarning = true;
@@ -48,8 +47,8 @@ const renderCareerBeta = (() => {
 
   function save() {
     try {
-      if (career) localStorage.setItem(saveKey, JSON.stringify(career));
-      else localStorage.removeItem(saveKey);
+      if (career) localStorage.setItem(CAREER_BETA_STORAGE_KEY, JSON.stringify(career));
+      else localStorage.removeItem(CAREER_BETA_STORAGE_KEY);
       storageWarning = false;
     } catch {
       storageWarning = true;

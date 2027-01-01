@@ -30,14 +30,16 @@ const careerHistory = (() => {
   }
 
   function summarize(record) {
+    let cumulativePoints = 0;
     let finalsPoints = 0;
     let globalsPoints = 0;
     let globalsPlacement = null;
     let finalsWins = 0;
     for (const round of record.rounds || []) {
-      if (round.phase === "Opens") continue;
       const player = round.standings.find(team => team.isUser);
       if (!player) continue;
+      cumulativePoints += player.pts;
+      if (round.phase === "Opens") continue;
       finalsPoints += player.pts;
       if (round.phase === "Globals") {
         globalsPoints = player.pts;
@@ -45,7 +47,7 @@ const careerHistory = (() => {
       }
       if (player.rank === 1) finalsWins++;
     }
-    return { finalsPoints, globalsPoints, globalsPlacement, finalsWins };
+    return { cumulativePoints, finalsPoints, globalsPoints, globalsPlacement, finalsWins };
   }
 
   async function readHallSummaries() {
@@ -57,10 +59,15 @@ const careerHistory = (() => {
       const request = summaries.getAll();
       request.onsuccess = () => {
         for (const summary of request.result) {
-          if (Object.hasOwn(summary, "globalsPlacement")) continue;
+          if (Object.hasOwn(summary, "cumulativePoints") && Object.hasOwn(summary, "globalsPlacement")) continue;
           const season = seasons.get(summary.id);
           season.onsuccess = () => {
-            summary.globalsPlacement = season.result ? summarize(season.result).globalsPlacement : null;
+            if (season.result) {
+              Object.assign(summary, summarize(season.result));
+            } else {
+              summary.cumulativePoints = null;
+              summary.globalsPlacement = null;
+            }
             summaries.put(summary);
           };
         }
@@ -130,8 +137,10 @@ const careerHistory = (() => {
         }
       }
     }
-    return [...teams.values()].sort((a, b) => b.finalsPoints - a.finalsPoints ||
-      b.titles - a.titles || b.opensPoints - a.opensPoints || a.squad.localeCompare(b.squad));
+    return [...teams.values()].map(team => ({
+      ...team, totalPoints: team.opensPoints + team.finalsPoints
+    })).sort((a, b) => b.totalPoints - a.totalPoints ||
+      b.finalsPoints - a.finalsPoints || b.titles - a.titles || a.squad.localeCompare(b.squad));
   }
 
   function node(tag, label, className) {
@@ -173,6 +182,74 @@ const careerHistory = (() => {
     return details;
   }
 
+  function addPodiumBadge(summary, rank, event = "") {
+    const medal = ["", "gold", "silver", "bronze"][rank];
+    if (!medal) return;
+    const prefix = event ? `${event} ` : "";
+    summary.prepend(node("span", `${prefix}${medal[0].toUpperCase()}${medal.slice(1)}`, `career-medal career-medal-${medal}`), " ");
+  }
+
+  function cumulativeLeaderboard(rounds) {
+    const container = node("div");
+    const events = [...new Set(rounds.map(round => round.event))];
+    const picker = node("fieldset", undefined, "career-tournament-picker");
+    picker.appendChild(node("legend", "Tournaments counted in the point total"));
+    const controls = node("div", undefined, "career-tournament-controls");
+    const selectAll = node("button", "Select all", "btn-secondary");
+    const clear = node("button", "Clear", "btn-secondary");
+    selectAll.type = clear.type = "button";
+    controls.append(selectAll, clear);
+    picker.appendChild(controls);
+    const choices = node("div", undefined, "career-tournament-options");
+    const checkboxes = events.map(event => {
+      const label = node("label");
+      const checkbox = node("input");
+      checkbox.type = "checkbox";
+      checkbox.value = event;
+      checkbox.checked = true;
+      label.append(checkbox, document.createTextNode(event));
+      choices.appendChild(label);
+      return checkbox;
+    });
+    picker.appendChild(choices);
+    const totals = node("p");
+    totals.setAttribute("aria-live", "polite");
+    const output = node("div");
+
+    function update() {
+      const selected = new Set(checkboxes.filter(box => box.checked).map(box => box.value));
+      const counted = rounds.filter(round => selected.has(round.event));
+      const score = summarize({ rounds: counted });
+      totals.textContent = `Your lineups earned ${score.cumulativePoints} points across the selected tournaments.`;
+      selectAll.disabled = selected.size === events.length;
+      clear.disabled = selected.size === 0;
+      if (!counted.length) {
+        output.replaceChildren(node("p", "Select a tournament to show its points."));
+        return;
+      }
+      output.replaceChildren(makeTable(
+        ["Rank", "Exact trio", "Total pts", "Opens pts", "Finals pts", "Finals played", "Titles"],
+        teamLeaderboard(counted).map((team, rank) => [
+          rank + 1, `${team.squad}${team.isUser ? " (your lineup)" : ""}`, team.totalPoints, team.opensPoints,
+          team.finalsPoints, team.finals, team.titles
+        ])
+      ));
+    }
+
+    selectAll.addEventListener("click", () => {
+      checkboxes.forEach(box => { box.checked = true; });
+      update();
+    });
+    clear.addEventListener("click", () => {
+      checkboxes.forEach(box => { box.checked = false; });
+      update();
+    });
+    picker.addEventListener("change", update);
+    container.append(picker, totals, output);
+    update();
+    return container;
+  }
+
   function roundContents(round) {
     const container = node("div");
     container.appendChild(makeTable(["Place", "Trio", "Points", "Wins", "Elims", "Spawn wins", "Last drop"],
@@ -194,18 +271,17 @@ const careerHistory = (() => {
       if (run.historyStartIndex > 0) {
         container.appendChild(node("p", `Recorded standings begin at event ${run.historyStartIndex + 1}.`));
       }
-      container.appendChild(node("p", `${score.finalsPoints} player Finals points · ${score.globalsPlacement
+      container.appendChild(node("p", `${score.cumulativePoints} total player points · ${score.finalsPoints} Finals points · ${score.globalsPlacement
         ? `Globals #${score.globalsPlacement} with ${score.globalsPoints} points` : "No player Globals appearance recorded"} · ${score.finalsWins} finals won`));
-      container.appendChild(disclosure("Season team leaderboard", () => makeTable(
-        ["Rank", "Exact trio", "Finals pts", "Finals played", "Titles", "Opens pts"],
-        teamLeaderboard(rounds).map((team, rank) => [rank + 1, `${team.squad}${team.isUser ? " (your lineup)" : ""}`,
-          team.finalsPoints, team.finals, team.titles, team.opensPoints])
-      ), Boolean(run.completedRun || run.seasonCompleted || run.outcome)));
+      container.appendChild(disclosure("Season team leaderboard", () => cumulativeLeaderboard(rounds),
+        Boolean(run.completedRun || run.seasonCompleted || run.outcome)));
       container.appendChild(node("h3", "Tournament history"));
       for (const round of rounds) {
         const user = round.standings.find(team => team.isUser);
         const line = user ? `#${user.rank} · ${user.pts} pts` : "AI only";
-        container.appendChild(disclosure(`${round.event} · ${round.phase} · ${line}`, () => roundContents(round)));
+        const section = disclosure(`${round.event} · ${round.phase} · ${line}`, () => roundContents(round));
+        if (user) addPodiumBadge(section.firstChild, user.rank);
+        container.appendChild(section);
       }
     } else {
       container.appendChild(node("p", "Tournament standings are available for rounds played with history enabled."));
@@ -242,11 +318,11 @@ const careerHistory = (() => {
     loading.remove();
     const recent = [...saved].sort((a, b) => b.endedAt - a.endedAt).concat(legacySummaries);
     const globals = saved.filter(run => Number.isInteger(run.globalsPlacement)).sort((a, b) =>
-      a.globalsPlacement - b.globalsPlacement || b.globalsPoints - a.globalsPoints || b.endedAt - a.endedAt
+      b.globalsPoints - a.globalsPoints || a.globalsPlacement - b.globalsPlacement || b.endedAt - a.endedAt
     ).slice(0, 10);
     const globalsIds = new Set(globals.map(run => run.id));
-    const season = saved.filter(run => run.hasStandings && !globalsIds.has(run.id)).sort((a, b) =>
-      b.finalsPoints - a.finalsPoints || b.globalsPoints - a.globalsPoints ||
+    const season = saved.filter(run => run.hasStandings && Number.isFinite(run.cumulativePoints) && !globalsIds.has(run.id)).sort((a, b) =>
+      b.cumulativePoints - a.cumulativePoints || b.finalsPoints - a.finalsPoints ||
       b.finalsWins - a.finalsWins || b.endedAt - a.endedAt
     ).slice(0, 20);
 
@@ -257,9 +333,9 @@ const careerHistory = (() => {
         const date = run.endedAt ? new Date(run.endedAt).toLocaleDateString() : run.date;
         const score = ranking === "globals"
           ? `Globals #${run.globalsPlacement} · ${run.globalsPoints} Globals points`
-          : run.hasStandings ? `${run.finalsPoints} Finals points` : "Summary only";
+          : run.hasStandings && Number.isFinite(run.cumulativePoints) ? `${run.cumulativePoints} total points` : "Summary only";
         const line = [ranking ? `#${rank + 1}` : "", score, run.outcome, date].filter(Boolean).join(" · ");
-        list.appendChild(disclosure(line, () => {
+        const entry = disclosure(line, () => {
           const pane = node("div");
           if (run.trio) pane.appendChild(node("p", run.trio));
           if (run.id) {
@@ -271,18 +347,20 @@ const careerHistory = (() => {
             pane.appendChild(node("p", `Perks: ${run.perks.join(", ")}`));
           }
           return pane;
-        }));
+        });
+        addPodiumBadge(entry.firstChild, run.globalsPlacement ?? (run.isChampion ? 1 : null), "Globals");
+        list.appendChild(entry);
       });
       return list;
     }
 
     content.append(
       node("h3", "Top 30 Hall of Fame"),
-      node("h4", "Best Globals finishes · 10 reserved spots"),
-      node("p", "Ranked by placement at Globals. Ties use Globals points, then most recent."),
+      node("h4", "Top 10 by Globals points"),
+      node("p", "Ten spots reserved for points scored at Globals. Ties use Globals placement, then most recent."),
       list(globals, "globals"),
-      node("h4", "Best season scores · 20 spots"),
-      node("p", "Ranked by total Finals points across the season. Ties use Globals points, finals won, then most recent."),
+      node("h4", "Top 20 by cumulative run points"),
+      node("p", "Includes points earned by all of your lineups in Opens, Finals, and Globals. Ties use Finals points, finals won, then most recent."),
       list(season, "season"),
       node("h3", "Recent five"), list(recent.slice(0, 5))
     );

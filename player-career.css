@@ -159,3 +159,20 @@
 #cArchiveIntro, #cArchiveStatus { color: var(--muted); font-size: .82rem; }
 a.syn-tag { text-decoration: underline; }
 .card-result-source { color: var(--accent); }
+.career-medal {
+  display: inline-block;
+  margin: 0 8px 4px 0;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: .76rem;
+}
+.career-medal-gold { color: #ffe09a; background: #41321c; }
+.career-medal-silver { color: #e1eeff; background: #2c3c52; }
+.career-medal-bronze { color: #ffc4a0; background: #483025; }
+.career-tournament-picker { min-width: 0; margin-top: 9px; padding: 8px; border: 1px solid var(--border); border-radius: 7px; }
+.career-tournament-picker legend { padding: 0 4px; }
+.career-tournament-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.career-tournament-controls button:disabled { opacity: .55; cursor: default; }
+.career-tournament-options { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+.career-tournament-options label { display: flex; align-items: center; gap: 6px; font-size: .83rem; cursor: pointer; }

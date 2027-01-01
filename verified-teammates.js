@@ -27,7 +27,7 @@ const VERIFIED_TEAMMATES = new Map([
   ["andilex|snayzy", ["C3S3 FNCS Finals (EU)", "https://www.esportsearnings.com/tournaments/55006-fncs-chapter-3-season-3-grand-finals-europe"]],
   ["anon|resignz", ["2025 FNCS Global Championship", "https://www.fortnite.com/competitive/events/S37_Dinosauron_Official/leaderboard?defId=S37FNCSLAN_FinalCumulativeLeaderboardDef&region=NAC"]],
   ["aqua|noahreyli", ["C3S1 FNCS Finals (EU)", "https://www.esportsearnings.com/tournaments/52162-fncs-chapter-3-season-1-grand-finals-europe"]],
-  ["aqua|nyhrox", ["2019 World Cup Duos", "https://liquipedia.net/fortnite/Fortnite_World_Cup/2019/Finals/Duos"]],
+  ["aqua|nyhrox", ["2019 World Cup Duos", "https://www.talkesport.com/wiki/fortnite/world-cup/2019/"]],
   ["aqua|rezonay", ["2022 FNCS Invitational", "https://www.esportsearnings.com/tournaments/57178-fncs-invitational-2022"]],
   ["aqua|vadeal", ["C2S7 FNCS Finals (EU)", "https://www.esportsearnings.com/tournaments/50675-fncs-chapter-2-season-7-grand-finals-europe"]],
   ["arkhram|epikwhale", ["C2S7 FNCS NA West Finals", "https://fortnitetracker.com/fortnite/articles/all-fortnite-fncs-winners-ever"]],

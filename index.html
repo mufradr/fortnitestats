@@ -1705,7 +1705,7 @@
         seasons: {
           "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 78, stats: { igling: 81, mechanics: 77, clutch: 78 }, note: "17th at the 2023 Global Championship in Copenhagen with Misha" },
           "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 85, stats: { igling: 88, mechanics: 82, clutch: 85 }, note: "6th at the 2024 Global Championship in Fort Worth with Chap" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 88 }, note: "12th in 2025 FNCS Major 3 (EU) with TruleX" },
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 88, stats: { igling: 91, mechanics: 85, clutch: 88 }, note: "12th in 2025 FNCS Major 3 (EU) with TruleX and Skvii", source: "https://www.esportsearnings.com/tournaments/73058-fncs-major-3-2025-grand-finals-europe" },
           "Chapter 7 (2026)": { region: "EU", role: "IGL", overall: 93, stats: { igling: 96, mechanics: 90, clutch: 94 }, note: "2nd at the 2026 Global Championship in Antwerp with Shxrk; Finished 2 points behind SwizzY and Pixie at Antwerp" }
         }
       },
@@ -2172,7 +2172,7 @@
           "Chapter 3 (2022)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "5th in C3S1 FNCS (EU) with Chico" },
           "Chapter 4 (2023)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "3rd at the 2023 Global Championship in Copenhagen with Chico; 2nd in 2023 FNCS Major 3 (EU) with Chico" },
           "Chapter 5 (2024)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "3rd at the 2024 Global Championship in Fort Worth with Chico" },
-          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "12th in 2025 FNCS Major 3 (EU) with T3eny" }
+          "Chapter 6 (2025)": { region: "EU", role: "IGL", overall: 94, stats: { igling: 97, mechanics: 90, clutch: 94 }, note: "12th in 2025 FNCS Major 3 (EU) with T3eny and Skvii", source: "https://www.esportsearnings.com/tournaments/73058-fncs-major-3-2025-grand-finals-europe" }
         }
       },
       {
@@ -3146,7 +3146,7 @@
       return entry.perf + bellRandom(2.5) + (Math.random() * 0.01);
     }
 
-    function buildMatchResultFromPlacement(teamStats, placement, lostOffSpawn, extraPoiElims, bonusElim, perf) {
+    function buildMatchResultFromPlacement(teamStats, placement, lostOffSpawn, extraPoiElims, bonusElim, perf, perkElims = 0) {
       let elims;
       if (lostOffSpawn) {
         elims = 0;
@@ -3162,6 +3162,7 @@
         elims = (Math.random() < 0.35 ? 1 : 0) + (bonusElim > 0 ? 1 : 0);
       }
 
+      elims += perkElims;
       const placePts = FNCS_2025_PLACEMENT_PTS[placement] || 0;
       const elimPts = elims * 4;
       return { placement, elims, points: placePts + elimPts, perf, isWin: placement === 1 };
@@ -3451,7 +3452,7 @@
       return { leaderPts, standings };
     }
 
-    function renderContestedPoisSummary(standings) {
+    function renderContestedPoisSummary(standings, totalGames) {
       const contestedGroups = {};
       standings.forEach(team => {
         if (!team.isContested || !team.poi) return;
@@ -3488,7 +3489,7 @@
           return `
             <div>
               ${isDropKing ? `<span class="spawn-winner-tag">★ ${t.squad}</span>` : `<span>${t.squad}</span>`}
-              — <strong>${t.spawnWins}/12 spawn wins</strong> • Finished <strong>#${t.finalRank}</strong> (${t.pts} pts)
+              — <strong>${t.spawnWins}/${totalGames} spawn wins</strong> • Finished <strong>#${t.finalRank}</strong> (${t.pts} pts)
             </div>
           `;
         }).join("");
@@ -3529,7 +3530,7 @@
         return;
       }
 
-      openDropMapBtn.style.display = "inline-block";
+      openDropMapBtn.style.display = liveLobbyState.isOpen ? "none" : "inline-block";
       openDropMapBtn.textContent = liveLobbyState.finished
         ? "View Final Drop Map"
         : "Tactical Drop Map";
@@ -3552,21 +3553,31 @@
 
     function refreshLiveSimBanner() {
       if (!liveLobbyState || liveLobbyState.finished) return;
-      const { humanTeams, game, paused } = liveLobbyState;
+      const { humanTeams, game, totalGames, roundTitle, isOpen, paused } = liveLobbyState;
       const standings = latestStandingsState ? latestStandingsState.standings : liveLobbyState.allLobby;
       const leaderPts = standings[0] ? standings[0].pts : 0;
       const pauseTag = paused ? ` <span class="contest-pill pill-con">PAUSED</span>` : "";
+
+      if (mode === "career") {
+        const team = humanTeams[0];
+        const finish = isOpen ? `Overall #${team.finalRank}/99` : `Currently #${team.finalRank}/33`;
+        const status = team.isContested
+          ? `<span class="contest-pill pill-con">CONTESTED @ ${team.poi.name} (${team.spawnWins}/${game} Spawn Wins)</span>`
+          : `<span class="contest-pill pill-uncon">${team.poi.name} (${team.poi.tier}-Tier)</span>`;
+        simBanner.innerHTML = `<span>${roundTitle} — Game ${game}/${totalGames} • ${finish} (${team.pts} pts | 1st: ${leaderPts} pts)${pauseTag}</span>${status}`;
+        return;
+      }
 
       if (mode === "finals") {
         const ht = humanTeams[0];
         const statusPill = ht.isContested
           ? `<span class="contest-pill pill-con">CONTESTED @ ${ht.poi.name} (${ht.spawnWins}/${game} Spawn Wins)</span>`
           : `<span class="contest-pill pill-uncon">UNCON @ ${ht.poi.name}</span>`;
-        simBanner.innerHTML = `<span>Game ${game}/12 — Currently #${ht.finalRank} (${ht.pts} pts | 1st: ${leaderPts} pts)${pauseTag}</span>${statusPill}`;
+        simBanner.innerHTML = `<span>Game ${game}/${totalGames} — Currently #${ht.finalRank} (${ht.pts} pts | 1st: ${leaderPts} pts)${pauseTag}</span>${statusPill}`;
       } else {
         const sortedHumans = [...humanTeams].sort((a, b) => a.finalRank - b.finalRank);
         const topHuman = sortedHumans[0];
-        simBanner.innerHTML = `<span>Game ${game}/12 — Best Human: ${topHuman.ownerLabel} at #${topHuman.finalRank} (${topHuman.pts} pts | Lobby 1st: ${leaderPts} pts)${pauseTag}</span>`;
+        simBanner.innerHTML = `<span>Game ${game}/${totalGames} — Best Human: ${topHuman.ownerLabel} at #${topHuman.finalRank} (${topHuman.pts} pts | Lobby 1st: ${leaderPts} pts)${pauseTag}</span>`;
       }
     }
 
@@ -3748,7 +3759,7 @@
       refreshContestStatuses(allLobby);
 
       let game = 1;
-      liveLobbyState = { allLobby, humanTeams, game: 0, finished: false, paused: false };
+      liveLobbyState = { allLobby, humanTeams, game: 0, totalGames: 12, finished: false, paused: false };
       activeMapHumanIndex = 0;
       selectedMapPoiId = humanTeams[0] ? humanTeams[0].poi.id : null;
       updateSimControlButtons();
@@ -3859,7 +3870,7 @@
           liveLobbyState.finished = true;
           liveLobbyState.paused = false;
           updateSimControlButtons();
-          renderContestedPoisSummary(standings);
+          renderContestedPoisSummary(standings, liveLobbyState.totalGames);
 
           const twelveWinHuman = humanTeams.find(h => h.wins === 12);
           if (twelveWinHuman) showTwelveZeroCelebration(twelveWinHuman.squad, twelveWinHuman.pts, twelveWinHuman.elims);
@@ -4224,7 +4235,7 @@
 
     const ROGUE_PERKS_CATALOG = [
       { id: "highground_kings", name: "Highground Kings", rarity: "mythic", desc: "+2 Team Endgame in 12-Game Finals & +1.0 Finale Perf.", effect: { finalsClutch: 2, finalsPerf: 1.0 } },
-      { id: "offspawn_demon", name: "Off-Spawn Demon", rarity: "epic", desc: "+25% Off-Spawn Fight Win Rate & +1 Elim on spawn wins.", effect: { spawnBonus: 6.5, spawnElim: 1 } },
+      { id: "offspawn_demon", name: "Off-Spawn Demon", rarity: "epic", desc: "+6.5 off-spawn fight score and +1 elimination when you win a contested drop.", effect: { spawnBonus: 6.5, spawnElim: 1 } },
       { id: "uncon_rotates", name: "Uncontested Rotates", rarity: "epic", desc: "+1.6 Perf & +1 Team IGL whenever landing at an Uncontested POI.", effect: { unconPerf: 1.6, unconIgl: 1 } },
       { id: "deadside_masters", name: "Deadside Masters", rarity: "rare", desc: "+1.5 Perf & +1 Team Endgame at A-Tier and B-Tier POIs.", effect: { abPoiPerf: 1.5, abPoiClutch: 1 } },
       { id: "wkey_surge", name: "Surge Lobby Farmers", rarity: "epic", desc: "+2 Team Mech & +1 bonus Elimination in every match.", effect: { mech: 2, flatElim: 1 } },
@@ -4462,6 +4473,13 @@
               }
               parsed.scheduleVersion = 2;
             }
+            const spawnDesc = ROGUE_PERKS_CATALOG.find(perk => perk.id === "offspawn_demon").desc;
+            for (const perk of parsed.perks || []) {
+              if (perk.id === "offspawn_demon") perk.desc = spawnDesc;
+            }
+            for (const card of parsed.pendingReport?.cards || []) {
+              if (card.perk?.id === "offspawn_demon") card.perk.desc = spawnDesc;
+            }
             return parsed;
           }
         }
@@ -4543,6 +4561,7 @@
       let perfBonus = 0;
       let elimBonus = 0;
       let spawnBonus = 0;
+      let spawnElim = 0;
       let unconIglBonus = 0;
 
       perks.forEach(pk => {
@@ -4550,7 +4569,7 @@
         if (ef.flatPerf) perfBonus += ef.flatPerf;
         if (ef.flatElim) elimBonus += ef.flatElim;
         if (ef.spawnBonus) spawnBonus += ef.spawnBonus;
-        if (ef.spawnElim) elimBonus += ef.spawnElim;
+        if (ef.spawnElim) spawnElim += ef.spawnElim;
         if (isFinals && ef.finalsPerf) perfBonus += ef.finalsPerf;
         if (isUncontested && ef.unconPerf) perfBonus += ef.unconPerf;
         if (isUncontested && ef.unconIgl) unconIglBonus += ef.unconIgl;
@@ -4558,7 +4577,7 @@
         if (poi && poi.tier === "S" && ef.sPoiPerf) perfBonus += ef.sPoiPerf;
       });
 
-      return { perfBonus, elimBonus, spawnBonus, unconIglBonus };
+      return { perfBonus, elimBonus, spawnBonus, spawnElim, unconIglBonus };
     }
 
     function repairMissingCareerTickets() {
@@ -5228,7 +5247,8 @@
         team: entry.team,
         spawn: entry.spawn,
         res: buildMatchResultFromPlacement(entry.team.stats, index + 1, entry.lostOffSpawn,
-          entry.extraPoiElims, entry.bonusElim, entry.perf)
+          entry.extraPoiElims, entry.bonusElim, entry.perf,
+          entry.team.isUser && entry.spawn.contested && entry.spawn.wonSpawn ? perks.spawnElim : 0)
       }));
     }
 
@@ -5316,7 +5336,7 @@
       latestStandingsState = null;
       summaryScore.textContent = "";
 
-      liveLobbyState = { allLobby, humanTeams: [userTeam], game: 0, finished: false, paused: false };
+      liveLobbyState = { allLobby, humanTeams: [userTeam], game: 0, totalGames, roundTitle, isOpen, finished: false, paused: false };
       activeMapHumanIndex = 0;
       selectedMapPoiId = poi.id;
       updateSimControlButtons();
@@ -5381,7 +5401,9 @@
               matchEntries.push({
                 team: entry.team,
                 spawn: entry.spawn,
-                res: buildMatchResultFromPlacement(entry.team.stats, idx + 1, entry.lostOffSpawn, entry.extraPoiElims, entry.bonusElim, entry.perf)
+                res: buildMatchResultFromPlacement(entry.team.stats, idx + 1, entry.lostOffSpawn,
+                  entry.extraPoiElims, entry.bonusElim, entry.perf,
+                  entry.team.isUser && entry.spawn.contested && entry.spawn.wonSpawn ? perkMods.spawnElim : 0)
               });
             });
           });
@@ -5417,14 +5439,7 @@
         summaryScore.textContent = `Total: ${userTeam.pts} pts • ${userTeam.wins} VR`;
 
         if (game < totalGames) {
-          if (isOpen) {
-            simBanner.innerHTML = `<span>${roundTitle} — Game ${game}/${totalGames} • Overall #${userTeam.finalRank}/99 (${userTeam.pts} pts | 1st: ${leaderPts} pts)</span><span class="contest-pill pill-uncon">${poi.name} (${poi.tier}-Tier)</span>`;
-          } else {
-            const statusPill = userTeam.isContested
-              ? `<span class="contest-pill pill-con">CONTESTED @ ${poi.name} (${userTeam.spawnWins}/${game} Spawn Wins)</span>`
-              : `<span class="contest-pill pill-uncon">UNCON @ ${poi.name}</span>`;
-            simBanner.innerHTML = `<span>${roundTitle} — Game ${game}/${totalGames} • Currently #${userTeam.finalRank}/33 (${userTeam.pts} pts | 1st: ${leaderPts} pts)</span>${statusPill}`;
-          }
+          refreshLiveSimBanner();
         } else {
           clearInterval(simTimer);
           liveLobbyState.finished = true;
@@ -5441,7 +5456,7 @@
               </div>
             `;
           } else {
-            renderContestedPoisSummary(standings);
+            renderContestedPoisSummary(standings, totalGames);
           }
 
           finalizeCareerRoundOutcome(ev, roundTitle, isOpenQualifier, userTeam, standings, leaderPts);

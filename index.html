@@ -3342,69 +3342,91 @@
     }
 
     function recordDropContest(team, spawn) {
-      if (!spawn.contested) {
-        team.dropLossStreak = 0;
-        team.dropWinStreak = 0;
-        return;
-      }
+      if (!spawn.contested) return;
 
       team.dropContests ??= {};
       const atDrop = team.dropContests[team.poi.id] ??= { games: 0, wins: 0 };
       atDrop.games++;
       if (spawn.wonSpawn) {
-        team.spawnWins++;
+        team.spawnWins = (team.spawnWins ?? 0) + 1;
         atDrop.wins++;
-        team.dropLossStreak = 0;
-        team.dropWinStreak = (team.dropWinStreak || 0) + 1;
-      } else {
-        team.dropLossStreak = (team.dropLossStreak || 0) + 1;
-        team.dropWinStreak = 0;
       }
+
+      team.recentSpawnFights ??= [];
+      team.recentSpawnFights.push({
+        poiId: team.poi.id, won: spawn.wonSpawn,
+        opponentIds: spawn.opponentIds, winnerId: spawn.winnerId
+      });
+      if (team.recentSpawnFights.length > 5) team.recentSpawnFights.shift();
+    }
+
+    function standingStrength(team, lobbySize) {
+      return (lobbySize - (team.finalRank || lobbySize)) / Math.max(1, lobbySize - 1);
     }
 
     function dropAura(team, lobbySize) {
-      const standing = (lobbySize - (team.finalRank || lobbySize)) / Math.max(1, lobbySize - 1);
-      const fightForm = Math.min(3, team.dropWinStreak || 0) / 3;
-      return standing * 0.55 + fightForm * 0.45;
+      const fights = team.recentSpawnFights || [];
+      const form = fights.length ? fights.filter(fight => fight.won).length / fights.length : 0.5;
+      const skill = (team.stats.mech * 0.45 + team.stats.clutch * 0.25) / 70;
+      return standingStrength(team, lobbySize) * 0.45 + form * 0.35 + skill * 0.20;
     }
 
     function moveTeamToDrop(team, poi, stats = calculateTeamStats(team.roster, poi)) {
       const from = team.poi.name;
       team.poi = poi;
       team.stats = stats;
-      team.dropWinStreak = 0;
-      team.dropLossStreak = 0;
       return { squad: team.cleanSquad || team.squad, from, to: poi.name };
     }
 
-    function simulateAiMidTournamentRotations(allLobby) {
+    function simulateAiMidTournamentRotations(allLobby, totalGames) {
+      // Leave most lineups anchored for the round, even when several fights are lopsided.
+      const moveLimit = Math.ceil(totalGames / 4);
+      if (allLobby.filter(team => team.aiDropMoved).length >= moveLimit) return [];
+
       const aura = new Map(allLobby.map(team => [team.id, dropAura(team, allLobby.length)]));
-      const contestedAis = allLobby.filter(team => !team.isUser && team.isContested)
-        .sort((a, b) => (b.dropLossStreak || 0) - (a.dropLossStreak || 0));
-      const moves = [];
-      for (const team of contestedAis) {
-        const opponents = allLobby.filter(other => other !== team && other.poi.id === team.poi.id);
-        if (!opponents.length) continue;
+      const choices = [];
+      for (const team of allLobby) {
+        if (team.isUser || team.aiDropMoved || !team.isContested) continue;
+        const fights = (team.recentSpawnFights || []).filter(fight => fight.poiId === team.poi.id);
+        const rivals = allLobby.filter(other => other !== team && other.poi.id === team.poi.id);
+        const defend = standingStrength(team, allLobby.length);
+        for (const rival of rivals) {
+          const losses = fights.filter(fight => fight.winnerId === rival.id).length;
+          const wins = fights.filter(fight => fight.won && fight.opponentIds?.includes(rival.id)).length;
+          const rivalAura = aura.get(rival.id);
+          const elitePressure = rival.finalRank <= 5 && rivalAura >= 0.72;
+          if (losses < (elitePressure ? 2 : 3) || losses <= wins) continue;
 
-        const pressure = Math.max(...opponents.map(other => aura.get(other.id)));
-        const losses = Math.min(3, team.dropLossStreak || 0);
-        const wins = Math.min(3, team.dropWinStreak || 0);
-        const chance = Math.max(0.04, Math.min(0.9,
-          0.12 + losses * 0.19 - wins * 0.09 + (pressure - aura.get(team.id)) * 0.29));
-        if (Math.random() >= chance) continue;
-
-        let options = POIS.filter(poi => !allLobby.some(other => other.poi.id === poi.id));
-        if (!options.length && losses >= 2) {
-          options = POIS.filter(poi => {
-            const occupants = allLobby.filter(other => other.poi.id === poi.id);
-            return occupants.length === 1 && occupants[0] !== team &&
-              aura.get(occupants[0].id) + 0.15 < pressure;
-          });
+          const lead = (losses - wins) / (losses + wins);
+          const gap = rivalAura - aura.get(team.id);
+          const pressure = elitePressure
+            ? 0.09 + Math.min(losses, 4) * 0.04 + lead * 0.08
+            : Math.min(losses, 4) * 0.018 + lead * 0.04;
+          const chance = Math.max(0.02, Math.min(0.55,
+            0.015 + pressure + gap * 0.27 - defend * 0.10 - (team.poi.tier === "S" ? 0.025 : 0)));
+          // The same tolerance applies across games, so the round does not stack independent rolls.
+          team.dropReluctance ??= Math.random();
+          if (team.dropReluctance < chance) choices.push({ team, rival, losses, chance });
         }
-        if (options.length) moves.push(moveTeamToDrop(team, options[Math.floor(Math.random() * options.length)]));
       }
-      if (moves.length) refreshContestStatuses(allLobby);
-      return moves;
+
+      const emptyPois = POIS.filter(poi => !allLobby.some(team => team.poi.id === poi.id));
+      choices.sort((a, b) => b.chance - a.chance);
+      for (const { team, rival, losses } of choices) {
+        const options = emptyPois.length || losses < 3 ? emptyPois : POIS.filter(poi => {
+          const occupants = allLobby.filter(other => other.poi.id === poi.id);
+          if (occupants.length !== 1 || occupants[0] === team) return false;
+          const incumbentAura = aura.get(occupants[0].id);
+          return incumbentAura < aura.get(team.id) && incumbentAura + 0.25 < aura.get(rival.id);
+        });
+        if (!options.length) continue;
+
+        team.aiDropMoved = true;
+        const move = moveTeamToDrop(team, options[Math.floor(Math.random() * options.length)]);
+        refreshContestStatuses(allLobby);
+        return [move];
+      }
+      return [];
     }
 
     function resolveOffSpawnContests(lobbyTeams, userSpawnBonus = 0) {
@@ -3427,8 +3449,11 @@
         }));
         scored.sort((a, b) => b.spawnScore - a.spawnScore);
         scored.forEach((entry, idx) => {
-          const others = group.filter(o => o.id !== entry.team.id).map(o => o.squad);
-          outcomeMap.set(entry.team.id, { contested: true, wonSpawn: idx === 0, opponents: others });
+          const others = group.filter(o => o.id !== entry.team.id);
+          outcomeMap.set(entry.team.id, {
+            contested: true, wonSpawn: idx === 0, opponents: others.map(o => o.squad),
+            opponentIds: others.map(o => o.id), winnerId: scored[0].team.id
+          });
         });
       });
 
@@ -3900,7 +3925,7 @@
       simTick = () => {
         if (!liveLobbyState || liveLobbyState.paused) return;
 
-        if (game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby), game);
+        if (game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby, liveLobbyState.totalGames), game);
         const spawnMap = resolveOffSpawnContests(allLobby);
 
         const rawEntries = allLobby.map(team => {
@@ -5406,7 +5431,7 @@
       const lobby = buildCareerLobbyRivals(33, false, ev.type === "globals", finalists);
       refreshContestStatuses(lobby);
       for (let game = 1; game <= ev.games; game++) {
-        if (game > 1) simulateAiMidTournamentRotations(lobby);
+        if (game > 1) simulateAiMidTournamentRotations(lobby, ev.games);
         applyCareerMatchResults(playCareerFinalsMatch(lobby));
       }
       return rankLobby(lobby);
@@ -5494,7 +5519,7 @@
       simTick = () => {
         if (!liveLobbyState || liveLobbyState.paused) return;
 
-        if (!isOpen && game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby), game);
+        if (!isOpen && game > 1) logDropMoves(simulateAiMidTournamentRotations(allLobby, liveLobbyState.totalGames), game);
         const perkMods = getCareerPerkMatchModifiers(userTeam.poi, !userTeam.isContested, isFinals);
         const matchEntries = [];
 

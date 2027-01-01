@@ -32,16 +32,42 @@ const careerHistory = (() => {
   function summarize(record) {
     let finalsPoints = 0;
     let globalsPoints = 0;
+    let globalsPlacement = null;
     let finalsWins = 0;
     for (const round of record.rounds || []) {
       if (round.phase === "Opens") continue;
       const player = round.standings.find(team => team.isUser);
       if (!player) continue;
       finalsPoints += player.pts;
-      if (round.phase === "Globals") globalsPoints = player.pts;
+      if (round.phase === "Globals") {
+        globalsPoints = player.pts;
+        globalsPlacement = player.rank;
+      }
       if (player.rank === 1) finalsWins++;
     }
-    return { finalsPoints, globalsPoints, finalsWins };
+    return { finalsPoints, globalsPoints, globalsPlacement, finalsWins };
+  }
+
+  async function readHallSummaries() {
+    const db = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(["summaries", "seasons"], "readwrite");
+      const summaries = transaction.objectStore("summaries");
+      const seasons = transaction.objectStore("seasons");
+      const request = summaries.getAll();
+      request.onsuccess = () => {
+        for (const summary of request.result) {
+          if (Object.hasOwn(summary, "globalsPlacement")) continue;
+          const season = seasons.get(summary.id);
+          season.onsuccess = () => {
+            summary.globalsPlacement = season.result ? summarize(season.result).globalsPlacement : null;
+            summaries.put(summary);
+          };
+        }
+      };
+      transaction.oncomplete = () => resolve(request.result);
+      transaction.onabort = () => reject(transaction.error);
+    });
   }
 
   async function archive(record) {
@@ -168,7 +194,8 @@ const careerHistory = (() => {
       if (run.historyStartIndex > 0) {
         container.appendChild(node("p", `Recorded standings begin at event ${run.historyStartIndex + 1}.`));
       }
-      container.appendChild(node("p", `${score.finalsPoints} player Finals points · ${score.globalsPoints} Globals points · ${score.finalsWins} finals won`));
+      container.appendChild(node("p", `${score.finalsPoints} player Finals points · ${score.globalsPlacement
+        ? `Globals #${score.globalsPlacement} with ${score.globalsPoints} points` : "No player Globals appearance recorded"} · ${score.finalsWins} finals won`));
       container.appendChild(disclosure("Season team leaderboard", () => makeTable(
         ["Rank", "Exact trio", "Finals pts", "Finals played", "Titles", "Opens pts"],
         teamLeaderboard(rounds).map((team, rank) => [rank + 1, `${team.squad}${team.isUser ? " (your lineup)" : ""}`,
@@ -208,22 +235,30 @@ const careerHistory = (() => {
     const loading = container.firstChild;
     let saved = [];
     try {
-      saved = await read("summaries");
+      saved = await readHallSummaries();
     } catch {
       content.appendChild(node("p", "The browser could not open the full-run archive."));
     }
     loading.remove();
     const recent = [...saved].sort((a, b) => b.endedAt - a.endedAt).concat(legacySummaries);
-    const top = saved.filter(run => run.hasStandings).sort((a, b) => b.finalsPoints - a.finalsPoints ||
-      b.globalsPoints - a.globalsPoints || b.finalsWins - a.finalsWins || b.endedAt - a.endedAt);
+    const globals = saved.filter(run => Number.isInteger(run.globalsPlacement)).sort((a, b) =>
+      a.globalsPlacement - b.globalsPlacement || b.globalsPoints - a.globalsPoints || b.endedAt - a.endedAt
+    ).slice(0, 10);
+    const globalsIds = new Set(globals.map(run => run.id));
+    const season = saved.filter(run => run.hasStandings && !globalsIds.has(run.id)).sort((a, b) =>
+      b.finalsPoints - a.finalsPoints || b.globalsPoints - a.globalsPoints ||
+      b.finalsWins - a.finalsWins || b.endedAt - a.endedAt
+    ).slice(0, 20);
 
-    function list(runs, ranked = false) {
+    function list(runs, ranking = null) {
       const list = node("div", undefined, "career-history-list");
       if (!runs.length) list.appendChild(node("p", "No runs in this list yet."));
       runs.forEach((run, rank) => {
         const date = run.endedAt ? new Date(run.endedAt).toLocaleDateString() : run.date;
-        const line = [ranked ? `#${rank + 1}` : "", run.outcome, date,
-          run.hasStandings ? `${run.finalsPoints} Finals points` : "Summary only"].filter(Boolean).join(" · ");
+        const score = ranking === "globals"
+          ? `Globals #${run.globalsPlacement} · ${run.globalsPoints} Globals points`
+          : run.hasStandings ? `${run.finalsPoints} Finals points` : "Summary only";
+        const line = [ranking ? `#${rank + 1}` : "", score, run.outcome, date].filter(Boolean).join(" · ");
         list.appendChild(disclosure(line, () => {
           const pane = node("div");
           if (run.trio) pane.appendChild(node("p", run.trio));
@@ -241,8 +276,16 @@ const careerHistory = (() => {
       return list;
     }
 
-    content.append(node("h3", "Top 30 runs"), list(top.slice(0, 30), true),
-      node("h3", "Recent five"), list(recent.slice(0, 5)));
+    content.append(
+      node("h3", "Top 30 Hall of Fame"),
+      node("h4", "Best Globals finishes · 10 reserved spots"),
+      node("p", "Ranked by placement at Globals. Ties use Globals points, then most recent."),
+      list(globals, "globals"),
+      node("h4", "Best season scores · 20 spots"),
+      node("p", "Ranked by total Finals points across the season. Ties use Globals points, finals won, then most recent."),
+      list(season, "season"),
+      node("h3", "Recent five"), list(recent.slice(0, 5))
+    );
     if (recent.length > 5) content.appendChild(disclosure("All saved runs", () => list(recent)));
   }
 
